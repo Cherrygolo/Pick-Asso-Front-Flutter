@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pickasso/Entity/Student.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const supabaseUrl = 'https://ypvwtkhhwqvbgykwalyf.supabase.co';
@@ -35,15 +34,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  SupabaseClient supabase = Supabase.instance.client;
-
-  void getUser() async {
-    final result = await supabase.from("student").select("*");
-    List<Student> users =
-        (result as List).map((user) => Student.fromJson(user)).toList();
-    users.forEach((element) => print(element.username));
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
