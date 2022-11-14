@@ -1,6 +1,6 @@
 import 'package:json_annotation/json_annotation.dart';
 
-part 'Student.g.dart';
+part 'student.g.dart';
 
 @JsonSerializable()
 class Student{

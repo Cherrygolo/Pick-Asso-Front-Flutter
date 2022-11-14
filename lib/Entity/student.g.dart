@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'Student.dart';
+part of 'student.dart';
 
 // **************************************************************************
 // JsonSerializableGenerator
