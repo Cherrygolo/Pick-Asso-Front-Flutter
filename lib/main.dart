@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Navigation/filActualite.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 
@@ -48,6 +49,13 @@ class _MyHomePageState extends State<MyHomePage> {
     for (var element in users) {
       print(element.username);
     }
+  }
+
+  void goToFilActualite(){
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (context) => const FilActualite(title: "Fil D'Actualitee")),
+    );
   }
 
   @override
@@ -114,7 +122,7 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
             ElevatedButton(
               onPressed: () {
-                getUser();
+                goToFilActualite();
               },
               style: BASE_BUTTON_STYLE,
               child: const Text('Connexion'),
