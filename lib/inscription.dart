@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Pick-Asso',
+      title: 'Pick-Asso', 
       theme:
           ThemeData(backgroundColor: const Color.fromRGBO(146, 99, 135, 100)),
       home: const MyHomePage(title: 'Pick-Asso'),
