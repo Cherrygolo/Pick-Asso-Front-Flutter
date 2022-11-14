@@ -58,12 +58,14 @@ class _MyHomePageState extends State<MyHomePage> {
   TextEditingController passwordController = TextEditingController();
 
   void getUser() async {
-    print(
-        "username : ${usernameController.text}, password : ${passwordController.text}");
-    /*final result = await supabase.from("student").select("*");
+   /* print(
+        "username : ${usernameController.text}, password : ${passwordController.text}");*/
+    final result = await supabase.from("student").select("*");
     List<Student> users =
         (result as List).map((user) => Student.fromJson(user)).toList();
-    users.forEach((element) => print(element.username));*/
+    for (var element in users) {
+      print(element.username);
+    }
   }
 
   @override
@@ -132,8 +134,8 @@ class _MyHomePageState extends State<MyHomePage> {
               onPressed: () {
                 getUser();
               },
-              child: Text('Connexion'),
               style: BASE_BUTTON_STYLE,
+              child: const Text('Connexion'),
             )
           ],
         ),
