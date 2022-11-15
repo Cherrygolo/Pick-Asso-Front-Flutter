@@ -3,6 +3,7 @@ import 'package:pickasso/Entity/student.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 
+import 'Utils/CustomWidget/commonWidget.dart';
 import 'inscription.dart';
 
 const supabaseUrl = 'https://ypvwtkhhwqvbgykwalyf.supabase.co';
@@ -19,11 +20,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Pick-Asso',
-      theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
-      home: const MyHomePage(title: 'Pick-Asso'),
-    );
+    return CustomMaterialApp(MyHomePage(title: "Pick-Asso"));
   }
 }
 
