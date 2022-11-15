@@ -3,10 +3,11 @@ import 'package:flutter/widgets.dart';
 import '../../colors.dart';
 
 class InputField extends StatelessWidget {
-  InputField(@required this.label, @required this.controller);
+  InputField(@required this.label, @required this.controller, @required this.encryptedText);
 
   final String label;
   final TextEditingController controller;
+  bool encryptedText;
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +30,7 @@ class InputField extends StatelessWidget {
                 ),
               ),
               TextField(
+                obscureText: encryptedText,
                 controller: controller,
                 decoration: InputDecoration(
                   focusedBorder: OutlineInputBorder(

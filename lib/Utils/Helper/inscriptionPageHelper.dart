@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
+import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../Entity/student.dart';
@@ -26,12 +27,13 @@ class InscriptionPageHelper {
           email: mailController.text,
           password: passwordController.text,
         );
-        final Session? session = res.session;
-        final User? user = res.user;
         final studentData = await supabase
             .from("student")
             .insert({'mail' : mailController.text, 'username' : userNameController.text});
-
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (context) => const MyApp()),
+        );
       } catch (e) {
         diplaySnackBar(e.toString());
       }

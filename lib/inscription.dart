@@ -38,9 +38,9 @@ class _MyHomePageState extends State<MyHomePage> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
-              InputField("Nom d'utilisateur", helper.userNameController),
-              InputField("Adresse Mail", helper.mailController),
-              InputField("Mot de passe", helper.passwordController),
+              InputField("Nom d'utilisateur", helper.userNameController, false),
+              InputField("Adresse Mail", helper.mailController, false),
+              InputField("Mot de passe", helper.passwordController, true),
               RegisterButton(subscribeMethod: (){helper.register();},)
             ],
           ),
