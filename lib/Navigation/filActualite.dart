@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
 import 'package:pickasso/Navigation/filActualiteWidget.dart';
@@ -15,7 +16,6 @@ class FilActualite extends StatefulWidget {
 }
 
 class _FilActualiteState extends State<FilActualite> {
-
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -29,11 +29,14 @@ class _FilActualiteState extends State<FilActualite> {
             return loading(widget.title);
           } else if (state is FilActualiteLoaded) {
             return Scaffold(
+              drawer: Drawer(
+                child: listViewMenu(context),
+              ),
               appBar: AppBar(
-              centerTitle: true,
-              title: Text(widget.title),
-              backgroundColor: PICKASSO_PURPLE_MATERIAL_COLOR,
-            ),
+                centerTitle: true,
+                title: Text(widget.title),
+                backgroundColor: PICKASSO_PURPLE_MATERIAL_COLOR,
+              ),
               body: SafeArea(
                 child: RefreshIndicator(
                   onRefresh: context.read<FilActualiteCubit>().getEvents,
@@ -48,7 +51,7 @@ class _FilActualiteState extends State<FilActualite> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: columnFilActualite(state,i),
+                            child: columnFilActualite(state, i),
                           ),
                         );
                       }),

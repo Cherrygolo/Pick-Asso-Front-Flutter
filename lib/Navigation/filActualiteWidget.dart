@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
+import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/colors.dart';
 
 String buildDatetime(DateTime dateTime) {
@@ -107,18 +108,18 @@ Widget rowFooter(FilActualiteLoaded state, int i) {
 }
 
 Widget columnFilActualite(FilActualiteLoaded state, int i) {
-  return Column(
-    children: [
-      const Padding(padding: EdgeInsets.all(20.0)),
-      rowTitle(state, i),
-      rowDateTime(state, i),
-      rowImage(state, i),
-      rowDescription(state, i),
-      const Padding(padding: EdgeInsets.all(20.0)),
-      rowFooter(state, i),
-      const Padding(padding: EdgeInsets.all(20.0)),
-    ],
-  );
+    return Column(
+      children: [
+        const Padding(padding: EdgeInsets.all(20.0)),
+        rowTitle(state, i),
+        rowDateTime(state, i),
+        rowImage(state, i),
+        rowDescription(state, i),
+        const Padding(padding: EdgeInsets.all(20.0)),
+        rowFooter(state, i),
+        const Padding(padding: EdgeInsets.all(20.0)),
+      ],
+    );
 }
 
 Widget loading(String title) {

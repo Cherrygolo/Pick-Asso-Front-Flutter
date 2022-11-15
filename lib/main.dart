@@ -54,7 +54,7 @@ class _MyHomePageState extends State<MyHomePage> {
   void goToFilActualite(){
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const FilActualite(title: "Actualitée")),
+      MaterialPageRoute(builder: (context) => const FilActualite(title: "Actualité")),
     );
   }
 
