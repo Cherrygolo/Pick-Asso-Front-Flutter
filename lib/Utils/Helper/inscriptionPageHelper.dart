@@ -8,41 +8,55 @@ import '../../Entity/student.dart';
 
 class InscriptionPageHelper {
 
+  //#region BDD Acces
+
   static const supabaseUrl = databaseUtils.SUPABASE_URL;
   static const supabaseKey = databaseUtils.SUPABASE_KEY;
+  SupabaseClient supabase = Supabase.instance.client;
+
+  //#endregion
+
+  //#region InputFieldController
 
   var userNameController = TextEditingController();
   var mailController = TextEditingController();
   var passwordController = TextEditingController();
 
-  SupabaseClient supabase = Supabase.instance.client;
+  //#endregion
+
   BuildContext context;
 
   InscriptionPageHelper(@required this.context);
 
   void register() async {
-    if (! await checkUserMailAlreadyExist(mailController.text)) {
-      try {
-        final AuthResponse res = await supabase.auth.signUp(
-          email: mailController.text,
-          password: passwordController.text,
-        );
-        final studentData = await supabase
-            .from("student")
-            .insert({'mail' : mailController.text, 'username' : userNameController.text});
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => const MyApp()),
-        );
-      } catch (e) {
-        diplaySnackBar(e.toString());
-      }
+    if (_pageFieldsAreEmpty()) {
+      _diplaySnackBar('Veuillez remplir les champs du formulaire.');
     } else {
-      diplaySnackBar('Un compte avec cette adresse mail existe déjà');
+      if (! await _checkUserMailAlreadyExist(mailController.text)) {
+        try {
+          final AuthResponse res = await supabase.auth.signUp(
+            email: mailController.text,
+            password: passwordController.text,
+          );
+          final studentData = await supabase
+              .from("student")
+              .insert({'mail' : mailController.text, 'username' : userNameController.text});
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const MyApp()),
+          );
+        } catch (e) {
+          _diplaySnackBar(e.toString());
+        }
+      } else {
+        _diplaySnackBar('Un compte avec cette adresse mail existe déjà');
+      }
     }
   }
 
-  void diplaySnackBar (String msg ) {
+  //#region Private Methods
+
+  void _diplaySnackBar (String msg ) {
     final scaffold = ScaffoldMessenger.of(context);
     scaffold.showSnackBar(
       SnackBar(
@@ -54,8 +68,8 @@ class InscriptionPageHelper {
     );
   }
 
-  Future<bool> checkUserMailAlreadyExist(String currentMail) async  {
-    List<Student> users = await getUser() as List<Student>;
+  Future<bool> _checkUserMailAlreadyExist(String currentMail) async  {
+    List<Student> users = await _getUser() as List<Student>;
     bool res = false;
     for (var element in users) {
       res |= currentMail == element.mail;
@@ -63,11 +77,17 @@ class InscriptionPageHelper {
     return res;
   }
 
-  Future<List<Student>> getUser() async {
+  Future<List<Student>> _getUser() async {
     final result = await supabase.from("student").select("*");
     List<Student> users = (result as List).map((user) => Student.fromJson(user)).toList();
     return users;
   }
+
+  bool _pageFieldsAreEmpty() {
+    return userNameController.text == "" || passwordController.text == "" || mailController.text == "";
+  }
+
+  //#endregion
 
 
 }
