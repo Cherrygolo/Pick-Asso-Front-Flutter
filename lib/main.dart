@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       title: 'Pick-Asso',
       theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
-      home: const MyHomePage(title: 'Pick-Asso'),
+      home: const MyHomePage(title: 'Connexion'),
     );
   }
 }
@@ -36,17 +36,38 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
   SupabaseClient supabase = Supabase.instance.client;
-  TextEditingController usernameController = TextEditingController();
+  TextEditingController emailAddressController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
+  bool _submitted = false;
 
   void getUser() async {
-   /* print(
-        "username : ${usernameController.text}, password : ${passwordController.text}");*/
-    final result = await supabase.from("student").select("*");
-    List<Student> users =
-        (result as List).map((user) => Student.fromJson(user)).toList();
-    for (var element in users) {
-      print(element.username);
+    print(
+        "emailAddress : ${emailAddressController.text}, password : ${passwordController.text}");
+    try {
+      final resultAuth = await supabase.auth.signInWithPassword(
+          email: emailAddressController.text,
+          password: passwordController.text);
+
+      if (resultAuth.user == null) {
+        print("ERROR user not found");
+        return;
+      } else {
+        print("SUCESS user found");
+      }
+
+      print(resultAuth.user);
+
+      final resultStudent = await supabase
+          .from("student")
+          .select()
+          .eq("userId", resultAuth.user?.id)
+          .single();
+      print("user : ${resultStudent}");
+
+      print(
+          "SUCESS Auth username : ${Student.fromJson(resultStudent).username}");
+    } on Exception catch (ex) {
+      print("ERROR : ${ex.toString()}");
     }
   }
 
@@ -59,70 +80,74 @@ class _MyHomePageState extends State<MyHomePage> {
         //backgroundColor: Color.fromARGB(255, 146, 99, 135),
       ),
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 40,
-                vertical: 10,
-              ),
-              child: TextField(
-                decoration: InputDecoration(
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                        width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                        width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  filled: true,
-                  fillColor: const Color.fromRGBO(218, 218, 218, 100),
-                  hintText: 'Username',
+        child: SingleChildScrollView(
+          child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: <Widget>[
+                Container(
+                  child: new Image.asset('assets/logoIconv2.png'),
+                  alignment: Alignment.center,
                 ),
-                controller: usernameController,
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 40,
-                vertical: 10,
-              ),
-              child: TextField(
-                obscureText: true,
-                decoration: InputDecoration(
-                  focusedBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                        width: 3, color: PICKASSO_ORANGE_COLOR),
-                    borderRadius: BorderRadius.circular(10),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 10,
                   ),
-                  enabledBorder: OutlineInputBorder(
-                    borderSide: const BorderSide(
-                        width: 3, color: PICKASSO_ORANGE_COLOR),
-                    borderRadius: BorderRadius.circular(10),
+                  child: TextField(
+                    decoration: InputDecoration(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(
+                            width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(
+                            width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      filled: true,
+                      fillColor: const Color.fromRGBO(218, 218, 218, 100),
+                      hintText: 'Adresse email',
+                    ),
+                    controller: emailAddressController,
                   ),
-                  filled: true,
-                  fillColor: const Color.fromRGBO(218, 218, 218, 100),
-                  hintText: 'Password',
                 ),
-                controller: passwordController,
-              ),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                getUser();
-              },
-              style: BASE_BUTTON_STYLE,
-              child: const Text('Connexion'),
-            )
-          ],
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 40,
+                    vertical: 10,
+                  ),
+                  child: TextField(
+                    obscureText: true,
+                    decoration: InputDecoration(
+                      focusedBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(
+                            width: 3, color: PICKASSO_ORANGE_COLOR),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      enabledBorder: OutlineInputBorder(
+                        borderSide: const BorderSide(
+                            width: 3, color: PICKASSO_ORANGE_COLOR),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      filled: true,
+                      fillColor: const Color.fromRGBO(218, 218, 218, 100),
+                      hintText: 'Mot de passe',
+                    ),
+                    controller: passwordController,
+                  ),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    getUser();
+                  },
+                  style: BASE_BUTTON_STYLE,
+                  child: const Text('Connexion'),
+                )
+              ]),
         ),
       ),
     );
   }
 }
-

@@ -9,13 +9,13 @@ part of 'student.dart';
 Student _$StudentFromJson(Map<String, dynamic> json) => Student(
       json['id'] as int,
       json['username'] as String,
-      json['password'] as String,
       json['avatarId'] as int,
+      json['userId'] as String,
     );
 
 Map<String, dynamic> _$StudentToJson(Student instance) => <String, dynamic>{
       'id': instance.id,
       'username': instance.username,
-      'password': instance.password,
       'avatarId': instance.avatarId,
+      'userId': instance.userId,
     };
