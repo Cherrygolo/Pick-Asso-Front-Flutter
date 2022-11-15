@@ -2,8 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Utils/colors.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
+import 'package:pickasso/Navigation/filActualiteWidget.dart';
 
 class FilActualite extends StatefulWidget {
   const FilActualite({super.key, required this.title});
@@ -15,6 +15,7 @@ class FilActualite extends StatefulWidget {
 }
 
 class _FilActualiteState extends State<FilActualite> {
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -23,51 +24,36 @@ class _FilActualiteState extends State<FilActualite> {
         builder: (context, state) {
           if (state is FilActualiteInitial) {
             context.read<FilActualiteCubit>().getEvents();
-            return const Text("Démarrage de l'application ");
+            return loading(widget.title);
           } else if (state is FilActualiteLoading) {
-            return const Text("En cours de récupération des evenements");
+            return loading(widget.title);
           } else if (state is FilActualiteLoaded) {
-            return SafeArea(
-              child: ListView.builder(
-                  itemCount: state.listEvent.length,
-                  itemBuilder: (context, i) {
-                    return SizedBox(
-                      height: 500,
-                      child: Card(
-                        child: Column(
-                          children: [
-                            const Padding(padding: EdgeInsets.all(20.0)),
-                            Row(
-                              children: [
-                                Text(state.listEvent[i].name,
-                                style: const TextStyle(
-                                  fontSize: 35,
-                                  color: PICKASSO_RED_COLOR,
-                                )),
-                              ],
+            return Scaffold(
+              appBar: AppBar(
+              centerTitle: true,
+              title: Text(widget.title),
+              backgroundColor: PICKASSO_PURPLE_MATERIAL_COLOR,
+            ),
+              body: SafeArea(
+                child: RefreshIndicator(
+                  onRefresh: context.read<FilActualiteCubit>().getEvents,
+                  child: ListView.builder(
+                      itemCount: state.listEvent.length,
+                      itemBuilder: (context, i) {
+                        return Container(
+                          child: Card(
+                            elevation: 10,
+                            margin: const EdgeInsets.all(5.0),
+                            color: PICKASSS_BEIGE_COLOR,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20),
                             ),
-                            const Padding(padding: EdgeInsets.all(20.0)),
-                            Row(
-                              children: [
-                                Flexible(
-                                  child : Text(state.listEvent[i].description,
-                                  overflow: TextOverflow.clip,
-                                 ),
-                                )
-                                
-                              ],
-                            ),
-                            const Padding(padding: EdgeInsets.all(20.0)),
-                            Row(
-                              children: [
-                                Text("${state.listEvent[i].prix} € | ${state.listEvent[i].nbplace} place au total"),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }),
+                            child: columnFilActualite(state,i),
+                          ),
+                        );
+                      }),
+                ),
+              ),
             );
           } else {
             return const Text("Erreur lors du démarrage de l'application");

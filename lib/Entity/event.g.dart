@@ -12,7 +12,8 @@ Event _$EventFromJson(Map<String, dynamic> json) => Event(
       json['description'] as String,
       (json['prix'] as num).toDouble(),
       json['nbplace'] as int,
-      json['illustrationid'] as int,
+      json['illustrationid'] as String,
+      DateTime.parse(json['datetime'] as String),
     );
 
 Map<String, dynamic> _$EventToJson(Event instance) => <String, dynamic>{
@@ -22,4 +23,5 @@ Map<String, dynamic> _$EventToJson(Event instance) => <String, dynamic>{
       'prix': instance.prix,
       'nbplace': instance.nbplace,
       'illustrationid': instance.illustrationid,
+      'datetime': instance.datetime.toIso8601String(),
     };

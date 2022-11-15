@@ -10,14 +10,11 @@ class FilActualiteCubit extends Cubit<FilActualiteState> {
 
   SupabaseClient supabase = Supabase.instance.client;
 
-  void getEvents() async{
+  Future<void> getEvents() async{
     emit(FilActualiteLoading());
     final result = await supabase.from("event").select("*");
     List<Event> events =
       (result as List).map((event) => Event.fromJson(event)).toList();
-    for (var element in events) {
-      print(element.name);
-    }
     emit(FilActualiteLoaded(events));
   }
 }
