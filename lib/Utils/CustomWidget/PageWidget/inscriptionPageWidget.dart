@@ -65,7 +65,7 @@ class RegisterButton extends StatelessWidget {
     return  ElevatedButton(
       onPressed: subscribeMethod,
       style: BASE_BUTTON_STYLE,
-      child: const Text('Connexion'),
+      child: const Text('Inscription'),
     );
   }
 }

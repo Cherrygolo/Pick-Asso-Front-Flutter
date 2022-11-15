@@ -25,10 +25,9 @@ class MyHomePage extends StatefulWidget {
 
 class _MyHomePageState extends State<MyHomePage> {
 
-  var helper =  InscriptionPageHelper();
-
   @override
   Widget build(BuildContext context) {
+    var helper =  InscriptionPageHelper(context);
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 
 import 'Utils/CustomWidget/commonWidget.dart';
 import 'inscription.dart';
 
-const supabaseUrl = 'https://ypvwtkhhwqvbgykwalyf.supabase.co';
-const supabaseKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlwdnd0a2hod3F2Ymd5a3dhbHlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE2Njc5MDMxOTIsImV4cCI6MTk4MzQ3OTE5Mn0.uoSYszrI9j1b8EZqiEQEvj7_Hxi9N7Sp7gvAKsOO0p4';
+const supabaseUrl = databaseUtils.SUPABASE_URL;
+const supabaseKey = databaseUtils.SUPABASE_KEY;
 
 void main() async {
   await Supabase.initialize(url: supabaseUrl, anonKey: supabaseKey);
