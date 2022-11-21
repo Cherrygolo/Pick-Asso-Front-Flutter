@@ -5,7 +5,7 @@ part 'event.g.dart';
 @JsonSerializable()
 class Event {
   Event(this.eventid, this.name, this.description, this.prix, this.nbplace,
-      this.illustrationid, this.datetime);
+      this.illustrationid, this.datetime, this.assoId);
 
   int eventid;
   String name;
@@ -14,6 +14,7 @@ class Event {
   int nbplace;
   String illustrationid;
   DateTime datetime;
+  int assoId;
 
   factory Event.fromJson(Map<String, dynamic> json) => _$EventFromJson(json);
 

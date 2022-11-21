@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
-import 'package:pickasso/Navigation/filActualite.dart';
+import 'package:pickasso/Navigation/filActualitePage.dart';
+import 'package:pickasso/Navigation/creationEventPage.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
@@ -53,7 +54,7 @@ class _MyHomePageState extends State<MyHomePage> {
   void goToFilActualite(){
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => const FilActualite(title: "Actualité")),
+      MaterialPageRoute(builder: (context) => const CreationEvent(title: "Création d'évenement")),
     );
   }
 

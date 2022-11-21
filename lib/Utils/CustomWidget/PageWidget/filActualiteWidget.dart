@@ -121,24 +121,3 @@ Widget columnFilActualite(FilActualiteLoaded state, int i) {
       ],
     );
 }
-
-Widget loading(String title) {
-  return Scaffold(
-    appBar: AppBar(
-      centerTitle: true,
-      title: Text(title),
-      backgroundColor: PICKASSO_PURPLE_MATERIAL_COLOR,
-    ),
-    body: Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        mainAxisSize: MainAxisSize.min,
-        children: const [
-          CircularProgressIndicator(),
-          Text("Chargement"),
-        ],
-      ),
-    ),
-  );
-}
