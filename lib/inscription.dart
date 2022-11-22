@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pickasso/Entity/Student.dart';
+import 'package:pickasso/Entity/student.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 const supabaseUrl = 'https://ypvwtkhhwqvbgykwalyf.supabase.co';
@@ -74,15 +74,15 @@ class InputField extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       child: Container(
-       child: Padding (
+        child: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
-              Padding (
-                padding: const EdgeInsets.fromLTRB(0,0,0,10),
-                child : Text(
-                  label+' : ',
+              Padding(
+                padding: const EdgeInsets.fromLTRB(0, 0, 0, 10),
+                child: Text(
+                  label + ' : ',
                   textScaleFactor: 1.2,
                   textAlign: TextAlign.left,
                   style: TextStyle(
@@ -126,7 +126,7 @@ class RegisterButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  TextButton(
+    return TextButton(
       style: flatButtonStyle,
       onPressed: () {},
       child: Text(
