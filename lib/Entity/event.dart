@@ -13,7 +13,7 @@ class Event {
   double prix;
   int nbplace;
   String illustrationid;
-  DateTime datetime;
+  String datetime;
   int assoId;
 
   factory Event.fromJson(Map<String, dynamic> json) => _$EventFromJson(json);

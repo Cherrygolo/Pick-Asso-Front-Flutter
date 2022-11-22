@@ -1,16 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
-import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/colors.dart';
-
-String buildDatetime(DateTime dateTime) {
-  String minute = "${dateTime.minute}";
-  if (minute.length == 1) {
-    minute = "0$minute";
-  }
-  return "${dateTime.day}/${dateTime.month}/${dateTime.year}   ${dateTime.hour}:${minute}";
-}
 
 Widget rowTitle(FilActualiteLoaded state, int i) {
   return Row(
@@ -38,7 +29,7 @@ Widget rowDateTime(FilActualiteLoaded state, int i) {
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       Text(
-        buildDatetime(state.listEvent[i].datetime),
+        state.listEvent[i].datetime,
         textAlign: TextAlign.center,
         style: const TextStyle(
           fontSize: 20,
@@ -48,18 +39,35 @@ Widget rowDateTime(FilActualiteLoaded state, int i) {
   );
 }
 
-Widget rowImage(FilActualiteLoaded state, int i) {
+Widget rowImage(FilActualiteLoaded state, int i, BuildContext context) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      state.listEvent[i].illustrationid.isNotEmpty
-          ? Image.network(
+      if (state.listEvent[i].illustrationid.isNotEmpty)
+        SizedBox(
+          height: 200,
+          width: 350,
+          child: InkWell(
+            onTap: () => showDialog(
+                builder: (BuildContext context) => AlertDialog(
+                  backgroundColor: Colors.transparent,
+                  insetPadding: const EdgeInsets.all(2),
+                  title: Container(
+                    decoration: const BoxDecoration(),
+                    width: MediaQuery.of(context).size.width,
+                    child: Expanded(
+                      child: Image.network(
+                        state.listEvent[i].illustrationid,
+                      ),
+                    ),
+                  ),
+                ),
+                context: context),
+            child: Image.network(
               state.listEvent[i].illustrationid,
-              height: 200,
-              width: 350,
-              fit: BoxFit.fitWidth,
-            )
-          : const Text(""),
+            ),
+          ),
+        )
     ],
   );
 }
@@ -107,17 +115,20 @@ Widget rowFooter(FilActualiteLoaded state, int i) {
   );
 }
 
-Widget columnFilActualite(FilActualiteLoaded state, int i) {
-    return Column(
-      children: [
-        const Padding(padding: EdgeInsets.all(20.0)),
-        rowTitle(state, i),
-        rowDateTime(state, i),
-        rowImage(state, i),
-        rowDescription(state, i),
-        const Padding(padding: EdgeInsets.all(20.0)),
-        rowFooter(state, i),
-        const Padding(padding: EdgeInsets.all(20.0)),
-      ],
-    );
+Widget columnFilActualite(FilActualiteLoaded state, int i, BuildContext context) {
+  return Column(
+    children: [
+      const Padding(padding: EdgeInsets.all(20.0)),
+      rowTitle(state, i),
+      const Padding(padding: EdgeInsets.all(5.0)),
+      rowDateTime(state, i),
+      const Padding(padding: EdgeInsets.all(5.0)),
+      rowImage(state, i, context),
+      const Padding(padding: EdgeInsets.all(5.0)),
+      rowDescription(state, i),
+      const Padding(padding: EdgeInsets.all(20.0)),
+      rowFooter(state, i),
+      const Padding(padding: EdgeInsets.all(20.0)),
+    ],
+  );
 }

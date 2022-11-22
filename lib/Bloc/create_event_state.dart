@@ -4,7 +4,9 @@ part of 'create_event_cubit.dart';
 abstract class CreateEventState {}
 
 class CreateEventRefresh extends CreateEventState {
-  String errorMessage;
+  final String errorMessage;
+  final String confirmMessage;
+  final String pathImage;
 
-  CreateEventRefresh(this.errorMessage);
+  CreateEventRefresh(this.errorMessage,this.confirmMessage,this.pathImage);
 }

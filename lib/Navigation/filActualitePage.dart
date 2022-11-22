@@ -52,7 +52,7 @@ class _FilActualiteState extends State<FilActualite> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: columnFilActualite(state, i),
+                            child: columnFilActualite(state, i, context),
                           ),
                         );
                       }),
