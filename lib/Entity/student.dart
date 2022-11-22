@@ -4,12 +4,13 @@ part 'student.g.dart';
 
 @JsonSerializable()
 class Student {
-  Student(this.id, this.username, this.avatarId, this.userId);
+  Student(this.id, this.username, this.mail, this.userId, this.avatarId);
 
   int id;
   String username;
-  int avatarId;
+  String mail;
   String userId;
+  int avatarId;
 
   factory Student.fromJson(Map<String, dynamic> json) =>
       _$StudentFromJson(json);

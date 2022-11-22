@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
 import 'package:pickasso/connexion_cubit.dart';
+import 'package:pickasso/Navigation/filActualite.dart';
+import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-const supabaseUrl = 'https://ypvwtkhhwqvbgykwalyf.supabase.co';
-const supabaseKey =
-    'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlwdnd0a2hod3F2Ymd5a3dhbHlmIiwicm9sZSI6ImFub24iLCJpYXQiOjE2Njc5MDMxOTIsImV4cCI6MTk4MzQ3OTE5Mn0.uoSYszrI9j1b8EZqiEQEvj7_Hxi9N7Sp7gvAKsOO0p4';
+import 'Utils/CustomWidget/commonWidget.dart';
+import 'inscription.dart';
+
+const supabaseUrl = databaseUtils.SUPABASE_URL;
+const supabaseKey = databaseUtils.SUPABASE_KEY;
 
 void main() async {
   // Initialisation de la connexion à Supabase pour utiliser la bdd
@@ -21,16 +25,15 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Pick-Asso',
-      theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
-      home: const MyHomePage(title: 'Connexion'),
-    );
+    return CustomMaterialApp(MyHomePage(title: "Pick-Asso"));
   }
 }
 
 class AuthentificationForm extends StatefulWidget {
-  const AuthentificationForm({Key? key}) : super(key: key);
+  const AuthentificationForm({required this.onConnection, Key? key})
+      : super(key: key);
+
+  final VoidCallback onConnection;
 
   @override
   _AuthentificationFormState createState() => _AuthentificationFormState();
@@ -162,12 +165,11 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                   ]),
             );
           } else if (state is ConnexionSuccess) {
-            print(state.connectedStudent);
-            return Text(
+            print(
                 "Utilisateur ${state.connectedStudent?.username} connecté avec succès !");
-            // Rediriger vers le fil d'actualité
+            return const Text("Vous allez être rediriger !");
           } else {
-            return Text(
+            return const Text(
                 "Une erreur est survenu. Essayez de redémarrer l'application");
           }
         },
@@ -223,6 +225,12 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
       print("SUCESS Auth username : ${studentFound.username}");
 
       context.read<ConnexionCubit>().connexionSucceed(studentFound);
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+            builder: (context) => const FilActualite(title: "Actualité")),
+      );
       //context.read<ConnexionCubit>().errorFound("");
 
     } on AuthException catch (ex) {
@@ -265,6 +273,14 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  void goToFilActualite() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+          builder: (context) => const FilActualite(title: "Actualité")),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -273,9 +289,9 @@ class _MyHomePageState extends State<MyHomePage> {
         title: Text(widget.title),
         //backgroundColor: Color.fromARGB(255, 146, 99, 135),
       ),
-      body: const Center(
+      body: Center(
         child: SingleChildScrollView(
-          child: AuthentificationForm(),
+          child: AuthentificationForm(onConnection: goToFilActualite),
         ),
       ),
     );
