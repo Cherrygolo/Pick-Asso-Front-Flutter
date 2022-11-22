@@ -30,10 +30,7 @@ class MyApp extends StatelessWidget {
 }
 
 class AuthentificationForm extends StatefulWidget {
-  const AuthentificationForm({required this.onConnection, Key? key})
-      : super(key: key);
-
-  final VoidCallback onConnection;
+  const AuthentificationForm({Key? key}) : super(key: key);
 
   @override
   _AuthentificationFormState createState() => _AuthentificationFormState();
@@ -273,14 +270,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  void goToFilActualite() {
-    Navigator.push(
-      context,
-      MaterialPageRoute(
-          builder: (context) => const FilActualite(title: "Actualité")),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -291,7 +280,7 @@ class _MyHomePageState extends State<MyHomePage> {
       ),
       body: Center(
         child: SingleChildScrollView(
-          child: AuthentificationForm(onConnection: goToFilActualite),
+          child: AuthentificationForm(),
         ),
       ),
     );
