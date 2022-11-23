@@ -4,7 +4,6 @@ import 'Utils/CustomWidget/PageWidget/inscriptionPageWidget.dart';
 import 'Utils/Helper/inscriptionPageHelper.dart';
 
 class InscriptionPage extends StatelessWidget {
-
   const InscriptionPage({super.key});
 
   @override
@@ -16,7 +15,6 @@ class InscriptionPage extends StatelessWidget {
 class MyHomePage extends StatefulWidget {
   const MyHomePage({super.key, required this.title});
 
-
   final String title;
 
   @override
@@ -24,24 +22,27 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
   @override
   Widget build(BuildContext context) {
-    var helper =  InscriptionPageHelper(context);
+    var helper = InscriptionPageHelper(context);
     return Scaffold(
       appBar: AppBar(
         centerTitle: true,
         title: Text(widget.title),
       ),
-      body: SingleChildScrollView (
-        child : Center(
+      body: SingleChildScrollView(
+        child: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: <Widget>[
               InputField("Nom d'utilisateur", helper.userNameController, false),
               InputField("Adresse Mail", helper.mailController, false),
               InputField("Mot de passe", helper.passwordController, true),
-              RegisterButton(subscribeMethod: (){helper.register();},)
+              RegisterButton(
+                subscribeMethod: () {
+                  helper.register();
+                },
+              )
             ],
           ),
         ),
