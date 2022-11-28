@@ -62,10 +62,10 @@ class InfoInputFieldWrapper {
 
 List<Widget> getAssoInfoWidget(Association asso) {
   List<StatelessWidget> widgets = [];
-  widgets.add(DisplayInfoBlock(
-      "Description", asso.description.toString(), TextEditingController(), (){}, false));
-  widgets.add(DisplayInfoBlock(
-      "Adresse", asso.address.toString(), TextEditingController(), (){}, false));
+  widgets.add(DisplayInfoBlock("Description", asso.description.toString(),
+      TextEditingController(), () {}, false));
+  widgets.add(DisplayInfoBlock("Adresse", asso.address.toString(),
+      TextEditingController(), () {}, false));
   return widgets;
 }
 
@@ -79,12 +79,12 @@ class AssoEditionPage extends StatefulWidget {
 }
 
 class _AssoEditionPageState extends State<AssoEditionPage> {
-
   List<Widget> infoWidgets = [];
   List<NewInfoFieldInputWrapper> newInfoAsso = [];
+  DescriptionAssoState? currentState;
+  BuildContext? currentBloc;
 
-
-  void updateInfoField(List<InfoInputFieldWrapper> wrappers, DescriptionAssoLoaded state) {
+  void updateInfoField(List<InfoInputFieldWrapper> wrappers) {
     for (InfoInputFieldWrapper wrapper in wrappers) {
       if (wrapper.haveChange()) {
         wrapper.updatePojoValue();
@@ -95,7 +95,11 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       info.insertInfoField();
     }
     deleteAssoInfo();
-    state.indexToHide = [];
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+          this.currentState as DescriptionAssoLoaded?;
+      currentState!.indexToHide = [];
+    }
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -104,32 +108,42 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     );
   }
 
-  void abortUpdateInfoField(DescriptionAssoLoaded state){
-    state.indexToHide = [];
+  void abortUpdateInfoField() {
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+          this.currentState as DescriptionAssoLoaded?;
+      currentState!.indexToHide = [];
+    }
     Navigator.push(
-      context,
-      MaterialPageRoute(
-          builder: (context) =>
-          const assoDescriptionAssoPage(title: "Pick-Asso")
-      )
-    );
+        context,
+        MaterialPageRoute(
+            builder: (context) =>
+                const assoDescriptionAssoPage(title: "Pick-Asso")));
   }
 
-  void addAssoInfosToDelete(AssociationInfo asso, BuildContext bloc, DescriptionAssoLoaded state) {
-    myAssoInfosToDelete.add(asso);
-    bloc.read<DescriptionAssoCubit>().addIdToRemove(asso.id);
-    Association monAsso = state.asso;
-    List<AssociationInfo> myAssoInfos = state.assoInfos;
-    List<InfoInputFieldWrapper> wrappers = [];
+  void addAssoInfosToDelete(AssociationInfo asso) {
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+          this.currentState as DescriptionAssoLoaded?;
+      myAssoInfosToDelete.add(asso);
+      currentBloc!.read<DescriptionAssoCubit>().addIdToRemove(asso.id);
+      List<InfoInputFieldWrapper> wrappers = [];
+      buildWidgetFromDatabase(currentState, wrappers);
+      setState(() {});
+    }
+  }
 
+  void buildWidgetFromDatabase(DescriptionAssoLoaded? currentState,
+      List<InfoInputFieldWrapper> wrappers) {
+    Association monAsso = currentState!.asso;
+    List<AssociationInfo> myAssoInfos = currentState!.assoInfos;
     List<DisplayInfoBlock> maList =
-    convertAssoInfoInWidget(myAssoInfos, wrappers, context, state.indexToHide, state);
+        convertAssoInfoInWidget(myAssoInfos, wrappers);
     infoWidgets = [];
     if (infoWidgets.isEmpty) {
       infoWidgets.addAll(getAssoInfoWidget(monAsso));
       infoWidgets.addAll(maList);
     }
-    setState(() {});
   }
 
   void deleteAssoInfo() async {
@@ -137,34 +151,39 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       final data = await supabase
           .from('associationInformation')
           .delete()
-          .match({ 'id': info.id });
+          .match({'id': info.id});
     }
   }
 
-  void createNewInfoField(List<Widget> widgets) {
+  void createNewInfoField() {
     TextEditingController labelController = TextEditingController();
     TextEditingController valueController = TextEditingController();
     newInfoAsso.add(NewInfoFieldInputWrapper(labelController, valueController));
-    widgets.add(NewInfoBloc(labelController, valueController));
+    infoWidgets.add(NewInfoBloc(labelController, valueController));
     setState(() {});
   }
 
   List<DisplayInfoBlock> convertAssoInfoInWidget(
-      List<AssociationInfo> assoInfos, List<InfoInputFieldWrapper> wrappers, BuildContext bloc, List<int> idToHide, DescriptionAssoLoaded state) {
+      List<AssociationInfo> assoInfos, List<InfoInputFieldWrapper> wrappers) {
     List<DisplayInfoBlock> widgets = [];
-    for (AssociationInfo assoInfo in assoInfos) {
-      if (!idToHide.contains(assoInfo.id)) {
-        TextEditingController controller = TextEditingController();
-        DisplayInfoBlock newWidget = DisplayInfoBlock(
-            assoInfo.infoName.toString(),
-            assoInfo.infoValue.toString(), controller, () {
-          addAssoInfosToDelete(assoInfo, bloc, state);
-        }, true);
-        newWidget.indentifyId = assoInfo.id;
-        ;
-        widgets.add(newWidget);
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+          this.currentState as DescriptionAssoLoaded?;
+      for (AssociationInfo assoInfo in assoInfos) {
+        if (!currentState!.indexToHide.contains(assoInfo.id)) {
+          TextEditingController controller = TextEditingController();
+          DisplayInfoBlock newWidget = DisplayInfoBlock(
+              assoInfo.infoName.toString(),
+              assoInfo.infoValue.toString(),
+              controller, () {
+            addAssoInfosToDelete(assoInfo);
+          }, true);
+          newWidget.indentifyId = assoInfo.id;
+          ;
+          widgets.add(newWidget);
 
-        wrappers.add(InfoInputFieldWrapper(controller, assoInfo));
+          wrappers.add(InfoInputFieldWrapper(controller, assoInfo));
+        }
       }
     }
     return widgets;
@@ -177,20 +196,18 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
         if (state is DescriptionAssoInitial) {
           myAssoInfosToDelete = [];
           context.read<DescriptionAssoCubit>().getAssoInfo();
+          currentState = state;
+          currentBloc = context;
           return loading("Chargement");
         } else if (state is DescriptionAssoLoading) {
+          currentState = state;
+          currentBloc = context;
           return loading("Chargement ");
         } else if (state is DescriptionAssoLoaded) {
+          currentState = state;
           Association monAsso = state.asso;
-          List<AssociationInfo> myAssoInfos = state.assoInfos;
           List<InfoInputFieldWrapper> wrappers = [];
-
-          List<DisplayInfoBlock> maList =
-              convertAssoInfoInWidget(myAssoInfos, wrappers, context, state.indexToHide, state);
-          if (infoWidgets.isEmpty) {
-            infoWidgets.addAll(getAssoInfoWidget(monAsso));
-            infoWidgets.addAll(maList);
-          }
+          buildWidgetFromDatabase(state, wrappers);
 
           return Scaffold(
             appBar: AppBar(
@@ -200,8 +217,11 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
             ),
             body: Column(
               children: [
-                AssoHeader(monAsso.name.toString(), (){updateInfoField(wrappers, state);},
-            (){abortUpdateInfoField(state);}),
+                AssoHeader(monAsso.name.toString(), () {
+                  updateInfoField(wrappers);
+                }, () {
+                  abortUpdateInfoField();
+                }),
                 Flexible(
                   child: SingleChildScrollView(
                     child: Column(
@@ -213,7 +233,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
                           ),
                         ),
                         AddInfoButton(() {
-                          createNewInfoField(infoWidgets);
+                          createNewInfoField();
                         }),
                       ],
                     ),
