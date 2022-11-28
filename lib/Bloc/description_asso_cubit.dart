@@ -24,7 +24,15 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     Association myAsso = assos.first;
     final resultAssoInfo = await supabase.from("associationInformation").select("*").filter("assoId", "eq", myAsso.id.toString());
     List<AssociationInfo> assoInfos = (resultAssoInfo as List).map((assoInfo) => AssociationInfo.fromJson(assoInfo)).toList();
+    List<int> idToHide = [];
+    emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide));
+  }
 
-    emit(DescriptionAssoLoaded(myAsso, assoInfos));
+  void addIdToRemove(int id) {
+    Association newAsso = (this.state as DescriptionAssoLoaded).asso;
+    List<AssociationInfo> assoInfo = (this.state as DescriptionAssoLoaded).assoInfos;
+    List<int> newList = (this.state as DescriptionAssoLoaded).indexToHide;
+    newList.add(id);
+    emit(DescriptionAssoLoaded(newAsso, assoInfo, newList));
   }
 }

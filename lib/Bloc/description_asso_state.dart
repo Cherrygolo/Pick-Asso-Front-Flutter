@@ -10,8 +10,9 @@ class DescriptionAssoLoading extends DescriptionAssoState {}
 class DescriptionAssoLoaded extends DescriptionAssoState {
   Association asso;
   List<AssociationInfo> assoInfos;
+  List<int> indexToHide;
 
-  DescriptionAssoLoaded(@required this.asso, @required this.assoInfos);
+  DescriptionAssoLoaded(@required this.asso, @required this.assoInfos, @required this.indexToHide);
 
 
 }

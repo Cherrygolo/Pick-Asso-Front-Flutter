@@ -19,34 +19,51 @@ class AssoHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child :Padding (
-        padding: const EdgeInsets.fromLTRB(15,15,15,15),
-        child: Row (
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children : [
-            Column(
-              children : [
-                Text(
-                    this.assoName,
-                    textScaleFactor: 3.5,
-                    textAlign: TextAlign.left,
-                    style: TextStyle(
-                      color: PICKASSO_RED_COLOR,
-                      decoration: TextDecoration.underline,
-                    )
-                ),
-                ElevatedButton(
-                  style: BASE_BUTTON_STYLE,
-                  onPressed: editMethod,
-                  child: const Text('Editer'),
-                ),
-              ] ,
+      child : Container (
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(0),
+          boxShadow: const [
+            BoxShadow(
+                color: Colors.grey,
+                blurRadius: 5,
+                spreadRadius: 1,
+                offset: Offset(4, 4)
             ),
-            Text ("Japan")
           ],
+          color: Colors.white,
         ),
+        child : Padding (
+          padding: const EdgeInsets.fromLTRB(0,15, 0,15),
+          child: Row (
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children : [
+              Column(
+                children : [
+                  Text(
+                      this.assoName,
+                      textScaleFactor: 3.5,
+                      textAlign: TextAlign.left,
+                      style: TextStyle(
+                        color: PICKASSO_RED_COLOR,
+                        decoration: TextDecoration.underline,
+                      )
+                  ),
+                  ElevatedButton(
+                    style: BASE_BUTTON_STYLE,
+                    onPressed: editMethod,
+                    child: const Text('Editer'),
+                  ),
+                ] ,
+              ),
+              Text ("Japan")
+            ],
+          ),
+        ),
+
+
       ),
+
     );
   }
 }

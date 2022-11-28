@@ -14,7 +14,9 @@ class AssoHeader extends StatelessWidget {
 
   VoidCallback saveMethod;
 
-  AssoHeader(@required this.assoName, @required this.saveMethod);
+  VoidCallback abortMethod;
+
+  AssoHeader(@required this.assoName, @required this.saveMethod, @required this.abortMethod);
 
   @override
   Widget build(BuildContext context) {
@@ -32,31 +34,46 @@ class AssoHeader extends StatelessWidget {
             ],
             color: Colors.white,
           ),
-         child : Row (
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children : [
-            Column(
-              children : [
-                Text(
-                    this.assoName,
-                    textScaleFactor: 3.5,
-                    textAlign: TextAlign.left,
-                    style: TextStyle(
-                      color: PICKASSO_RED_COLOR,
-                      decoration: TextDecoration.underline,
-                    )
-                ),
-                ElevatedButton(
-                  style: BASE_BUTTON_STYLE,
-                  onPressed: saveMethod,
-                  child: const Text('Sauvegarder'),
-                ),
-              ] ,
-            ),
-            Text ("Japan")
-          ],
-        ),
+         child : Padding (
+           padding: const EdgeInsets.fromLTRB(0,15, 0,15),
+           child: Row (
+             mainAxisAlignment: MainAxisAlignment.center,
+             crossAxisAlignment: CrossAxisAlignment.center,
+             children : [
+               Column(
+                 children : [
+                   Text(
+                       this.assoName,
+                       textScaleFactor: 3.5,
+                       textAlign: TextAlign.left,
+                       style: TextStyle(
+                         color: PICKASSO_RED_COLOR,
+                         decoration: TextDecoration.underline,
+                       )
+                   ),
+                   Row(
+                     children: [
+                       ElevatedButton(
+                         style: BASE_BUTTON_STYLE,
+                         onPressed: saveMethod,
+                         child: const Text('Sauvegarder'),
+                       ),
+                       Padding(padding: const EdgeInsets.fromLTRB(15,0, 0,15)),
+                       ElevatedButton(
+                         style: DANGER_BUTTON_STYLE,
+                         onPressed: abortMethod,
+                         child: const Text('Annuler'),
+                       )
+                     ],
+                   )
+
+                 ] ,
+               ),
+               Text ("Japan")
+             ],
+           ),
+      ),
+
 
       ),
 
@@ -66,29 +83,33 @@ class AssoHeader extends StatelessWidget {
 
 class DisplayInfoBlock extends StatelessWidget {
 
-  DisplayInfoBlock(@required this.label, @required this.content, @required this.controller);
+  DisplayInfoBlock(@required this.label, @required this.content, @required this.controller, @required this.deleteMethod, this.deletableField);
 
   String label;
   String content;
   TextEditingController controller;
-
+  VoidCallback deleteMethod;
+  bool deletableField = false;
+  int? indentifyId;
 
   double textScaleFactor = 1.2;
 
   @override
   Widget build(BuildContext context) {
+    List<Widget> body = [];
+    body.add(InfoLabel(label, textScaleFactor));
+    body.add(InfoContent(content, controller),);
+    if (deletableField) {
+      body.add(RemoveInfoButton(deleteMethod));
+    }
     return Column(
-
       children: [
          Padding(
-           padding: const EdgeInsets.fromLTRB(0,15, 0,15),
+           padding: const EdgeInsets.fromLTRB(0,4, 0,4),
            child : Column (
             children: [
               Row (
-                children: [
-                  InfoLabel(label, textScaleFactor),
-                  InfoContent(content, controller)
-                ],
+                children: body,
               ),
             ],
            ),
@@ -246,4 +267,24 @@ class AddInfoButton extends StatelessWidget {
 
 }
 
+class RemoveInfoButton extends StatelessWidget {
+
+  RemoveInfoButton(@required this.removeMethod);
+
+  VoidCallback removeMethod;
+
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+        onPressed: removeMethod,
+        child: Icon(Icons.remove, color: Colors.white),
+        style: ElevatedButton.styleFrom(
+          shape: CircleBorder(),
+          padding: EdgeInsets.all(7),
+          backgroundColor: PICKASSO_RED_COLOR, // <-- Button color
+        ),
+    );
+  }
+
+}
 
