@@ -11,18 +11,6 @@ import 'package:pickasso/main.dart';
 
 import '../Entity/student.dart';
 
-const drawerHeader = UserAccountsDrawerHeader(
-  accountName: Text(
-    "Account name",
-  ),
-  accountEmail: Text(
-    "Account Email",
-  ),
-  currentAccountPicture: CircleAvatar(
-    child: FlutterLogo(size: 42.0),
-  ),
-);
-
 Widget constructConnectedUserAccountsDrawerHeader(
     BuildContext context, Student connectedStudent) {
   print(context.read<AuthenticationCubit>().state);
