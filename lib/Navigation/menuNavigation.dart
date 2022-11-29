@@ -11,6 +11,22 @@ import 'package:pickasso/main.dart';
 
 import '../Entity/student.dart';
 
+/**
+ * Retourne l'avatar a utiliser pour un étudiant connecté :
+ * Son avatar personnalisé, s'il en a renseigné un,
+ * l'avatar par défaut sinon
+ */
+ImageProvider getStudentAvatar(Student student) {
+  if (student.avatarId == null || student.avatarId.isEmpty) {
+    return Image.asset('assets/defaultAvatar.png').image;
+  }
+  return NetworkImage(student.avatarId);
+}
+
+/**
+ * Construit le header dédié à l'affichage des informations
+ * de l'étudiant connecté, dans menu de navigation
+ */
 Widget constructConnectedUserAccountsDrawerHeader(
     BuildContext context, Student connectedStudent) {
   print(context.read<AuthenticationCubit>().state);
@@ -19,11 +35,14 @@ Widget constructConnectedUserAccountsDrawerHeader(
     accountName: Text(connectedStudent!.username),
     accountEmail: Text(connectedStudent.mail),
     currentAccountPicture: CircleAvatar(
-      backgroundImage: NetworkImage(connectedStudent.avatarId),
+      backgroundImage: getStudentAvatar(connectedStudent),
     ),
   );
 }
 
+/**
+ * Widget correspondant au menu de navigation
+ */
 Widget listViewMenu(BuildContext context, Student connectedStudent) {
   return CustomScrollView(
     physics: const NeverScrollableScrollPhysics(),
