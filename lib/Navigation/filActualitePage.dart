@@ -4,7 +4,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
-import 'package:pickasso/Navigation/filActualiteWidget.dart';
+import 'package:pickasso/Utils/CustomWidget/PageWidget/filActualiteWidget.dart';
+import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 
 class FilActualite extends StatefulWidget {
   const FilActualite({super.key, required this.title});
@@ -51,7 +52,7 @@ class _FilActualiteState extends State<FilActualite> {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(20),
                             ),
-                            child: columnFilActualite(state, i),
+                            child: columnFilActualite(state, i, context),
                           ),
                         );
                       }),

@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Bloc/description_asso_cubit.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:pickasso/Utils/colors.dart';
 
 class CustomMaterialApp extends StatelessWidget {
 
-  CustomMaterialApp(@required this.homepage);
+  CustomMaterialApp (this.homepage, {super.key});
 
   StatefulWidget homepage;
 
@@ -14,11 +15,55 @@ class CustomMaterialApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocProvider(
       create: (context) => DescriptionAssoCubit(),
-      child: MaterialApp(
+        child:  MaterialApp(
+        debugShowCheckedModeBanner: false,
+        localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
+        supportedLocales: const [
+          Locale('en'),
+        ],
         title: 'Pick-Asso',
         theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
         home: homepage,
-      ),
+      )
     );
   }
+}
+
+Widget loading(String title) {
+  return Scaffold(
+    appBar: AppBar(
+      centerTitle: true,
+      title: Text(title),
+      backgroundColor: PICKASSO_PURPLE_MATERIAL_COLOR,
+    ),
+    body: Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisSize: MainAxisSize.min,
+        children: const [
+          CircularProgressIndicator(),
+          Text("Chargement"),
+        ],
+      ),
+    ),
+  );
+}
+
+InputDecoration decorationTextField(){
+  return InputDecoration(
+    focusedBorder: OutlineInputBorder(
+      borderSide: const BorderSide(
+          width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderSide: const BorderSide(
+          width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
+      borderRadius: BorderRadius.circular(10),
+    ),
+    filled: true,
+    fillColor: const Color.fromRGBO(218, 218, 218, 100),
+    contentPadding: const EdgeInsets.all(10.0),
+  );
 }
