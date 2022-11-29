@@ -4,8 +4,12 @@
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Bloc/authentication_cubit.dart';
 import 'package:pickasso/Navigation/filActualite.dart';
 import 'package:pickasso/main.dart';
+
+import '../Entity/student.dart';
 
 const drawerHeader = UserAccountsDrawerHeader(
   accountName: Text(
@@ -19,15 +23,29 @@ const drawerHeader = UserAccountsDrawerHeader(
   ),
 );
 
-Widget listViewMenu(BuildContext context) {
+Widget constructConnectedUserAccountsDrawerHeader(
+    BuildContext context, Student connectedStudent) {
+  print(context.read<AuthenticationCubit>().state);
+
+  return UserAccountsDrawerHeader(
+    accountName: Text(connectedStudent!.username),
+    accountEmail: Text(connectedStudent.mail),
+    currentAccountPicture: CircleAvatar(
+      backgroundImage: NetworkImage(connectedStudent.avatarId),
+    ),
+  );
+}
+
+Widget listViewMenu(BuildContext context, Student connectedStudent) {
   return CustomScrollView(
-    physics: NeverScrollableScrollPhysics(),
+    physics: const NeverScrollableScrollPhysics(),
     slivers: [
       SliverToBoxAdapter(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            drawerHeader,
+            constructConnectedUserAccountsDrawerHeader(
+                context, connectedStudent),
             ListTile(
               title: const Text(
                 "ACTUALITE",
@@ -37,8 +55,9 @@ Widget listViewMenu(BuildContext context) {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                      builder: (context) =>
-                          const FilActualite(title: "Actualité")),
+                      builder: (context) => FilActualite(
+                          title: "Actualité",
+                          connectedStudent: connectedStudent)),
                 );
               },
             ),
