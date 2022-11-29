@@ -67,3 +67,41 @@ InputDecoration decorationTextField(){
     contentPadding: const EdgeInsets.all(10.0),
   );
 }
+
+class ClickableImage extends StatelessWidget {
+
+  double height;
+  double width;
+  String imgLink;
+
+  ClickableImage(@required this.height , @required this.width, @required this.imgLink);
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: this.height,
+      width: this.width,
+      child: InkWell(
+        onTap: () => showDialog(
+            builder: (BuildContext context) => AlertDialog(
+              backgroundColor: Colors.transparent,
+              insetPadding: const EdgeInsets.all(2),
+              title: Container(
+                decoration: const BoxDecoration(),
+                width: MediaQuery.of(context).size.width,
+                child: Flex(
+                  direction: Axis.horizontal,
+                  children: [ Expanded(
+                    child: Image.network(imgLink),
+                  ),
+                  ],
+                ),
+              ),
+            ),
+            context: context),
+        child: Image.network(imgLink),
+      ),
+    );
+  }
+
+}

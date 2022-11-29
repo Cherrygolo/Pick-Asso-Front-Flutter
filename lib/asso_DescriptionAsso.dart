@@ -1,18 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pickasso/Entity/student.dart';
-import 'package:pickasso/Navigation/filActualiteWidget.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:pickasso/editionAsso.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:pickasso/Utils/colors.dart';
-
 import 'Bloc/description_asso_cubit.dart';
 import 'Entity/association.dart';
 import 'Entity/associationInfo.dart';
 import 'Utils/CustomWidget/PageWidget/asso_DescriptionAssoWidget.dart';
 import 'Utils/CustomWidget/commonWidget.dart';
-import 'inscription.dart';
+
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
@@ -79,6 +75,7 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
             return loading("Chargement ");
           } else if (state is DescriptionAssoLoaded) {
             Association monAsso = state.asso;
+            print(state.asso.avatarId);
             List<AssociationInfo> myAssoInfos = state.assoInfos;
             List<Widget> infoWidgets = [];
             infoWidgets.addAll(getAssoInfoWidget(monAsso));
@@ -94,7 +91,8 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
                 children: [
                   AssoHeader(monAsso.name.toString(), () {
                     goToEdition();
-                  }),
+                  },
+                  monAsso.avatarId.toString()),
                   Flexible(
                     child: SingleChildScrollView(
                       child: Padding(

@@ -3,6 +3,7 @@ import 'dart:ffi';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:pickasso/Entity/association.dart';
+import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -14,7 +15,9 @@ class AssoHeader extends StatelessWidget {
 
   VoidCallback editMethod;
 
-  AssoHeader(@required this.assoName, @required this.editMethod);
+  String assoImageId;
+
+  AssoHeader(@required this.assoName, @required this.editMethod, @required this.assoImageId);
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +59,8 @@ class AssoHeader extends StatelessWidget {
                   ),
                 ] ,
               ),
-              Text ("Japan")
+              Padding (padding: const EdgeInsets.fromLTRB(20,0, 0,0)),
+              ClickableImage(100, 100, assoImageId),
             ],
           ),
         ),

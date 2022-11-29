@@ -11,7 +11,7 @@ Association _$AssociationFromJson(Map<String, dynamic> json) => Association(
       json['name'] as String?,
       json['description'] as String?,
       json['address'] as String?,
-      json['avatarid'] as String?,
+      json['avatarId'] as String?,
     );
 
 Map<String, dynamic> _$AssociationToJson(Association instance) =>
@@ -20,5 +20,5 @@ Map<String, dynamic> _$AssociationToJson(Association instance) =>
       'name': instance.name,
       'description': instance.description,
       'address': instance.address,
-      'avatarid': instance.avatarid,
+      'avatarId': instance.avatarId,
     };

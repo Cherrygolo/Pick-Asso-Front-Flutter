@@ -13,13 +13,13 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
   DescriptionAssoCubit() : super(DescriptionAssoInitial());
 
   void getAssoInfo() async {
-
     emit(DescriptionAssoLoading());
     final resultAsso = await supabase.from("association").select("*").filter("name", "eq", "Asso Test");
     List<Association> assos = (resultAsso as List).map((asso) => Association.fromJson(asso)).toList();
     print(assos.length);
     for (var a in assos) {
       print(a.name);
+      print(a.avatarId);
     }
     Association myAsso = assos.first;
     final resultAssoInfo = await supabase.from("associationInformation").select("*").filter("assoId", "eq", myAsso.id.toString());
@@ -35,4 +35,19 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     newList.add(id);
     emit(DescriptionAssoLoaded(newAsso, assoInfo, newList));
   }
+
+  void updateAssoInfo() async {
+    final resultAsso = await supabase.from("association").select("*").filter("name", "eq", "Asso Test");
+    List<Association> assos = (resultAsso as List).map((asso) => Association.fromJson(asso)).toList();
+    print(assos.length);
+    for (var a in assos) {
+      print(a.name);
+    }
+    Association myAsso = assos.first;
+    final resultAssoInfo = await supabase.from("associationInformation").select("*").filter("assoId", "eq", myAsso.id.toString());
+    List<AssociationInfo> assoInfos = (resultAssoInfo as List).map((assoInfo) => AssociationInfo.fromJson(assoInfo)).toList();
+    List<int> idToHide = (this.state as DescriptionAssoLoaded).indexToHide;
+    emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide));
+  }
+
 }

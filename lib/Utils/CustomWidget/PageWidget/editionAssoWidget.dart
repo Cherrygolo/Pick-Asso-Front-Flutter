@@ -3,20 +3,20 @@ import 'dart:ffi';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:pickasso/Entity/association.dart';
-import 'package:pickasso/Utils/databaseUtils.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-
 import '../../colors.dart';
+import '../commonWidget.dart';
 
 class AssoHeader extends StatelessWidget {
 
-  String assoName;
+  Association asso;
 
   VoidCallback saveMethod;
 
   VoidCallback abortMethod;
 
-  AssoHeader(@required this.assoName, @required this.saveMethod, @required this.abortMethod);
+  VoidCallback uploadImageMethod;
+
+  AssoHeader(@required this.asso, @required this.saveMethod, @required this.abortMethod, @required this.uploadImageMethod);
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +43,7 @@ class AssoHeader extends StatelessWidget {
                Column(
                  children : [
                    Text(
-                       this.assoName,
+                       this.asso.name.toString(),
                        textScaleFactor: 3.5,
                        textAlign: TextAlign.left,
                        style: TextStyle(
@@ -69,7 +69,17 @@ class AssoHeader extends StatelessWidget {
 
                  ] ,
                ),
-               Text ("Japan")
+               Padding(padding: const EdgeInsets.fromLTRB(50,0, 0,0)),
+               Column(
+                 children: [
+                   ClickableImage(50, 50, this.asso.avatarId.toString()),
+                   ElevatedButton(
+                       style: BASE_BUTTON_STYLE,
+                       onPressed: uploadImageMethod,
+                       child: const Text("Choisir")
+                   ),
+                 ],
+               )
              ],
            ),
       ),

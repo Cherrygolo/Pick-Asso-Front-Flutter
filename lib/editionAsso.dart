@@ -1,15 +1,16 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pickasso/Navigation/filActualiteWidget.dart';
-
+import 'package:image_picker/image_picker.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:pickasso/asso_DescriptionAsso.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
 import 'Bloc/description_asso_cubit.dart';
 import 'Entity/association.dart';
 import 'Entity/associationInfo.dart';
 import 'Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
+import 'Utils/CustomWidget/commonWidget.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
@@ -60,14 +61,7 @@ class InfoInputFieldWrapper {
   }
 }
 
-List<Widget> getAssoInfoWidget(Association asso) {
-  List<StatelessWidget> widgets = [];
-  widgets.add(DisplayInfoBlock("Description", asso.description.toString(),
-      TextEditingController(), () {}, false));
-  widgets.add(DisplayInfoBlock("Adresse", asso.address.toString(),
-      TextEditingController(), () {}, false));
-  return widgets;
-}
+
 
 class AssoEditionPage extends StatefulWidget {
   const AssoEditionPage({super.key, required this.title});
@@ -83,8 +77,71 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
   List<NewInfoFieldInputWrapper> newInfoAsso = [];
   DescriptionAssoState? currentState;
   BuildContext? currentBloc;
+  TextEditingController imageController = TextEditingController() ;
+  TextEditingController adresseController = TextEditingController() ;
+  TextEditingController descriptionController = TextEditingController() ;
+  ImagePicker picker = ImagePicker();
+
+  Future<void> getImage() async {
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if(pickedFile != null){
+      imageController.text = pickedFile.path;
+    }
+  }
+
+  List<Widget> getAssoInfoWidget(Association asso) {
+    List<StatelessWidget> widgets = [];
+    widgets.add(DisplayInfoBlock("Description", asso.description.toString(), descriptionController, () {}, false));
+    widgets.add(DisplayInfoBlock("Adresse", asso.address.toString(),
+        adresseController, () {}, false));
+    return widgets;
+  }
+
+
+  Future<void> updateAsso() async {
+    Association? asso;
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+      this.currentState as DescriptionAssoLoaded?;
+      asso = currentState!.asso;
+    }
+    await supabase.from("association").upsert(
+        {
+          'id': asso!.id ,
+          'name':asso!.name ,
+          'description': descriptionController.text,
+          'address': adresseController.text,
+        }).select();
+    if (imageController.text.isNotEmpty) {
+      updateImage();
+    }
+    currentBloc!.read<DescriptionAssoCubit>().updateAssoInfo();
+  }
+
+  Future<void> updateImage() async {
+    Association? asso;
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+      this.currentState as DescriptionAssoLoaded?;
+      asso = currentState!.asso;
+    }
+    String imageSupabase = "";
+    String image = imageController.text;
+    if(image.isNotEmpty){
+      await supabase.storage.from("imageevent").upload(image, File(image));
+      imageSupabase = supabase.storage.from("imageevent").getPublicUrl(image.substring(1));
+    }
+    await supabase.from("association").upsert(
+        {
+          'id': asso!.id ,
+          'avatarId': imageSupabase,
+        }).select();
+  }
+
+
 
   void updateInfoField(List<InfoInputFieldWrapper> wrappers) {
+
     for (InfoInputFieldWrapper wrapper in wrappers) {
       if (wrapper.haveChange()) {
         wrapper.updatePojoValue();
@@ -100,6 +157,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           this.currentState as DescriptionAssoLoaded?;
       currentState!.indexToHide = [];
     }
+    updateAsso();
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -139,7 +197,9 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     List<AssociationInfo> myAssoInfos = currentState!.assoInfos;
     List<DisplayInfoBlock> maList =
         convertAssoInfoInWidget(myAssoInfos, wrappers);
-    infoWidgets = [];
+    if (infoWidgets.isEmpty) {
+      infoWidgets = [];
+    }
     if (infoWidgets.isEmpty) {
       infoWidgets.addAll(getAssoInfoWidget(monAsso));
       infoWidgets.addAll(maList);
@@ -205,6 +265,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           return loading("Chargement ");
         } else if (state is DescriptionAssoLoaded) {
           currentState = state;
+          currentBloc = context;
           Association monAsso = state.asso;
           List<InfoInputFieldWrapper> wrappers = [];
           buildWidgetFromDatabase(state, wrappers);
@@ -217,11 +278,17 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
             ),
             body: Column(
               children: [
-                AssoHeader(monAsso.name.toString(), () {
-                  updateInfoField(wrappers);
-                }, () {
-                  abortUpdateInfoField();
-                }),
+                AssoHeader(monAsso,
+                  () {
+                    updateInfoField(wrappers);
+                  },
+                  () {
+                    abortUpdateInfoField();
+                  },
+                  () {
+                    getImage();
+                  },
+                ),
                 Flexible(
                   child: SingleChildScrollView(
                     child: Column(
