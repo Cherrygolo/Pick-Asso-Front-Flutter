@@ -10,7 +10,7 @@ Student _$StudentFromJson(Map<String, dynamic> json) => Student(
       json['id'] as int,
       json['username'] as String,
       json['userId'] as String,
-      json['avatarId'] as int,
+      json['avatarId'] as String,
       json['mail'] as String,
       json['role'] as int,
     );

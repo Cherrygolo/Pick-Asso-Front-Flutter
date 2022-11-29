@@ -45,8 +45,9 @@ Widget loading(String title) {
   );
 }
 
-InputDecoration decorationTextField(){
+InputDecoration decorationTextField([String? text]){
   return InputDecoration(
+    hintText: text,
     focusedBorder: OutlineInputBorder(
       borderSide: const BorderSide(
           width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
@@ -60,5 +61,25 @@ InputDecoration decorationTextField(){
     filled: true,
     fillColor: const Color.fromRGBO(218, 218, 218, 100),
     contentPadding: const EdgeInsets.all(10.0),
+  );
+}
+
+Widget textField(String hintText, double heigth, double width,
+    TextEditingController controller, bool isDate, int nbLine) {
+  return Row(
+    children: [
+      const Padding(padding: EdgeInsets.all(10.0)),
+      Flexible(
+        child: SizedBox(
+          width: width,
+          height: heigth,
+          child: TextField(
+            maxLines: nbLine,
+            decoration: decorationTextField(),
+            controller: controller,
+          ),
+        ),
+      ),
+    ],
   );
 }

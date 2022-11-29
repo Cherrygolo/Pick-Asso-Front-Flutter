@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
 import 'package:pickasso/Navigation/filActualitePage.dart';
 import 'package:pickasso/Navigation/creationEventPage.dart';
-import 'package:pickasso/connexion_cubit.dart';
+import 'package:pickasso/Bloc/connexion_cubit.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'Utils/CustomWidget/commonWidget.dart';
-import 'Utils/CustomWidget/PageWidget/inscriptionPageWidget.dart';
-import 'Utils/Helper/inscriptionPageHelper.dart';
+import '../Utils/CustomWidget/commonWidget.dart';
+import '../Utils/CustomWidget/PageWidget/inscriptionPageWidget.dart';
+import '../Utils/Helper/inscriptionPageHelper.dart';
 
 class InscriptionPage extends StatelessWidget {
   const InscriptionPage({super.key});

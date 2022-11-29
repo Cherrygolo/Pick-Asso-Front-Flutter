@@ -4,6 +4,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:pickasso/Navigation/filActualitePage.dart';
+import 'package:pickasso/Navigation/rechercheAssociationPage.dart';
 import 'package:pickasso/main.dart';
 
 const drawerHeader = UserAccountsDrawerHeader(
@@ -53,7 +54,14 @@ Widget listViewMenu(BuildContext context) {
                 "RECHERCHE",
               ),
               leading: const Icon(Icons.search),
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                      const RechercheAssociation(title: "Recherche d'association")),
+                );
+              },
             ),
             ListTile(
               title: const Text(

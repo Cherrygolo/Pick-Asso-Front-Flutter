@@ -27,26 +27,6 @@ Widget texteColored(String text, Color? colors){
   );
 }
 
-Widget textField(String hintText, double heigth, double width,
-    TextEditingController controller, bool isDate, int nbLine) {
-  return Row(
-    children: [
-      const Padding(padding: EdgeInsets.all(10.0)),
-      Flexible(
-        child: SizedBox(
-          width: width,
-          height: heigth,
-          child: TextField(
-            maxLines: nbLine,
-            decoration: decorationTextField(),
-            controller: controller,
-          ),
-        ),
-      ),
-    ],
-  );
-}
-
 Widget nbPlaceEtPrixText (TextEditingController nbPlaceController, TextEditingController prixController){
 
   return Row(

@@ -11,7 +11,7 @@ class Student{
   String username;
   String mail;
   String userId;
-  int avatarId;
+  String avatarId;
   int role;
 
   factory Student.fromJson(Map<String, dynamic> json) =>

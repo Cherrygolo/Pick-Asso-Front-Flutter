@@ -4,11 +4,11 @@ part of 'connexion_cubit.dart';
 abstract class ConnexionState {}
 
 class ConnexionNotEtablished extends ConnexionState {
-  String globalErrorMsg;
+  final String globalErrorMsg;
   ConnexionNotEtablished(this.globalErrorMsg);
 }
 
 class ConnexionSuccess extends ConnexionState {
-  Student? connectedStudent;
+  final Student? connectedStudent;
   ConnexionSuccess(this.connectedStudent);
 }

@@ -1,6 +1,6 @@
-import 'package:bloc/bloc.dart';
-import 'package:meta/meta.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Entity/student.dart';
+import 'package:flutter/cupertino.dart';
 
 part 'connexion_state.dart';
 
