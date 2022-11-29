@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
 import 'package:pickasso/Navigation/filActualitePage.dart';
 import 'package:pickasso/Navigation/creationEventPage.dart';
-import 'package:pickasso/connexion_cubit.dart';
+import 'package:pickasso/Bloc/authentication_cubit.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
+import 'package:pickasso/inscription.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -25,7 +26,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomMaterialApp(MyHomePage(title: "Pick-Asso"));
+    return CustomMaterialApp(const MyHomePage(title: "Pick-Asso"));
   }
 }
 
@@ -49,10 +50,10 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
     /* Rafraichissement de la page de connexion en temps réel
     au fur et à mesure des tentative de connexion*/
     return BlocProvider(
-      create: (context) => ConnexionCubit(),
-      child: BlocBuilder<ConnexionCubit, ConnexionState>(
+      create: (context) => AuthenticationCubit(),
+      child: BlocBuilder<AuthenticationCubit, AuthenticationState>(
         builder: (context, state) {
-          if (state is ConnexionNotEtablished) {
+          if (state.status.isNotEtablished) {
             return Form(
               key: _formKey,
               autovalidateMode: AutovalidateMode.always,
@@ -103,7 +104,7 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                           hintText: 'Adresse email',
                         ),
                         onSaved: (value) {
-                          emailAddress = value!;
+                          emailAddress = (value!).trim();
                         },
                         validator: (value) {
                           if (value == null || value.isEmpty) {
@@ -159,9 +160,20 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                       style: BASE_BUTTON_STYLE,
                       child: const Text('Connexion'),
                     ),
+                    ElevatedButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const InscriptionPage()),
+                        );
+                      },
+                      style: BASE_BUTTON_STYLE,
+                      child: const Text('Inscription'),
+                    ),
                   ]),
             );
-          } else if (state is ConnexionSuccess) {
+          } else if (state.status.isEtablished) {
             print(
                 "Utilisateur ${state.connectedStudent?.username} connecté avec succès !");
             return const Text("Vous allez être rediriger !");
@@ -179,7 +191,7 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
         context: context,
         barrierDismissible: false,
         builder: (BuildContext context) {
-          return Center(
+          return const Center(
             child: CircularProgressIndicator(),
           );
         });
@@ -200,10 +212,9 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
           .signInWithPassword(email: emailAddress, password: password);
 
       if (resultAuth.user == null) {
-        globalErrorMsg =
-            "Aucun utilisateur ne correspond aux identifiants donnés.";
+        context.read<AuthenticationCubit>().errorFound(
+            "Aucun utilisateur ne correspond aux identifiants donnés.");
         removeLoadingAnimation(context);
-        return;
       } else {
         print("SUCESS user found");
         removeLoadingAnimation(context);
@@ -221,35 +232,34 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
 
       print("SUCESS Auth username : ${studentFound.username}");
 
-      context.read<ConnexionCubit>().connexionSucceed(studentFound);
+      context.read<AuthenticationCubit>().connexionSucceed(studentFound);
 
-      Navigator.pushReplacement(
+      Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => const FilActualite(title: "Actualité")),
+            builder: (context) => FilActualite(
+                title: "Actualité", connectedStudent: studentFound)),
       );
-      //context.read<ConnexionCubit>().errorFound("");
-
     } on AuthException catch (ex) {
       switch (ex.message) {
         case "Invalid login credentials":
           {
             context
-                .read<ConnexionCubit>()
+                .read<AuthenticationCubit>()
                 .errorFound("Identifiants incorrects");
             removeLoadingAnimation(context);
           }
           break;
         case "Email not confirmed":
           {
-            context.read<ConnexionCubit>().errorFound(
+            context.read<AuthenticationCubit>().errorFound(
                 "Veuillez confirmer votre adresse email avant de vous connecter.");
             removeLoadingAnimation(context);
           }
           break;
         default:
           {
-            context.read<ConnexionCubit>().errorFound("${ex.message}");
+            context.read<AuthenticationCubit>().errorFound("${ex.message}");
             removeLoadingAnimation(context);
           }
           break;
@@ -275,7 +285,7 @@ class _MyHomePageState extends State<MyHomePage> {
   TextEditingController passwordController = TextEditingController();
 
   void getUser() async {
-   /* print(
+    /* print(
         "username : ${usernameController.text}, password : ${passwordController.text}");*/
     final result = await supabase.from("student").select("*");
     List<Student> users =
@@ -283,13 +293,6 @@ class _MyHomePageState extends State<MyHomePage> {
     for (var element in users) {
       print(element.username);
     }
-  }
-
-  void goToFilActualite(){
-    Navigator.push(
-      context,
-      MaterialPageRoute(builder: (context) => const CreationEvent(title: "Création d'évenement")),
-    );
   }
 
   @override

@@ -9,10 +9,14 @@ import 'package:pickasso/Utils/CustomWidget/PageWidget/creationEventPageWidget.d
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 
+import '../Entity/student.dart';
+
 class CreationEvent extends StatefulWidget {
-  const CreationEvent({super.key, required this.title});
+  const CreationEvent(
+      {super.key, required this.title, required this.connectedStudent});
 
   final String title;
+  final Student connectedStudent;
 
   @override
   State<CreationEvent> createState() => _CreationEventState();
@@ -37,7 +41,7 @@ class _CreationEventState extends State<CreationEvent> {
           if (state is CreateEventRefresh) {
             return Scaffold(
               drawer: Drawer(
-                child: listViewMenu(context),
+                child: listViewMenu(context, widget.connectedStudent),
               ),
               appBar: AppBar(
                 centerTitle: true,
@@ -121,14 +125,13 @@ class _CreationEventState extends State<CreationEvent> {
                                   if (pickedTime != null) {
                                     String hour = "${pickedTime.hour}";
                                     String min = "${pickedTime.minute}";
-                                    if(pickedTime.hour < 10) {
+                                    if (pickedTime.hour < 10) {
                                       hour = "0$hour";
                                     }
-                                    if(pickedTime.minute <10){
+                                    if (pickedTime.minute < 10) {
                                       min = "0$min";
                                     }
-                                    String formattedTime =
-                                        "$hour:$min";
+                                    String formattedTime = "$hour:$min";
                                     setState(() {
                                       hourPickController.text =
                                           formattedTime; //set output date to TextField value.
@@ -146,29 +149,33 @@ class _CreationEventState extends State<CreationEvent> {
                       const Padding(padding: EdgeInsets.all(10.0)),
                       ElevatedButton(
                         onPressed: () async {
-                          final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
-                          if(pickedFile != null){
+                          final XFile? pickedFile = await picker.pickImage(
+                              source: ImageSource.gallery);
+                          if (pickedFile != null) {
                             imageController.text = pickedFile.path;
-                            context.read<CreateEventCubit>().refresh(state.errorMessage, pickedFile.path);
+                            context
+                                .read<CreateEventCubit>()
+                                .refresh(state.errorMessage, pickedFile.path);
                           }
-                          },
+                        },
                         style: BASE_BUTTON_STYLE,
                         child: const Text('Ajouter une image...'),
                       ),
-                      if(state.pathImage.isNotEmpty) Row(
-                        children: [
-                          const Padding(padding: EdgeInsets.all(10.0)),
-                          Flexible(
-                            child: SizedBox(
-                              width: 350,
-                              height: 300,
-                              child: Image(
-                                image: FileImage(File(state.pathImage)),
+                      if (state.pathImage.isNotEmpty)
+                        Row(
+                          children: [
+                            const Padding(padding: EdgeInsets.all(10.0)),
+                            Flexible(
+                              child: SizedBox(
+                                width: 350,
+                                height: 300,
+                                child: Image(
+                                  image: FileImage(File(state.pathImage)),
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
                       const Padding(padding: EdgeInsets.all(10.0)),
                       texte("Description : ", true),
                       const Padding(padding: EdgeInsets.all(10.0)),
