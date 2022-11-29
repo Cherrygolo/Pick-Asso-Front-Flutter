@@ -1,5 +1,5 @@
 # https://hub.docker.com/_/dart
-image: dart:2.17
+image: "cirrusci/flutter:stable"
 
 variables:
   PUB_VARS: "--platform vm --timeout 30s --concurrency=6 --test-randomize-ordering-seed=random --reporter=expanded"
