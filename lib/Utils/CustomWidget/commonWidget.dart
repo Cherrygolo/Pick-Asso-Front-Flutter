@@ -27,7 +27,9 @@ class CustomMaterialApp extends StatelessWidget {
         title: 'Pick-Asso',
         theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
         home: homepage,
+        debugShowCheckedModeBanner: false,
       ),
+
     );
   }
 }
