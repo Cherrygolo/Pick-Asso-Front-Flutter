@@ -1,25 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Bloc/authentication_cubit.dart';
 import 'package:pickasso/Utils/colors.dart';
 
-class CustomMaterialApp extends StatelessWidget {
+import '../../Bloc/fil_actualite_cubit.dart';
 
-  CustomMaterialApp (this.homepage, {super.key});
+class CustomMaterialApp extends StatelessWidget {
+  CustomMaterialApp(this.homepage, {super.key});
 
   StatefulWidget homepage;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
-      supportedLocales: const [
-        Locale('en'),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => FilActualiteCubit(),
+        ),
+        BlocProvider(
+          create: (context) => AuthenticationCubit(),
+        ),
       ],
-      title: 'Pick-Asso',
-      theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
-      home: homepage,
+      child: MaterialApp(
+        title: 'Pick-Asso',
+        theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
+        home: homepage,
+      ),
     );
   }
 }
@@ -49,13 +57,13 @@ InputDecoration decorationTextField([String? text]){
   return InputDecoration(
     hintText: text,
     focusedBorder: OutlineInputBorder(
-      borderSide: const BorderSide(
-          width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
+      borderSide:
+          const BorderSide(width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
       borderRadius: BorderRadius.circular(10),
     ),
     enabledBorder: OutlineInputBorder(
-      borderSide: const BorderSide(
-          width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
+      borderSide:
+          const BorderSide(width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
       borderRadius: BorderRadius.circular(10),
     ),
     filled: true,

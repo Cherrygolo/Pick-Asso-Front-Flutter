@@ -20,6 +20,6 @@ Map<String, dynamic> _$StudentToJson(Student instance) => <String, dynamic>{
       'username': instance.username,
       'mail': instance.mail,
       'userId': instance.userId,
-      'avatarId': instance.avatarId,
       'role': instance.role,
+      'avatarId': instance.avatarId,
     };
