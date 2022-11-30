@@ -8,8 +8,7 @@ import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/creationEventPageWidget.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
-
-import '../Entity/student.dart';
+import 'package:pickasso/Entity/student.dart';
 
 class CreationEvent extends StatefulWidget {
   const CreationEvent(

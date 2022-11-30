@@ -6,9 +6,8 @@ import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/filActualiteWidget.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
-
-import '../Bloc/authentication_cubit.dart';
-import '../Entity/student.dart';
+import 'package:pickasso/Bloc/authentication_cubit.dart';
+import 'package:pickasso/Entity/student.dart';
 
 class FilActualite extends StatefulWidget {
   const FilActualite(

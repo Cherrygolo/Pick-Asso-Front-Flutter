@@ -3,7 +3,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:multi_select_flutter/dialog/multi_select_dialog_field.dart';
-import 'package:pickasso/Navigation/rechercheAssociationPage.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/rechercheAssociationPageWidget.dart';
 import 'package:multi_select_flutter/util/multi_select_item.dart';
 import 'package:pickasso/Bloc/recherche_association_cubit.dart';
@@ -11,11 +10,13 @@ import 'package:pickasso/Entity/theme.dart';
 import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
+import 'package:pickasso/Entity/student.dart';
 
 class RechercheAssociation extends StatefulWidget {
-  const RechercheAssociation({super.key, required this.title});
+  const RechercheAssociation({super.key, required this.title, required this.connectedStudent});
 
   final String title;
+  final Student connectedStudent;
 
   @override
   State<RechercheAssociation> createState() => _RechercheAssociationState();
@@ -46,7 +47,7 @@ class _RechercheAssociationState extends State<RechercheAssociation> {
 
             return Scaffold(
               drawer: Drawer(
-                child: listViewMenu(context),
+                child: listViewMenu(context, widget.connectedStudent),
               ),
               appBar: AppBar(
                 centerTitle: true,
