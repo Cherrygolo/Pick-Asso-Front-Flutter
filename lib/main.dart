@@ -203,7 +203,15 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
 
   void connectUser(
       String emailAddress, String password, BuildContext context) async {
-    print("emailAddress : ${emailAddress}, password : ${password}");
+    // Vérification de l'accès à internet avant de tenter une connexion utilisateur
+    InternetConnectionChecker internetCoChecker = InternetConnectionChecker();
+    bool hasAccessToInternetConnection =
+        await internetCoChecker.hasAccessToInternetConnection();
+    if (!hasAccessToInternetConnection) {
+      context.read<AuthenticationCubit>().errorFound(NO_INTERNET_CO_ACCESS_MSG);
+      return;
+    }
+
     try {
       showLoadingAnimation(context);
 
