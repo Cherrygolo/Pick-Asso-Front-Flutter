@@ -19,7 +19,7 @@ class InternetConnectionChecker {
       contenu renvoyé pour vérifier l'accès à internet*/
       final response = await InternetAddress.lookup('www.fast.com');
       return response.isNotEmpty;
-    } finally {
+    } on SocketException catch (_) {
       return false;
     }
   }
