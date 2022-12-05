@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
-import 'package:pickasso/Navigation/filActualitePage.dart';
-import 'package:pickasso/Navigation/creationEventPage.dart';
 import 'package:pickasso/Bloc/authentication_cubit.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
-import 'package:pickasso/inscription.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'Navigation/filActualitePage.dart';
 import 'Utils/CustomWidget/commonWidget.dart';
+import 'Utils/InternetConnectionChecker.dart';
+import 'inscription.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
+
+const NO_INTERNET_CO_ACCESS_MSG = "Pas d'accès internet";
+const NO_USER_MATCH_CREDENTIALS_MSG =
+    "Aucun utilisateur ne correspond aux identifiants donnés.";
+const NEED_EMAIL_CONFIRMATION_MSG =
+    "Veuillez confirmer votre adresse email avant de vous connecter.";
 
 void main() async {
   // Initialisation de la connexion à Supabase pour utiliser la bdd
@@ -66,17 +72,19 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                       alignment: Alignment.center,
                     ),
                     // Affichage des éventuels messages d'erreurs liés à la connexion
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 10,
-                      ),
-                      child: Text(
-                        state.globalErrorMsg,
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.clip, // insert new lines
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold, color: Colors.red),
+                    RichText(
+                      textAlign: TextAlign.center,
+                      text: TextSpan(
+                        children: [
+                          if (state.globalErrorMsg != "")
+                            WidgetSpan(
+                                child: getErrorIcon(state.globalErrorMsg)),
+                          TextSpan(
+                            text: state.globalErrorMsg,
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold, color: Colors.red),
+                          ),
+                        ],
                       ),
                     ),
                     Padding(
@@ -165,7 +173,7 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                         Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => const InscriptionPage()),
+                              builder: (context) => InscriptionPage()),
                         );
                       },
                       style: BASE_BUTTON_STYLE,
@@ -183,6 +191,39 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
           }
         },
       ),
+    );
+  }
+
+  Icon getErrorIcon(String errorMsg) {
+    print("HEEEY");
+    IconData iconDatas;
+
+    switch (errorMsg) {
+      case (NO_INTERNET_CO_ACCESS_MSG):
+        {
+          iconDatas = Icons.signal_wifi_bad;
+        }
+        break;
+      case (NO_USER_MATCH_CREDENTIALS_MSG):
+        {
+          iconDatas = Icons.no_accounts;
+        }
+        break;
+      case (NEED_EMAIL_CONFIRMATION_MSG):
+        {
+          iconDatas = Icons.mark_email_unread;
+        }
+        break;
+      default:
+        {
+          iconDatas = Icons.error;
+        }
+    }
+
+    return Icon(
+      iconDatas,
+      color: Colors.red,
+      size: 24.0,
     );
   }
 
@@ -220,8 +261,9 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
           .signInWithPassword(email: emailAddress, password: password);
 
       if (resultAuth.user == null) {
-        context.read<AuthenticationCubit>().errorFound(
-            "Aucun utilisateur ne correspond aux identifiants donnés.");
+        context
+            .read<AuthenticationCubit>()
+            .errorFound(NO_USER_MATCH_CREDENTIALS_MSG);
         removeLoadingAnimation(context);
       } else {
         print("SUCESS user found");
@@ -234,11 +276,8 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
           .select()
           .eq("userId", resultAuth.user?.id)
           .single();
-      print("username correspondant : ${resultStudent}");
 
       Student studentFound = Student.fromJson(resultStudent);
-
-      print("SUCESS Auth username : ${studentFound.username}");
 
       context.read<AuthenticationCubit>().connexionSucceed(studentFound);
 
@@ -254,14 +293,15 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
           {
             context
                 .read<AuthenticationCubit>()
-                .errorFound("Identifiants incorrects");
+                .errorFound(NO_USER_MATCH_CREDENTIALS_MSG);
             removeLoadingAnimation(context);
           }
           break;
         case "Email not confirmed":
           {
-            context.read<AuthenticationCubit>().errorFound(
-                "Veuillez confirmer votre adresse email avant de vous connecter.");
+            context
+                .read<AuthenticationCubit>()
+                .errorFound(NEED_EMAIL_CONFIRMATION_MSG);
             removeLoadingAnimation(context);
           }
           break;
@@ -288,21 +328,6 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  SupabaseClient supabase = Supabase.instance.client;
-  TextEditingController usernameController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-
-  void getUser() async {
-    /* print(
-        "username : ${usernameController.text}, password : ${passwordController.text}");*/
-    final result = await supabase.from("student").select("*");
-    List<Student> users =
-        (result as List).map((user) => Student.fromJson(user)).toList();
-    for (var element in users) {
-      print(element.username);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
