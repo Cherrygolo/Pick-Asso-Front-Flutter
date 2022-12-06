@@ -38,7 +38,7 @@ class _MyHomePageState extends State<MyHomePage> {
               InputField("Nom d'utilisateur", helper.userNameController, false),
               InputField("Adresse Mail", helper.mailController, false),
               InputField("Mot de passe", helper.passwordController, true),
-              InputField("Confirmation du mot de passe", helper.confirmPasswordControllerbit, true),
+              InputField("Confirmation du mot de passe", helper.confirmPasswordController, true),
               RegisterButton(
                 subscribeMethod: () {
                   helper.register();
