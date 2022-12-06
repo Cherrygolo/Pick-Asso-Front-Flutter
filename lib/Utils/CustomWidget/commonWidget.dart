@@ -54,7 +54,7 @@ class CustomMaterialApp extends StatelessWidget {
         home: homepage,
       ),
 );
-=  }
+ }
 }
 
 Widget loading(String title) {

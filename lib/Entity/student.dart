@@ -10,9 +10,9 @@ class Student {
   int id;
   String username;
   String mail;
-  String userId;
-  int role;
-  String avatarId;
+  String? userId;
+  int? role;
+  String? avatarId;
 
   factory Student.fromJson(Map<String, dynamic> json) =>
       _$StudentFromJson(json);

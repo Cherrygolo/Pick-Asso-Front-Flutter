@@ -21,6 +21,7 @@ class InscriptionPageHelper {
   var userNameController = TextEditingController();
   var mailController = TextEditingController();
   var passwordController = TextEditingController();
+  var confirmPasswordController = TextEditingController();
 
   //#endregion
 
@@ -32,7 +33,9 @@ class InscriptionPageHelper {
     if (_pageFieldsAreEmpty()) {
       _diplaySnackBar('Veuillez remplir les champs du formulaire.');
     } else {
-      if (! await _checkUserMailAlreadyExist(mailController.text)) {
+      if (passwordController.text != confirmPasswordController.text) {
+        _diplaySnackBar('Veuillez saisir des mots de passe similaire  .');
+      } else if (! await _checkUserMailAlreadyExist(mailController.text)) {
         try {
           final AuthResponse res = await supabase.auth.signUp(
             email: mailController.text,

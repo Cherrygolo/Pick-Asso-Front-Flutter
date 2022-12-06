@@ -17,10 +17,10 @@ import 'package:pickasso/Entity/student.dart';
  * l'avatar par défaut sinon
  */
 ImageProvider getStudentAvatar(Student student) {
-  if (student.avatarId == null || student.avatarId.isEmpty) {
+  if (student.avatarId == null || student.avatarId!.isEmpty) {
     return Image.asset('assets/defaultAvatar.png').image;
   }
-  return NetworkImage(student.avatarId);
+  return NetworkImage(student.avatarId!);
 }
 
 /**
