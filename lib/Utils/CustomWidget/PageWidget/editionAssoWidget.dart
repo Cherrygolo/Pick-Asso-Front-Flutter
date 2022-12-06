@@ -2,6 +2,8 @@ import 'dart:ffi';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Bloc/adresse_suggestion_cubit.dart';
 import 'package:pickasso/Entity/association.dart';
 import '../../colors.dart';
 import '../commonWidget.dart';
@@ -108,7 +110,7 @@ class DisplayInfoBlock extends StatelessWidget {
   Widget build(BuildContext context) {
     List<Widget> body = [];
     body.add(InfoLabel(label, textScaleFactor));
-    body.add(InfoContent(content, controller),);
+    body.add(InfoContent(content, controller, (){}));
     if (deletableField) {
       body.add(RemoveInfoButton(deleteMethod));
     }
@@ -123,7 +125,7 @@ class DisplayInfoBlock extends StatelessWidget {
               ),
             ],
            ),
-        ),
+         ),
         const Divider(
           color: PICKASSO_RED_COLOR,
           height: 10.0,
@@ -133,6 +135,102 @@ class DisplayInfoBlock extends StatelessWidget {
     );
   }
 }
+
+class DisplayInfoBlockWithSuggestion extends StatelessWidget {
+
+  DisplayInfoBlockWithSuggestion(@required this.label, @required this.content, @required this.controller, @required this.deleteMethod, this.deletableField, this.suggestion, this.onChangeMethod);
+
+  String label;
+  String content;
+  TextEditingController controller;
+  VoidCallback deleteMethod;
+  Function onChangeMethod;
+  bool deletableField = false;
+  int? indentifyId;
+  List<String> suggestion;
+
+  double textScaleFactor = 1.2;
+
+  @override
+  Widget build(BuildContext context) {
+    List<Widget> body = [];
+    body.add(InfoLabel(label, textScaleFactor));
+    body.add(InfoContent(content, controller, onChangeMethod));
+    if (deletableField) {
+      body.add(RemoveInfoButton(deleteMethod));
+    }
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(0,4, 0,4),
+          child : Column (
+            children: [
+              Row (
+                children: body,
+              ),
+            ],
+          ),
+        ),
+        RecomandedAddress(
+          controller: this.controller,
+        ),
+
+        const Divider(
+          color: PICKASSO_RED_COLOR,
+          height: 10.0,
+          thickness: 2.0,
+        ),
+      ],
+    );
+  }
+}
+
+class RecomandedAddress extends StatefulWidget {
+
+  final suggestion;
+  final controller;
+
+
+  const RecomandedAddress({Key? key, this.suggestion, this.controller}) : super(key: key);
+
+  @override
+  State<RecomandedAddress> createState() => _RecomandedAddressState(this.controller);
+}
+
+class _RecomandedAddressState extends State<RecomandedAddress> {
+
+  TextEditingController controller;
+
+  _RecomandedAddressState(@required this.controller);
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<AdresseSuggestionCubit, List<String>>(
+  builder: (context, state) {
+    double customHeight = 100;
+    if (controller.text == "" || state.isEmpty) { customHeight = 0;}
+    return SizedBox(
+      height: customHeight,
+      child: ListView.builder(
+        itemCount: state.length,
+        prototypeItem: ListTile(
+          title: Text("Ma list"),
+        ),
+        itemBuilder: (context, index) {
+          return GestureDetector(
+            onTap: () {controller.text = state[index]; context.read<AdresseSuggestionCubit>().updateList([]);},
+            child: ListTile(
+              title: Text(state[index]),
+            ),
+          );
+        },
+      ),
+    );
+  },
+);
+  }
+}
+
 
 class NewInfoBloc extends StatelessWidget {
 
@@ -152,11 +250,11 @@ class NewInfoBloc extends StatelessWidget {
               Row (
                 children: [
                   Expanded(
-                      child: InputField(labelController, "")
+                      child: InputField(labelController, "", (){})
                   ),
                   Text(":"),
                   Expanded(
-                      child: InputField(valueController, "")
+                      child: InputField(valueController, "" , (){})
                   ),
                 ],
               ),
@@ -196,24 +294,26 @@ class InfoLabel extends StatelessWidget {
 
 class InfoContent extends StatelessWidget {
 
-  InfoContent(@required this.content, @required this.controller);
+  InfoContent(@required this.content, @required this.controller, this.onChangeMethod);
 
   String content;
   TextEditingController controller;
+  Function onChangeMethod;
 
   Widget build (BuildContext context) {
     return
       Expanded(
-        child: InputField(controller, content)
+        child: InputField(controller, content, onChangeMethod)
       );
   }
 }
 
 class InputField extends StatelessWidget {
-  InputField(@required this.controller, @required this.content);
+  InputField(@required this.controller, @required this.content, this.onChangeMethod);
 
   final String content;
   final TextEditingController controller;
+  Function onChangeMethod;
 
   @override
   Widget build(BuildContext context) {
@@ -228,6 +328,7 @@ class InputField extends StatelessWidget {
               TextField(
                 minLines: 1,
                 maxLines: 500,
+                onChanged: (v) {onChangeMethod(v);},
                 controller: controller,
                 decoration: InputDecoration(
                   focusedBorder: OutlineInputBorder(
@@ -297,4 +398,7 @@ class RemoveInfoButton extends StatelessWidget {
   }
 
 }
+
+
+
 

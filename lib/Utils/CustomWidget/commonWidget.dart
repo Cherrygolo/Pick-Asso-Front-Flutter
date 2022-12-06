@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Bloc/adresse_suggestion_cubit.dart';
 import 'package:pickasso/Bloc/description_asso_cubit.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:pickasso/Utils/colors.dart';
@@ -13,9 +14,16 @@ class CustomMaterialApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
+    return MultiBlocProvider(
+  providers: [
+    BlocProvider(
       create: (context) => DescriptionAssoCubit(),
-        child:  MaterialApp(
+    ),
+    BlocProvider(
+      create: (context) => AdresseSuggestionCubit(),
+    ),
+  ],
+  child: MaterialApp(
         debugShowCheckedModeBanner: false,
         localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
         supportedLocales: const [
@@ -24,8 +32,8 @@ class CustomMaterialApp extends StatelessWidget {
         title: 'Pick-Asso',
         theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
         home: homepage,
-      )
-    );
+      ),
+);
   }
 }
 

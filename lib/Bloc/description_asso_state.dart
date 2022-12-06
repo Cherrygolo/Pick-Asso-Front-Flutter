@@ -11,8 +11,9 @@ class DescriptionAssoLoaded extends DescriptionAssoState {
   Association asso;
   List<AssociationInfo> assoInfos;
   List<int> indexToHide;
+  List<String> adressSuggetion;
 
-  DescriptionAssoLoaded(@required this.asso, @required this.assoInfos, @required this.indexToHide);
+  DescriptionAssoLoaded(@required this.asso, @required this.assoInfos, @required this.indexToHide, @required this.adressSuggetion);
 
 
 }

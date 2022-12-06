@@ -89,7 +89,7 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
               ),
               body: Column(
                 children: [
-                  AssoHeader(monAsso.name.toString(), () {
+                 AssoHeader(monAsso.name.toString(), () {
                     goToEdition();
                   },
                   monAsso.avatarId.toString()),

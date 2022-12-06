@@ -1,12 +1,15 @@
 import 'dart:io';
 
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:pickasso/asso_DescriptionAsso.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'Bloc/adresse_suggestion_cubit.dart';
 import 'Bloc/description_asso_cubit.dart';
+import 'Entity/adresseGouv.dart';
 import 'Entity/association.dart';
 import 'Entity/associationInfo.dart';
 import 'Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
@@ -81,6 +84,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
   TextEditingController adresseController = TextEditingController() ;
   TextEditingController descriptionController = TextEditingController() ;
   ImagePicker picker = ImagePicker();
+  List<String> adressSuggestion = [];
 
   Future<void> getImage() async {
     final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
@@ -89,11 +93,33 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     }
   }
 
+  void updateAdressSugesstion(String fieldContent) async {
+    List<String> res = [];
+    try {
+      var response = await Dio().get('https://api-adresse.data.gouv.fr/search/?q='+fieldContent.replaceAll(" ", "+"));
+      List<AddresseGouv> addresses =
+      (response.data['features'] as List).map((address) {
+        Map<String, dynamic> res = address['properties'];
+        res['x'] = address['geometry']['coordinates'][0];
+        res['y'] = address['geometry']['coordinates'][1];
+        return AddresseGouv.fromJson(res);
+      }).toList();
+      for (AddresseGouv info in addresses) {
+        res.add(info.label);
+      }
+    } catch (e) {
+      print(e);
+    }
+    adressSuggestion = res;
+    context.read<AdresseSuggestionCubit>().updateList(adressSuggestion);
+    
+  }
+
   List<Widget> getAssoInfoWidget(Association asso) {
     List<StatelessWidget> widgets = [];
     widgets.add(DisplayInfoBlock("Description", asso.description.toString(), descriptionController, () {}, false));
-    widgets.add(DisplayInfoBlock("Adresse", asso.address.toString(),
-        adresseController, () {}, false));
+    widgets.add(DisplayInfoBlockWithSuggestion("Adresse", asso.address.toString(),
+        adresseController, () {}, false, adressSuggestion, (v) {updateAdressSugesstion(v);} ));
     return widgets;
   }
 
@@ -204,6 +230,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       infoWidgets.addAll(getAssoInfoWidget(monAsso));
       infoWidgets.addAll(maList);
     }
+
   }
 
   void deleteAssoInfo() async {
@@ -271,44 +298,44 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           buildWidgetFromDatabase(state, wrappers);
 
           return Scaffold(
-            appBar: AppBar(
-              centerTitle: true,
-              title: Text(widget.title),
-              //backgroundColor: Color.fromARGB(255, 146, 99, 135),
-            ),
-            body: Column(
-              children: [
-                AssoHeader(monAsso,
-                  () {
-                    updateInfoField(wrappers);
-                  },
-                  () {
-                    abortUpdateInfoField();
-                  },
-                  () {
-                    getImage();
-                  },
-                ),
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
+                    appBar: AppBar(
+                      centerTitle: true,
+                      title: Text(widget.title),
+                      //backgroundColor: Color.fromARGB(255, 146, 99, 135),
+                    ),
+                    body: Column(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-                          child: Column(
-                            children: infoWidgets,
+                        AssoHeader(monAsso,
+                          () {
+                            updateInfoField(wrappers);
+                          },
+                          () {
+                            abortUpdateInfoField();
+                          },
+                          () {
+                            getImage();
+                          },
+                        ),
+                        Flexible(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                                  child: Column(
+                                    children: infoWidgets,
+                                  ),
+                                ),
+                                AddInfoButton(() {
+                                  createNewInfoField();
+                                }),
+                              ],
+                            ),
                           ),
                         ),
-                        AddInfoButton(() {
-                          createNewInfoField();
-                        }),
                       ],
                     ),
-                  ),
-                ),
-              ],
-            ),
-          );
+                  );
         } else {
           return Text("Error");
         }
