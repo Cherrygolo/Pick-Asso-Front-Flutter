@@ -39,10 +39,6 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
   void updateAssoInfo() async {
     final resultAsso = await supabase.from("association").select("*").filter("name", "eq", "Asso Test");
     List<Association> assos = (resultAsso as List).map((asso) => Association.fromJson(asso)).toList();
-    print(assos.length);
-    for (var a in assos) {
-      print(a.name);
-    }
     Association myAsso = assos.first;
     final resultAssoInfo = await supabase.from("associationInformation").select("*").filter("assoId", "eq", myAsso.id.toString());
     List<AssociationInfo> assoInfos = (resultAssoInfo as List).map((assoInfo) => AssociationInfo.fromJson(assoInfo)).toList();
