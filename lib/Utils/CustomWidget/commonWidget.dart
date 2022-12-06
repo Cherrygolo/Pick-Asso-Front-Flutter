@@ -4,24 +4,44 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Bloc/adresse_suggestion_cubit.dart';
 import 'package:pickasso/Bloc/description_asso_cubit.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:pickasso/Bloc/authentication_cubit.dart';
+import 'package:pickasso/Bloc/create_event_cubit.dart';
+import 'package:pickasso/Bloc/list_abonnement_cubit.dart';
+import 'package:pickasso/Bloc/recherche_association_cubit.dart';
 import 'package:pickasso/Utils/colors.dart';
 
-class CustomMaterialApp extends StatelessWidget {
+import '../../Bloc/fil_actualite_cubit.dart';
 
-  CustomMaterialApp (this.homepage, {super.key});
+class CustomMaterialApp extends StatelessWidget {
+  CustomMaterialApp(this.homepage, {super.key});
 
   StatefulWidget homepage;
 
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-  providers: [
+    providers: [
     BlocProvider(
       create: (context) => DescriptionAssoCubit(),
     ),
     BlocProvider(
       create: (context) => AdresseSuggestionCubit(),
     ),
+    BlocProvider(
+      create: (context) => FilActualiteCubit(),
+    ),
+    BlocProvider(
+      create: (context) => AuthenticationCubit(),
+    ),
+    BlocProvider(
+      create: (context) => CreateEventCubit(),
+    ),
+    BlocProvider(
+      create: (context) => RechercheAssociationCubit(),
+    ),
+    BlocProvider(
+      create: (context) => ListAbonnementCubit(),
+    )
   ],
   child: MaterialApp(
         debugShowCheckedModeBanner: false,
@@ -34,7 +54,7 @@ class CustomMaterialApp extends StatelessWidget {
         home: homepage,
       ),
 );
-  }
+=  }
 }
 
 Widget loading(String title) {
@@ -58,16 +78,17 @@ Widget loading(String title) {
   );
 }
 
-InputDecoration decorationTextField(){
+InputDecoration decorationTextField([String? text]){
   return InputDecoration(
+    hintText: text,
     focusedBorder: OutlineInputBorder(
-      borderSide: const BorderSide(
-          width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
+      borderSide:
+          const BorderSide(width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
       borderRadius: BorderRadius.circular(10),
     ),
     enabledBorder: OutlineInputBorder(
-      borderSide: const BorderSide(
-          width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
+      borderSide:
+          const BorderSide(width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
       borderRadius: BorderRadius.circular(10),
     ),
     filled: true,
@@ -111,5 +132,24 @@ class ClickableImage extends StatelessWidget {
       ),
     );
   }
+}
 
+Widget textField(String hintText, double heigth, double width,
+    TextEditingController controller, bool isDate, int nbLine) {
+  return Row(
+    children: [
+      const Padding(padding: EdgeInsets.all(10.0)),
+      Flexible(
+        child: SizedBox(
+          width: width,
+          height: heigth,
+          child: TextField(
+            maxLines: nbLine,
+            decoration: decorationTextField(),
+            controller: controller,
+          ),
+        ),
+      ),
+    ],
+  );
 }

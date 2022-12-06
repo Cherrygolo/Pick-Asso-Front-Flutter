@@ -6,12 +6,11 @@ part 'association.g.dart';
 class Association {
   Association(this.id, this.name, this.description, this.address, this.avatarId);
 
-  int? id;
-  String? name;
-  String? description;
-  String? address;
-  String? avatarId;
-
+  int id;
+  String name;
+  String description;
+  String address;
+  String avatarId;
 
   factory Association.fromJson(Map<String, dynamic> json) => _$AssociationFromJson(json);
 

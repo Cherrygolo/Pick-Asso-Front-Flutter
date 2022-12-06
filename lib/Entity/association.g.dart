@@ -7,11 +7,11 @@ part of 'association.dart';
 // **************************************************************************
 
 Association _$AssociationFromJson(Map<String, dynamic> json) => Association(
-      json['id'] as int?,
-      json['name'] as String?,
-      json['description'] as String?,
-      json['address'] as String?,
-      json['avatarId'] as String?,
+      json['id'] as int,
+      json['name'] as String,
+      json['description'] as String,
+      json['address'] as String,
+      json['avatarId'] as String,
     );
 
 Map<String, dynamic> _$AssociationToJson(Association instance) =>
