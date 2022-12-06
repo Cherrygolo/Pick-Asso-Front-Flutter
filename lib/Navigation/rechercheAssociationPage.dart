@@ -29,176 +29,173 @@ class _RechercheAssociationState extends State<RechercheAssociation> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => RechercheAssociationCubit(),
-      child: BlocBuilder<RechercheAssociationCubit, RechercheAssociationState>(
-        builder: (context, state) {
-          if (state is RechercheAssociationInitial) {
-            context.read<RechercheAssociationCubit>().getAllAssos();
-            return loading(widget.title);
-          } else if (state is RechercheAssociationLoading) {
-            return loading(widget.title);
-          } else if (state is RechercheAssociationLoaded) {
+    return BlocBuilder<RechercheAssociationCubit, RechercheAssociationState>(
+      builder: (context, state) {
+        if (state is RechercheAssociationInitial) {
+          context.read<RechercheAssociationCubit>().getAllAssos();
+          return loading(widget.title);
+        } else if (state is RechercheAssociationLoading) {
+          return loading(widget.title);
+        } else if (state is RechercheAssociationLoaded) {
 
-            final items = state.listThemes
-                .map((theme) => MultiSelectItem<Themes>(theme, theme.theme))
-                .toList();
-            List<Themes> selectedTheme = [];
+          final items = state.listThemes
+              .map((theme) => MultiSelectItem<Themes>(theme, theme.theme))
+              .toList();
+          List<Themes> selectedTheme = [];
 
-            return Scaffold(
-              drawer: Drawer(
-                child: listViewMenu(context, widget.connectedStudent),
-              ),
-              appBar: AppBar(
-                centerTitle: true,
-                title: Text(widget.title),
-                backgroundColor: PICKASSO_PURPLE_MATERIAL_COLOR,
-              ),
-              body: SafeArea(
+          return Scaffold(
+            drawer: Drawer(
+              child: listViewMenu(context, widget.connectedStudent),
+            ),
+            appBar: AppBar(
+              centerTitle: true,
+              title: Text(widget.title),
+              backgroundColor: PICKASSO_PURPLE_MATERIAL_COLOR,
+            ),
+            body: SafeArea(
+                child: Column(
+              children: [
+                Container(
+                  color: const Color.fromARGB(200, 146, 99, 135),
                   child: Column(
-                children: [
-                  Container(
-                    color: const Color.fromARGB(200, 146, 99, 135),
-                    child: Column(
-                      children: [
-                        const Padding(padding: EdgeInsets.all(10.0)),
-                        if(type == TypeRecherche.nom)
-                          textfieldName(enterText),
-                        if(type == TypeRecherche.theme)
-                          SizedBox(
-                            width: 350,
-                            child: MultiSelectDialogField(
-                              items: items,
-                              title: const Text("Thèmes"),
-                              selectedColor: PICKASSO_MATERIAL_COLOR_ORANGE,
-                              decoration: BoxDecoration(
-                                color: const Color.fromRGBO(218, 218, 218, 100),
-                                borderRadius: const BorderRadius.all(Radius.circular(40)),
-                                border: Border.all(
-                                  color: PICKASSO_MATERIAL_COLOR_ORANGE,
-                                  width: 2,
-                                ),
+                    children: [
+                      const Padding(padding: EdgeInsets.all(10.0)),
+                      if(type == TypeRecherche.nom)
+                        textfieldName(enterText),
+                      if(type == TypeRecherche.theme)
+                        SizedBox(
+                          width: 350,
+                          child: MultiSelectDialogField(
+                            items: items,
+                            title: const Text("Thèmes"),
+                            selectedColor: PICKASSO_MATERIAL_COLOR_ORANGE,
+                            decoration: BoxDecoration(
+                              color: const Color.fromRGBO(218, 218, 218, 100),
+                              borderRadius: const BorderRadius.all(Radius.circular(40)),
+                              border: Border.all(
+                                color: PICKASSO_MATERIAL_COLOR_ORANGE,
+                                width: 2,
                               ),
-                              buttonIcon: const Icon(
-                                Icons.add,
+                            ),
+                            buttonIcon: const Icon(
+                              Icons.add,
+                              color: Colors.black,
+                            ),
+                            buttonText: const Text(
+                              "Thèmes",
+                              style: TextStyle(
                                 color: Colors.black,
+                                fontSize: 16,
                               ),
-                              buttonText: const Text(
-                                "Thèmes",
-                                style: TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 16,
-                                ),
-                              ),
-                              onConfirm: (results) {
-                                selectedTheme = results;
-                              },
+                            ),
+                            onConfirm: (results) {
+                              selectedTheme = results;
+                            },
+                          ),
+                        ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Text("Par nom :"),
+                          Radio<TypeRecherche>(
+                            fillColor: MaterialStateColor.resolveWith((states) => PICKASSO_MATERIAL_COLOR_ORANGE),
+                            value:TypeRecherche.nom,
+                            groupValue: type,
+                            onChanged: (TypeRecherche? value) {
+                              setState(() {
+                                type = value!;
+                              });
+                            },
+                          ),
+                          const Text("Par thème :"),
+                          Radio<TypeRecherche>(
+                            fillColor: MaterialStateColor.resolveWith((states) => PICKASSO_MATERIAL_COLOR_ORANGE),
+                            value:TypeRecherche.theme,
+                            groupValue: type,
+                            onChanged: (TypeRecherche? value) {
+                              setState(() {
+                                type = value!;
+                              });
+                            },
+                          ),
+                        ],
+                      ),
+                      ElevatedButton(
+                          onPressed: () {
+                            if(type == TypeRecherche.nom){
+                              context
+                                  .read<RechercheAssociationCubit>()
+                                  .getAssosByName(state.listAssociation,state.listThemes,enterText.text);
+                            }else if(type == TypeRecherche.theme){
+                              context
+                                  .read<RechercheAssociationCubit>()
+                                  .getAssosByTheme(state.listAssociation,state.listThemes,selectedTheme);
+                            }
+                          },
+                          style: BASE_BUTTON_STYLE,
+                          child: SizedBox(
+                            width: 100.0,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: const [
+                                Text("Rechercher "),
+                                Icon(Icons.search),
+                              ],
                             ),
                           ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Text("Par nom :"),
-                            Radio<TypeRecherche>(
-                              fillColor: MaterialStateColor.resolveWith((states) => PICKASSO_MATERIAL_COLOR_ORANGE),
-                              value:TypeRecherche.nom,
-                              groupValue: type,
-                              onChanged: (TypeRecherche? value) {
-                                setState(() {
-                                  type = value!;
-                                });
-                              },
-                            ),
-                            const Text("Par thème :"),
-                            Radio<TypeRecherche>(
-                              fillColor: MaterialStateColor.resolveWith((states) => PICKASSO_MATERIAL_COLOR_ORANGE),
-                              value:TypeRecherche.theme,
-                              groupValue: type,
-                              onChanged: (TypeRecherche? value) {
-                                setState(() {
-                                  type = value!;
-                                });
-                              },
-                            ),
-                          ],
-                        ),
-                        ElevatedButton(
-                            onPressed: () {
-                              if(type == TypeRecherche.nom){
-                                context
-                                    .read<RechercheAssociationCubit>()
-                                    .getAssosByName(state.listAssociation,state.listThemes,enterText.text);
-                              }else if(type == TypeRecherche.theme){
-                                context
-                                    .read<RechercheAssociationCubit>()
-                                    .getAssosByTheme(state.listAssociation,state.listThemes,selectedTheme);
-                              }
-                            },
-                            style: BASE_BUTTON_STYLE,
-                            child: SizedBox(
-                              width: 100.0,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: const [
-                                  Text("Rechercher "),
-                                  Icon(Icons.search),
-                                ],
-                              ),
-                            ),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
-                  Expanded(
-                    child: ListView.builder(
-                        itemCount: state.listAssociationSelected.length,
-                        itemBuilder: (context, i) {
-                          return Card(
-                              elevation: 10,
-                              margin: const EdgeInsets.all(5.0),
-                              color: PICKASSS_BEIGE_COLOR,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Row(
-                                children: [
-                                  if (state.listAssociationSelected[i].avatarId.isNotEmpty)
-                                    SizedBox(
-                                        width: 100,
-                                        height: 100,
-                                        child: Image.network(state
-                                            .listAssociationSelected[i].avatarId)
+                ),
+                Expanded(
+                  child: ListView.builder(
+                      itemCount: state.listAssociationSelected.length,
+                      itemBuilder: (context, i) {
+                        return Card(
+                            elevation: 10,
+                            margin: const EdgeInsets.all(5.0),
+                            color: PICKASSS_BEIGE_COLOR,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Row(
+                              children: [
+                                if (state.listAssociationSelected[i].avatarId.isNotEmpty)
+                                  SizedBox(
+                                      width: 100,
+                                      height: 100,
+                                      child: Image.network(state
+                                          .listAssociationSelected[i].avatarId)
+                                        ),
+                                Flexible(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: RichText(
+                                      overflow: TextOverflow.clip,
+                                      text: TextSpan(
+                                          style: const TextStyle(
+                                            color: Colors.black,
+                                            decoration: TextDecoration.underline,
+                                            fontWeight: FontWeight.bold,
                                           ),
-                                  Flexible(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: RichText(
-                                        overflow: TextOverflow.clip,
-                                        text: TextSpan(
-                                            style: const TextStyle(
-                                              color: Colors.black,
-                                              decoration: TextDecoration.underline,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                            text: state.listAssociationSelected[i].name,
-                                            recognizer: TapGestureRecognizer()
-                                              ..onTap = () {}
-                                            ),
-                                      ),
+                                          text: state.listAssociationSelected[i].name,
+                                          recognizer: TapGestureRecognizer()
+                                            ..onTap = () {}
+                                          ),
                                     ),
-                                  )
-                                ],
-                              ));
-                        }),
-                  ),
-                ],
-              )),
-            );
-          } else {
-            return const Text("Erreur lors du démarrage de l'application");
-          }
-        },
-      ),
+                                  ),
+                                )
+                              ],
+                            ));
+                      }),
+                ),
+              ],
+            )),
+          );
+        } else {
+          return const Text("Erreur lors du démarrage de l'application");
+        }
+      },
     );
   }
 }

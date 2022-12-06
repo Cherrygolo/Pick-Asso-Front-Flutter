@@ -25,7 +25,6 @@ class _FilActualiteState extends State<FilActualite> {
   Widget build(BuildContext context) {
     return BlocBuilder<FilActualiteCubit, FilActualiteState>(
       builder: (context, state) {
-        print(context.read<AuthenticationCubit>().state.status);
         if (state is FilActualiteInitial) {
           context.read<FilActualiteCubit>().getEvents();
           return loading(widget.title);

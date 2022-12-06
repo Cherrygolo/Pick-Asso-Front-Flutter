@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:pickasso/Navigation/ListAbonnemmentPage.dart';
 import 'package:pickasso/Navigation/filActualitePage.dart';
 import 'package:pickasso/Navigation/rechercheAssociationPage.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -101,7 +102,15 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
                 "ABONNEMENTS",
               ),
               leading: const Icon(Icons.favorite),
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => ListAbonnemment(
+                          title: "Liste d'abonnement",
+                          connectedStudent: connectedStudent)),
+                );
+              },
             ),
           ],
         ),

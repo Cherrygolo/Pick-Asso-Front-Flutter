@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:pickasso/Bloc/authentication_cubit.dart';
+import 'package:pickasso/Bloc/create_event_cubit.dart';
+import 'package:pickasso/Bloc/list_abonnement_cubit.dart';
+import 'package:pickasso/Bloc/recherche_association_cubit.dart';
 import 'package:pickasso/Utils/colors.dart';
 
 import '../../Bloc/fil_actualite_cubit.dart';
@@ -22,6 +25,15 @@ class CustomMaterialApp extends StatelessWidget {
         BlocProvider(
           create: (context) => AuthenticationCubit(),
         ),
+        BlocProvider(
+          create: (context) => CreateEventCubit(),
+        ),
+        BlocProvider(
+          create: (context) => RechercheAssociationCubit(),
+        ),
+        BlocProvider(
+          create: (context) => ListAbonnementCubit(),
+        )
       ],
       child: MaterialApp(
         title: 'Pick-Asso',
