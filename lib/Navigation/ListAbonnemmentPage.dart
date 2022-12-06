@@ -1,8 +1,10 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Bloc/description_asso_cubit.dart';
 import 'package:pickasso/Bloc/list_abonnement_cubit.dart';
 import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Navigation/etuDescriptionAssoPage.dart';
 import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 import 'package:pickasso/Utils/colors.dart';
@@ -45,57 +47,74 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
                     itemCount: state.listAssociation.length,
                     itemBuilder: (context, i) {
                       return Container(
-                        child: Card(
-                            elevation: 10,
-                            margin: const EdgeInsets.all(5.0),
-                            color: PICKASSS_BEIGE_COLOR,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Column(
-                              children: [
-                                Row(
-                                  children: [
-                                    if (state
-                                        .listAssociation[i].avatarId.isNotEmpty)
-                                      SizedBox(
-                                          width: 100,
-                                          height: 100,
-                                          child: Image.network(state
-                                              .listAssociation[i].avatarId)),
-                                    Flexible(
-                                      child: RichText(
-                                        overflow: TextOverflow.clip,
-                                        text: TextSpan(
-                                            style: const TextStyle(
-                                              color: Colors.black,
-                                              decoration:
-                                                  TextDecoration.underline,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                            text: state.listAssociation[i].name,
-                                            recognizer: TapGestureRecognizer()
-                                              ..onTap = () {}),
-                                      ),
-                                    ),
-                                    const Padding(padding: EdgeInsets.all(5.0)),
-                                    ElevatedButton(
-                                      onPressed: () {},
-                                      style: BASE_BUTTON_STYLE,
-                                      child: SizedBox(
-                                        width: 95.0,
-                                        child: Row(
-                                          mainAxisAlignment: MainAxisAlignment.center,
-                                          children: const [
-                                            Text("Se désabonner"),
-                                          ],
+                        child: GestureDetector(
+                          onTap: () {
+                            context.read<DescriptionAssoCubit>().getAssoInfo(
+                                state.listAssociation[i].id,widget.connectedStudent.id);
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      AssoEtuDescriptionAssoPage(
+                                          title: "Information association",
+                                          assoId: state
+                                              .listAssociation[i].id,
+                                          connectedStudent:
+                                          widget.connectedStudent)),
+                            );
+                          },
+                          child: Card(
+                              elevation: 10,
+                              margin: const EdgeInsets.all(5.0),
+                              color: PICKASSS_BEIGE_COLOR,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Column(
+                                children: [
+                                  Row(
+                                    children: [
+                                      if (state
+                                          .listAssociation[i].avatarId.isNotEmpty)
+                                        SizedBox(
+                                            width: 100,
+                                            height: 100,
+                                            child: Image.network(state
+                                                .listAssociation[i].avatarId)),
+                                      Flexible(
+                                        child: RichText(
+                                          overflow: TextOverflow.clip,
+                                          text: TextSpan(
+                                              style: const TextStyle(
+                                                color: Colors.black,
+                                                decoration:
+                                                    TextDecoration.underline,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                              text: state.listAssociation[i].name,
+                                              recognizer: TapGestureRecognizer()
+                                                ..onTap = () {}),
                                         ),
                                       ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            )),
+                                      const Padding(padding: EdgeInsets.all(5.0)),
+                                      ElevatedButton(
+                                        onPressed: () {},
+                                        style: BASE_BUTTON_STYLE,
+                                        child: SizedBox(
+                                          width: 95.0,
+                                          child: Row(
+                                            mainAxisAlignment: MainAxisAlignment.center,
+                                            children: const [
+                                              Text("Se désabonner"),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              )),
+                        ),
                       );
                     }),
               ),

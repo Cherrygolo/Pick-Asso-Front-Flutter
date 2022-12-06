@@ -7,13 +7,13 @@ import 'package:image_picker/image_picker.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:pickasso/asso_DescriptionAsso.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'Bloc/adresse_suggestion_cubit.dart';
-import 'Bloc/description_asso_cubit.dart';
-import 'Entity/adresseGouv.dart';
-import 'Entity/association.dart';
-import 'Entity/associationInfo.dart';
-import 'Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
-import 'Utils/CustomWidget/commonWidget.dart';
+import 'package:pickasso/Bloc/adresse_suggestion_cubit.dart';
+import 'package:pickasso/Bloc/description_asso_cubit.dart';
+import 'package:pickasso/Entity/adresseGouv.dart';
+import 'package:pickasso/Entity/association.dart';
+import 'package:pickasso/Entity/associationInfo.dart';
+import 'package:pickasso/Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
+import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
@@ -282,7 +282,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       builder: (context, state) {
         if (state is DescriptionAssoInitial) {
           myAssoInfosToDelete = [];
-          context.read<DescriptionAssoCubit>().getAssoInfo();
+          context.read<DescriptionAssoCubit>().getAssoInfo(2,8);
           currentState = state;
           currentBloc = context;
           return loading("Chargement");

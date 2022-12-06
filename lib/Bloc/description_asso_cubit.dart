@@ -1,6 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:meta/meta.dart';
+import 'package:pickasso/Entity/abonnemment.dart';
 import 'package:pickasso/Entity/association.dart';
 import 'package:pickasso/Entity/associationInfo.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -15,15 +16,18 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
 
   DescriptionAssoCubit() : super(DescriptionAssoInitial());
 
-  void getAssoInfo() async {
+  void getAssoInfo(int assoId, int userId) async {
     emit(DescriptionAssoLoading());
-    final resultAsso = await supabase.from("association").select("*").filter("name", "eq", "Asso Test");
+    final resultAsso = await supabase.from("association").select("*").eq("id", assoId);
     List<Association> assos = (resultAsso as List).map((asso) => Association.fromJson(asso)).toList();
     Association myAsso = assos.first;
     final resultAssoInfo = await supabase.from("associationInformation").select("*").filter("assoId", "eq", myAsso.id.toString());
     List<AssociationInfo> assoInfos = (resultAssoInfo as List).map((assoInfo) => AssociationInfo.fromJson(assoInfo)).toList();
     List<int> idToHide = [];
     List<String> suggestion = [];
+    final resultAbo = await supabase.from("abonnement").select("*").eq("assoId", assoId).eq("studentId", userId);
+    List<Abonnemment> abo = (resultAbo as List).map((abonnement) => Abonnemment.fromJson(abonnement)).toList();
+    myAsso.isFollow = abo.isNotEmpty;
     emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide, suggestion));
   }
 

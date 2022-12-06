@@ -12,7 +12,7 @@ Association _$AssociationFromJson(Map<String, dynamic> json) => Association(
       json['description'] as String,
       json['address'] as String,
       json['avatarId'] as String,
-    );
+    )..isFollow = json['isFollow'] as bool?;
 
 Map<String, dynamic> _$AssociationToJson(Association instance) =>
     <String, dynamic>{
@@ -21,4 +21,5 @@ Map<String, dynamic> _$AssociationToJson(Association instance) =>
       'description': instance.description,
       'address': instance.address,
       'avatarId': instance.avatarId,
+      'isFollow': instance.isFollow,
     };
