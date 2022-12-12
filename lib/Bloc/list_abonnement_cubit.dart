@@ -18,7 +18,7 @@ class ListAbonnementCubit extends Cubit<ListAbonnementState> {
     List<Association> listAllAssociation =
     (result as List).map((association) => Association.fromJson(association)).toList();
     List<Association> listAssociation = List.empty(growable: true);
-    result = await supabase.from("abonnement").select("*");
+    result = await supabase.from("abonnement").select("*").eq("studentId", studentId);
     List<Abonnemment> listAbonnemment =
     (result).map((abonnemment) => Abonnemment.fromJson(abonnemment)).toList();
     List<int> assoIds = List.empty(growable: true);

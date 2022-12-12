@@ -26,7 +26,7 @@ class _FilActualiteState extends State<FilActualite> {
     return BlocBuilder<FilActualiteCubit, FilActualiteState>(
       builder: (context, state) {
         if (state is FilActualiteInitial) {
-          context.read<FilActualiteCubit>().getEvents();
+          context.read<FilActualiteCubit>().getEvents(widget.connectedStudent.id);
           return loading(widget.title);
         } else if (state is FilActualiteLoading) {
           return loading(widget.title);
@@ -42,7 +42,7 @@ class _FilActualiteState extends State<FilActualite> {
             ),
             body: SafeArea(
               child: RefreshIndicator(
-                onRefresh: context.read<FilActualiteCubit>().getEvents,
+                onRefresh: context.read<FilActualiteCubit>().refresh,
                 child: ListView.builder(
                     itemCount: state.listEvent.length,
                     itemBuilder: (context, i) {

@@ -15,7 +15,9 @@ Event _$EventFromJson(Map<String, dynamic> json) => Event(
       json['illustrationid'] as String,
       json['datetime'] as String,
       json['assoId'] as int,
-    );
+    )
+      ..assoName = json['assoName'] as String?
+      ..assoAvatarId = json['assoAvatarId'] as String?;
 
 Map<String, dynamic> _$EventToJson(Event instance) => <String, dynamic>{
       'eventid': instance.eventid,
@@ -26,4 +28,6 @@ Map<String, dynamic> _$EventToJson(Event instance) => <String, dynamic>{
       'illustrationid': instance.illustrationid,
       'datetime': instance.datetime,
       'assoId': instance.assoId,
+      'assoName': instance.assoName,
+      'assoAvatarId': instance.assoAvatarId,
     };

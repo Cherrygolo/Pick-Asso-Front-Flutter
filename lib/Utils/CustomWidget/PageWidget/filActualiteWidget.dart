@@ -3,6 +3,34 @@ import 'package:flutter/material.dart';
 import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
 import 'package:pickasso/Utils/colors.dart';
 
+Widget rowAsso(FilActualiteLoaded state, int i){
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    children: [
+      const Padding(padding: EdgeInsets.all(10.0)),
+      if (state.listEvent[i].assoAvatarId != null && state.listEvent[i].assoAvatarId!
+          .isNotEmpty)
+        SizedBox(
+            width: 100,
+            height: 100,
+            child: Image.network(state
+                .listEvent[i].assoAvatarId!)),
+      Flexible(
+        child: Text(
+          state.listEvent[i].assoName != null ?
+          state.listEvent[i].assoName! : "",
+          style: const TextStyle(
+            fontSize: 25,
+          ),
+          overflow: TextOverflow.clip,
+          textAlign: TextAlign.center,
+        ),
+      ),
+      const Padding(padding: EdgeInsets.all(10.0)),
+    ],
+  );
+}
+
 Widget rowTitle(FilActualiteLoaded state, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
@@ -124,6 +152,8 @@ Widget columnFilActualite(
     FilActualiteLoaded state, int i, BuildContext context) {
   return Column(
     children: [
+      const Padding(padding: EdgeInsets.all(20.0)),
+      rowAsso(state, i),
       const Padding(padding: EdgeInsets.all(20.0)),
       rowTitle(state, i),
       const Padding(padding: EdgeInsets.all(5.0)),

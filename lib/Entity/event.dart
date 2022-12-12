@@ -16,6 +16,9 @@ class Event {
   String datetime;
   int assoId;
 
+  String? assoName;
+  String? assoAvatarId;
+
   factory Event.fromJson(Map<String, dynamic> json) => _$EventFromJson(json);
 
   Map<String, dynamic> toJson() => _$EventToJson(this);
