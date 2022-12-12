@@ -11,8 +11,6 @@ import 'Utils/CustomWidget/commonWidget.dart';
 import 'Utils/InternetConnectionChecker.dart';
 import 'inscription.dart';
 
-//@TODO mettre fin à la session quand déconnexion + utiliser la session courante
-
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
 
