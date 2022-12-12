@@ -1,14 +1,13 @@
-import 'dart:ffi';
-import 'dart:ui';
-
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Bloc/description_asso_cubit.dart';
 import 'package:pickasso/Entity/association.dart';
+import 'package:pickasso/Entity/student.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 import 'package:pickasso/Utils/colors.dart';
 
 
-Widget AssoEtuHeader(Association myAsso){
+Widget AssoEtuHeader(Association myAsso, BuildContext context, Student currentStudent){
   return Center(
     child : Container (
       decoration: BoxDecoration(
@@ -43,13 +42,17 @@ Widget AssoEtuHeader(Association myAsso){
                 if(myAsso.isFollow != null && myAsso.isFollow!)
                   ElevatedButton(
                     style: DANGER_BUTTON_STYLE,
-                    onPressed: () {},
+                    onPressed: () {
+                      context.read<DescriptionAssoCubit>().unfollow(myAsso.id, currentStudent.id);
+                    },
                     child: const Text('Se désabonner'),
                   ),
                 if(myAsso.isFollow == null || !myAsso.isFollow!)
                   ElevatedButton(
                     style: BASE_BUTTON_STYLE,
-                    onPressed: () {},
+                    onPressed: () {
+                      context.read<DescriptionAssoCubit>().follow(myAsso.id, currentStudent.id);
+                    },
                     child: const Text('S\'abonner'),
                   ),
               ] ,

@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:pickasso/Bloc/list_abonnement_cubit.dart';
 import 'package:pickasso/Navigation/ListAbonnemmentPage.dart';
 import 'package:pickasso/Navigation/filActualitePage.dart';
 import 'package:pickasso/Navigation/rechercheAssociationPage.dart';
@@ -103,6 +104,7 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
               ),
               leading: const Icon(Icons.favorite),
               onTap: () {
+                context.read<ListAbonnementCubit>().getAsso(connectedStudent.id);
                 Navigator.push(
                   context,
                   MaterialPageRoute(

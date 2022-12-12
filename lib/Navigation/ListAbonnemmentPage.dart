@@ -26,7 +26,9 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
     return BlocBuilder<ListAbonnementCubit, ListAbonnementState>(
       builder: (context, state) {
         if (state is ListAbonnementInitial) {
-          context.read<ListAbonnementCubit>().getAsso(widget.connectedStudent.id);
+          context
+              .read<ListAbonnementCubit>()
+              .getAsso(widget.connectedStudent.id);
           return loading(widget.title);
         } else if (state is ListAbonnementLoading) {
           return loading(widget.title);
@@ -50,17 +52,17 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
                         child: GestureDetector(
                           onTap: () {
                             context.read<DescriptionAssoCubit>().getAssoInfo(
-                                state.listAssociation[i].id,widget.connectedStudent.id);
+                                state.listAssociation[i].id,
+                                widget.connectedStudent.id);
                             Navigator.push(
                               context,
                               MaterialPageRoute(
                                   builder: (context) =>
                                       AssoEtuDescriptionAssoPage(
                                           title: "Information association",
-                                          assoId: state
-                                              .listAssociation[i].id,
+                                          assoId: state.listAssociation[i].id,
                                           connectedStudent:
-                                          widget.connectedStudent)),
+                                              widget.connectedStudent)),
                             );
                           },
                           child: Card(
@@ -74,8 +76,8 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
                                 children: [
                                   Row(
                                     children: [
-                                      if (state
-                                          .listAssociation[i].avatarId.isNotEmpty)
+                                      if (state.listAssociation[i].avatarId
+                                          .isNotEmpty)
                                         SizedBox(
                                             width: 100,
                                             height: 100,
@@ -91,25 +93,42 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
                                                     TextDecoration.underline,
                                                 fontWeight: FontWeight.bold,
                                               ),
-                                              text: state.listAssociation[i].name,
+                                              text:
+                                                  state.listAssociation[i].name,
                                               recognizer: TapGestureRecognizer()
                                                 ..onTap = () {}),
                                         ),
                                       ),
-                                      const Padding(padding: EdgeInsets.all(5.0)),
-                                      ElevatedButton(
-                                        onPressed: () {},
-                                        style: BASE_BUTTON_STYLE,
-                                        child: SizedBox(
-                                          width: 95.0,
-                                          child: Row(
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            children: const [
-                                              Text("Se désabonner"),
-                                            ],
-                                          ),
+                                      const Padding(
+                                          padding: EdgeInsets.all(5.0)),
+                                      if (state.listAssociation[i].isFollow !=
+                                              null &&
+                                          state.listAssociation[i].isFollow!)
+                                        ElevatedButton(
+                                          style: DANGER_BUTTON_STYLE,
+                                          onPressed: () {
+                                            context
+                                                .read<ListAbonnementCubit>()
+                                                .unfollow(
+                                                    state.listAssociation[i].id,
+                                                    widget.connectedStudent.id);
+                                          },
+                                          child: const Text('Se désabonner'),
                                         ),
-                                      ),
+                                      if (state.listAssociation[i].isFollow ==
+                                              null ||
+                                          !state.listAssociation[i].isFollow!)
+                                        ElevatedButton(
+                                          style: BASE_BUTTON_STYLE,
+                                          onPressed: () {
+                                            context
+                                                .read<ListAbonnementCubit>()
+                                                .follow(
+                                                    state.listAssociation[i].id,
+                                                    widget.connectedStudent.id);
+                                          },
+                                          child: const Text('S\'abonner'),
+                                        ),
                                     ],
                                   ),
                                 ],

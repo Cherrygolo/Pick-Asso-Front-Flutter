@@ -2,6 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 import 'package:pickasso/Entity/abonnemment.dart';
 import 'package:pickasso/Entity/association.dart';
+import 'package:pickasso/Entity/student.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'list_abonnement_state.dart';
@@ -26,6 +27,7 @@ class ListAbonnementCubit extends Cubit<ListAbonnementState> {
     }
     for(Association association in listAllAssociation){
       if(assoIds.contains(association.id)){
+        association.isFollow = true;
         listAssociation.add(association);
       }
     }
@@ -35,6 +37,32 @@ class ListAbonnementCubit extends Cubit<ListAbonnementState> {
   Future<void> refresh() async {
     if (state is ListAbonnementLoaded){
       getAsso((state as ListAbonnementLoaded).idStudent);
+    }
+  }
+
+  void unfollow(int assoId, int userId) async {
+    Association? asso;
+    if(state is ListAbonnementLoaded){
+      for(Association a in (state as ListAbonnementLoaded).listAssociation){
+        if(a.id == assoId){
+          a.isFollow = false;
+        }
+      }
+      await supabase.from("abonnement").delete().match({"assoId" : assoId}).match({"studentId" : userId});
+      emit(ListAbonnementLoaded((state as ListAbonnementLoaded).listAssociation,(state as ListAbonnementLoaded).idStudent));
+    }
+  }
+
+  void follow(int assoId, int userId) async {
+    Association? asso;
+    if(state is ListAbonnementLoaded){
+      for(Association a in (state as ListAbonnementLoaded).listAssociation){
+        if(a.id == assoId){
+          a.isFollow = true;
+        }
+      }
+      await supabase.from("abonnement").insert({"assoId" : assoId, "studentId" : userId});
+      emit(ListAbonnementLoaded((state as ListAbonnementLoaded).listAssociation,(state as ListAbonnementLoaded).idStudent));
     }
   }
 }

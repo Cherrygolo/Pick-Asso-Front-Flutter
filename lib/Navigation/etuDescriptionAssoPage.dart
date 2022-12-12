@@ -60,7 +60,7 @@ class _AssoDescriptionAssoState extends State<AssoEtuDescriptionAssoPage> {
             ),
             body: Column(
               children: [
-                AssoEtuHeader(state.asso),
+                AssoEtuHeader(state.asso,context,widget.connectedStudent),
                 Flexible(
                   child: SingleChildScrollView(
                     child: Padding(

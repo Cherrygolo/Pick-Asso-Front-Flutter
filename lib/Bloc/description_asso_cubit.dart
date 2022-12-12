@@ -79,4 +79,24 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     }
     emit(DescriptionAssoLoaded(newAsso, assoInfo, newList, res));
   }
+
+  void unfollow(int assoId, int userId) async {
+    Association? asso;
+    if(state is DescriptionAssoLoaded){
+      asso = (state as DescriptionAssoLoaded).asso;
+      asso.isFollow = false;
+      await supabase.from("abonnement").delete().match({"assoId" : assoId}).match({"studentId" : userId});
+      emit(DescriptionAssoLoaded(asso, (state as DescriptionAssoLoaded).assoInfos, (state as DescriptionAssoLoaded).indexToHide, (state as DescriptionAssoLoaded).adressSuggetion));
+    }
+  }
+
+  void follow(int assoId, int userId) async {
+    Association? asso;
+    if(state is DescriptionAssoLoaded){
+      asso = (state as DescriptionAssoLoaded).asso;
+      asso.isFollow = true;
+      await supabase.from("abonnement").insert({"assoId" : assoId, "studentId" : userId});
+      emit(DescriptionAssoLoaded(asso, (state as DescriptionAssoLoaded).assoInfos, (state as DescriptionAssoLoaded).indexToHide, (state as DescriptionAssoLoaded).adressSuggetion));
+    }
+  }
 }
