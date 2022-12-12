@@ -7,6 +7,7 @@ import 'package:pickasso/Navigation/filActualitePage.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Bloc/authentication_cubit.dart';
 import 'package:pickasso/main.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../Entity/student.dart';
 
@@ -108,6 +109,8 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
             ),
             leading: const Icon(Icons.power_settings_new),
             onTap: () {
+              final SupabaseClient supabase = Supabase.instance.client;
+              context.read<AuthenticationCubit>().deconnexion();
               Navigator.pushAndRemoveUntil(
                 context,
                 MaterialPageRoute(
@@ -117,7 +120,7 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
             },
           ),
         ),
-      )
+      ),
     ],
   );
 }
