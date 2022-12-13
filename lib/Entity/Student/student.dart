@@ -4,13 +4,21 @@ part 'student.g.dart';
 
 @JsonSerializable()
 class Student {
-  Student(this.id, this.username, this.userId, this.avatarId, this.mail,
-      this.isAsso);
+  Student(
+    this.id,
+    this.username,
+    this.mail,
+    this.userId,
+    this.assoId,
+    this.isAsso,
+    this.avatarId,
+  );
 
   int id;
   String username;
   String mail;
   String? userId;
+  String? assoId;
   bool isAsso;
   String? avatarId;
 
