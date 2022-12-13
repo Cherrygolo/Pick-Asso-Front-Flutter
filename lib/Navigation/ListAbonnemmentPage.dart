@@ -95,8 +95,7 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
                                               ),
                                               text:
                                                   state.listAssociation[i].name,
-                                              recognizer: TapGestureRecognizer()
-                                                ..onTap = () {}),
+                                          ),
                                         ),
                                       ),
                                       const Padding(
