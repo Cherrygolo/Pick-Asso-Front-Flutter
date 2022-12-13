@@ -1,23 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
-import 'package:pickasso/editionAsso.dart';
+import 'package:pickasso/Navigation/assoEditionPage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'Bloc/description_asso_cubit.dart';
-import 'Entity/association.dart';
-import 'Entity/associationInfo.dart';
-import 'Utils/CustomWidget/PageWidget/asso_DescriptionAssoWidget.dart';
-import 'Utils/CustomWidget/commonWidget.dart';
+import 'package:pickasso/Bloc/description_asso_cubit.dart';
+import 'package:pickasso/Entity/association.dart';
+import 'package:pickasso/Entity/associationInfo.dart';
+import 'package:pickasso/Utils/CustomWidget/PageWidget/asso_DescriptionAssoWidget.dart';
+import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 
+import 'package:pickasso/Entity/student.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
 SupabaseClient supabase = Supabase.instance.client;
-
-void main() async {
-  await Supabase.initialize(url: supabaseUrl, anonKey: supabaseKey);
-  runApp(const MyApp());
-}
 
 List<Widget> getAssoInfoWidget(Association asso) {
   List<StatelessWidget> widgets = [];
@@ -35,25 +31,28 @@ List<Widget> convertAssoInfoInWidget(List<AssociationInfo> assoInfos) {
   return widgets;
 }
 
-class MyApp extends StatelessWidget {
+/*class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return CustomMaterialApp(assoDescriptionAssoPage(title: "Pick-Asso"));
+    return CustomMaterialApp(AssoDescriptionPage(
+      title: "Pick-Asso",
+      connectedStudent: state.connectedStudent,
+    ));
   }
-}
+}*/
 
-class assoDescriptionAssoPage extends StatefulWidget {
-  const assoDescriptionAssoPage({super.key, required this.title});
+class AssoDescriptionPage extends StatefulWidget {
+  const AssoDescriptionPage({super.key, required this.title});
 
   final String title;
 
   @override
-  State<assoDescriptionAssoPage> createState() => _assoDescriptionAssoState();
+  State<AssoDescriptionPage> createState() => _AssoDescriptionState();
 }
 
-class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
+class _AssoDescriptionState extends State<AssoDescriptionPage> {
   void goToEdition() {
     Navigator.push(
       context,
@@ -89,10 +88,9 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
               ),
               body: Column(
                 children: [
-                 AssoHeader(monAsso.name.toString(), () {
+                  AssoHeader(monAsso.name.toString(), () {
                     goToEdition();
-                  },
-                  monAsso.avatarId.toString()),
+                  }, monAsso.avatarId.toString()),
                   Flexible(
                     child: SingleChildScrollView(
                       child: Padding(
