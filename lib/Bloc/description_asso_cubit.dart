@@ -6,6 +6,8 @@ import 'package:pickasso/Entity/associationInfo.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../Entity/adresseGouv.dart';
+import '../Entity/theme.dart';
+import '../Entity/themeAssociation.dart';
 
 part 'description_asso_state.dart';
 
@@ -24,7 +26,14 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     List<AssociationInfo> assoInfos = (resultAssoInfo as List).map((assoInfo) => AssociationInfo.fromJson(assoInfo)).toList();
     List<int> idToHide = [];
     List<String> suggestion = [];
-    emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide, suggestion));
+    final resultTheme = await supabase.from("theme").select("*");
+    List<Themes> themes = (resultTheme as List).map((theme) => Themes.fromJson(theme)).toList();
+    final resultThemeAsso = await supabase.from("themeAssociation").select("*").filter("idAsso", "eq", myAsso.id);
+    List<ThemeAssociation> themeAsso = (resultThemeAsso as List).map((themeAsso) => ThemeAssociation.fromJson(themeAsso)).toList();
+    List<Themes> currentThemes =  _getThemeFromThemeAsso(themes, themeAsso);
+
+
+    emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide, suggestion,themes,currentThemes));
   }
 
   void addIdToRemove(int id) {
@@ -32,8 +41,10 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     List<AssociationInfo> assoInfo = (this.state as DescriptionAssoLoaded).assoInfos;
     List<int> newList = (this.state as DescriptionAssoLoaded).indexToHide;
     List<String> suggestion = (this.state as DescriptionAssoLoaded).adressSuggetion;
+    List<Themes> allThemes = (this.state as DescriptionAssoLoaded).listThemes;
+    List<Themes> currentTheme = (this.state as DescriptionAssoLoaded).currentTheme;
     newList.add(id);
-    emit(DescriptionAssoLoaded(newAsso, assoInfo, newList, suggestion));
+    emit(DescriptionAssoLoaded(newAsso, assoInfo, newList, suggestion, allThemes, currentTheme));
   }
 
   void updateAssoInfo() async {
@@ -44,7 +55,10 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     List<AssociationInfo> assoInfos = (resultAssoInfo as List).map((assoInfo) => AssociationInfo.fromJson(assoInfo)).toList();
     List<int> idToHide = (this.state as DescriptionAssoLoaded).indexToHide;
     List<String> suggestion = (this.state as DescriptionAssoLoaded).adressSuggetion;
-    emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide, suggestion ));
+    List<Themes> allThemes = (this.state as DescriptionAssoLoaded).listThemes;
+    List<Themes> currentTheme = (this.state as DescriptionAssoLoaded).currentTheme;
+
+    emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide, suggestion, allThemes, currentTheme));
   }
 
   Future<void> getAdressSuggestion() async {
@@ -52,6 +66,8 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     Association newAsso = (this.state as DescriptionAssoLoaded).asso;
     List<AssociationInfo> assoInfo = (this.state as DescriptionAssoLoaded).assoInfos;
     List<int> newList = (this.state as DescriptionAssoLoaded).indexToHide;
+    List<Themes> allThemes = (this.state as DescriptionAssoLoaded).listThemes;
+    List<Themes> currentTheme = (this.state as DescriptionAssoLoaded).currentTheme;
     try {
       var response = await Dio().get('https://api-adresse.data.gouv.fr/search/?q=8+bd');
       print(response);
@@ -69,6 +85,20 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     } catch (e) {
       print(e);
     }
-    emit(DescriptionAssoLoaded(newAsso, assoInfo, newList, res));
+    emit(DescriptionAssoLoaded(newAsso, assoInfo, newList, res, allThemes, currentTheme));
   }
+
+  List<Themes> _getThemeFromThemeAsso(List<Themes> themes , List<ThemeAssociation> themeAsso) {
+    List<Themes> res = [];
+    for (Themes theme in themes) {
+      for (ThemeAssociation jonction in themeAsso) {
+        if (theme.id == jonction.idTheme) {
+          res.add(theme);
+        }
+      }
+    }
+    return res;
+  }
+
+
 }
