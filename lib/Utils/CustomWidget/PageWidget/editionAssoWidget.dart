@@ -46,34 +46,38 @@ class AssoHeader extends StatelessWidget {
              mainAxisAlignment: MainAxisAlignment.center,
              crossAxisAlignment: CrossAxisAlignment.center,
              children : [
-               Column(
-                 children : [
-                   Text(
-                       this.asso.name.toString(),
-                       textScaleFactor: 3.5,
-                       textAlign: TextAlign.left,
-                       style: TextStyle(
-                         color: PICKASSO_RED_COLOR,
-                         decoration: TextDecoration.underline,
-                       )
-                   ),
-                   Row(
-                     children: [
-                       ElevatedButton(
-                         style: BASE_BUTTON_STYLE,
-                         onPressed: saveMethod,
-                         child: const Text('Sauvegarder'),
-                       ),
-                       Padding(padding: const EdgeInsets.fromLTRB(15,0, 0,15)),
-                       ElevatedButton(
-                         style: DANGER_BUTTON_STYLE,
-                         onPressed: abortMethod,
-                         child: const Text('Annuler'),
-                       )
-                     ],
-                   )
+               Expanded(
+                 child: Column(
+                   children : [
+                     Text(
+                         overflow: TextOverflow.clip,
+                         this.asso.name.toString(),
+                         textScaleFactor: 3.5,
+                         textAlign: TextAlign.left,
+                         style: TextStyle(
+                           color: PICKASSO_RED_COLOR,
+                           decoration: TextDecoration.underline,
+                         )
+                     ),
+                     Row(
+                       children: [
+                         Padding(padding: const EdgeInsets.fromLTRB(25,0, 0,15)),
+                         ElevatedButton(
+                           style: BASE_BUTTON_STYLE,
+                           onPressed: saveMethod,
+                           child: const Text('Sauvegarder'),
+                         ),
+                         Padding(padding: const EdgeInsets.fromLTRB(15,0, 0,15)),
+                         ElevatedButton(
+                           style: DANGER_BUTTON_STYLE,
+                           onPressed: abortMethod,
+                           child: const Text('Annuler'),
+                         )
+                       ],
+                     )
 
-                 ] ,
+                   ] ,
+                 ),
                ),
                Padding(padding: const EdgeInsets.fromLTRB(50,0, 0,0)),
                Column(
@@ -85,7 +89,8 @@ class AssoHeader extends StatelessWidget {
                        child: const Text("Choisir")
                    ),
                  ],
-               )
+               ),
+               Padding(padding: const EdgeInsets.fromLTRB(30,0, 0,0)),
              ],
            ),
       ),
