@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pickasso/Entity/student.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:pickasso/asso_DescriptionAsso.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -14,6 +15,7 @@ import 'package:pickasso/Entity/association.dart';
 import 'package:pickasso/Entity/associationInfo.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
+import 'package:pickasso/Entity/theme.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
@@ -67,9 +69,10 @@ class InfoInputFieldWrapper {
 
 
 class AssoEditionPage extends StatefulWidget {
-  const AssoEditionPage({super.key, required this.title});
+  const AssoEditionPage({super.key, required this.title, required this.connectedStudent});
 
   final String title;
+  final Student connectedStudent;
 
   @override
   State<AssoEditionPage> createState() => _AssoEditionPageState();
@@ -166,7 +169,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
 
 
 
-  void updateInfoField(List<InfoInputFieldWrapper> wrappers) {
+  void updateInfoField(List<InfoInputFieldWrapper> wrappers, int assoId, List<Themes> currentThemes) {
 
     for (InfoInputFieldWrapper wrapper in wrappers) {
       if (wrapper.haveChange()) {
@@ -177,22 +180,26 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     for (NewInfoFieldInputWrapper info in newInfoAsso) {
       info.insertInfoField();
     }
+    deleteAssoThemeJunction(assoId);
+    insertNewThemeJunction(assoId, currentThemes);
     deleteAssoInfo();
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
           this.currentState as DescriptionAssoLoaded?;
       currentState!.indexToHide = [];
+      currentState.currentTheme = currentThemes;
     }
     updateAsso();
+
     Navigator.push(
       context,
       MaterialPageRoute(
           builder: (context) =>
-              const assoDescriptionAssoPage(title: "Pick-Asso")),
+               assoDescriptionAssoPage(title: "Pick-Asso",assoId: assoId,connectedStudent: widget.connectedStudent,)),
     );
   }
 
-  void abortUpdateInfoField() {
+  void abortUpdateInfoField(int assoId) {
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
           this.currentState as DescriptionAssoLoaded?;
@@ -202,7 +209,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
         context,
         MaterialPageRoute(
             builder: (context) =>
-                const assoDescriptionAssoPage(title: "Pick-Asso")));
+                 assoDescriptionAssoPage(title: "Pick-Asso",assoId: assoId,connectedStudent: widget.connectedStudent,)));
   }
 
   void addAssoInfosToDelete(AssociationInfo asso) {
@@ -240,6 +247,21 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           .delete()
           .match({'id': info.id});
     }
+  }
+
+  void insertNewThemeJunction(int assoId, List<Themes> themes) async {
+    for (Themes t in themes) {
+      final data = await supabase
+          .from('themeAssociation')
+          .insert({'idAsso': assoId, 'idTheme': t.id});
+    }
+  }
+
+  void deleteAssoThemeJunction(int assoId) async {
+    final data = await supabase
+        .from('themeAssociation')
+        .delete()
+        .eq('idAsso',assoId);
   }
 
   void createNewInfoField() {
@@ -296,6 +318,8 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           Association monAsso = state.asso;
           List<InfoInputFieldWrapper> wrappers = [];
           buildWidgetFromDatabase(state, wrappers);
+          List<Themes> currentThemes = [];
+          currentThemes.addAll(state.currentTheme);
 
           return Scaffold(
                     appBar: AppBar(
@@ -307,10 +331,10 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
                       children: [
                         AssoHeader(monAsso,
                           () {
-                            updateInfoField(wrappers);
+                            updateInfoField(wrappers, monAsso.id, currentThemes);
                           },
                           () {
-                            abortUpdateInfoField();
+                            abortUpdateInfoField(monAsso.id);
                           },
                           () {
                             getImage();
@@ -329,6 +353,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
                                 AddInfoButton(() {
                                   createNewInfoField();
                                 }),
+                                ThemeEditor(state.listThemes, currentThemes),
                               ],
                             ),
                           ),

@@ -1,17 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
-import 'package:pickasso/Navigation/filActualitePage.dart';
 import 'package:pickasso/Bloc/authentication_cubit.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
+import 'package:pickasso/Navigation/filActualitePage.dart';
 import 'package:pickasso/Navigation/inscriptionPage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'Utils/CustomWidget/commonWidget.dart';
+import 'Utils/InternetConnectionChecker.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
+
+const NO_INTERNET_CO_ACCESS_MSG = "Pas d'accès internet";
+const NO_USER_MATCH_CREDENTIALS_MSG =
+    "Aucun utilisateur ne correspond aux identifiants donnés.";
+const NEED_EMAIL_CONFIRMATION_MSG =
+    "Veuillez confirmer votre adresse email avant de vous connecter.";
 
 void main() async {
   // Initialisation de la connexion à Supabase pour utiliser la bdd
@@ -48,140 +55,188 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
   Widget build(BuildContext context) {
     /* Rafraichissement de la page de connexion en temps réel
     au fur et à mesure des tentative de connexion*/
-    return BlocProvider(
-      create: (context) => AuthenticationCubit(),
-      child: BlocBuilder<AuthenticationCubit, AuthenticationState>(
-        builder: (context, state) {
-          if (state.status.isNotEtablished) {
-            return Form(
-              key: _formKey,
-              autovalidateMode: AutovalidateMode.always,
-              child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: <Widget>[
-                    Container(
-                      child: new Image.asset('assets/logoIconv2.png'),
-                      alignment: Alignment.center,
-                    ),
-                    // Affichage des éventuels messages d'erreurs liés à la connexion
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 10,
-                      ),
-                      child: Text(
-                        state.globalErrorMsg,
-                        textAlign: TextAlign.center,
-                        overflow: TextOverflow.clip, // insert new lines
-                        style: const TextStyle(
-                            fontWeight: FontWeight.bold, color: Colors.red),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 40,
-                        vertical: 10,
-                      ),
-                      child: TextFormField(
-                        // The validator receives the text that the user has entered.
-                        decoration: InputDecoration(
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: const BorderSide(
-                                width: 3,
-                                color: Color.fromRGBO(250, 155, 70, 100)),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderSide: const BorderSide(
-                                width: 3,
-                                color: Color.fromRGBO(250, 155, 70, 100)),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          filled: true,
-                          fillColor: const Color.fromRGBO(218, 218, 218, 100),
-                          hintText: 'Adresse email',
+
+    return BlocBuilder<AuthenticationCubit, AuthenticationState>(
+      builder: (context, state) {
+        if (state.status.isNotEtablished) {
+          return Form(
+            key: _formKey,
+            autovalidateMode: AutovalidateMode.always,
+            child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: <Widget>[
+                  Container(
+                    child: new Image.asset('assets/logoIconv2.png'),
+                    alignment: Alignment.center,
+                  ),
+                  // Affichage des éventuels messages d'erreurs liés à la connexion
+                  RichText(
+                    textAlign: TextAlign.center,
+                    text: TextSpan(
+                      children: [
+                        if (state.globalErrorMsg != "")
+                          WidgetSpan(child: getErrorIcon(state.globalErrorMsg)),
+                        TextSpan(
+                          text: state.globalErrorMsg,
+                          style: const TextStyle(
+                              fontWeight: FontWeight.bold, color: Colors.red),
                         ),
-                        onSaved: (value) {
-                          emailAddress = (value!).trim();
-                        },
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Veuillez saisir votre adresse email";
-                          }
-                          return null;
-                        },
-                      ),
+                      ],
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 40,
-                        vertical: 10,
-                      ),
-                      child: TextFormField(
-                        // The validator receives the text that the user has entered.
-                        obscureText: true,
-                        decoration: InputDecoration(
-                          focusedBorder: OutlineInputBorder(
-                            borderSide: const BorderSide(
-                                width: 3,
-                                color: Color.fromRGBO(250, 155, 70, 100)),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderSide: const BorderSide(
-                                width: 3,
-                                color: Color.fromRGBO(250, 155, 70, 100)),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          filled: true,
-                          fillColor: const Color.fromRGBO(218, 218, 218, 100),
-                          hintText: 'Mot de passe',
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 40,
+                      vertical: 10,
+                    ),
+                    child: TextFormField(
+                      // The validator receives the text that the user has entered.
+                      decoration: InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                              width: 3,
+                              color: Color.fromRGBO(250, 155, 70, 100)),
+                          borderRadius: BorderRadius.circular(10),
                         ),
-                        validator: (value) {
-                          if (value == null || value.isEmpty) {
-                            return "Veuillez saisir votre mot de passe.";
-                          }
-                          return null;
-                        },
-                        onSaved: (value) {
-                          password = value!;
-                        },
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                              width: 3,
+                              color: Color.fromRGBO(250, 155, 70, 100)),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        filled: true,
+                        fillColor: const Color.fromRGBO(218, 218, 218, 100),
+                        hintText: 'Adresse email',
                       ),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        if (_formKey.currentState!.validate()) {
-                          _formKey.currentState?.save();
-                          connectUser(emailAddress, password, context);
+                      onSaved: (value) {
+                        emailAddress = (value!).trim();
+                      },
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Veuillez saisir votre adresse email";
                         }
+                        return null;
                       },
-                      style: BASE_BUTTON_STYLE,
-                      child: const Text('Connexion'),
                     ),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => const InscriptionPage()),
-                        );
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 40,
+                      vertical: 10,
+                    ),
+                    child: TextFormField(
+                      // The validator receives the text that the user has entered.
+                      obscureText: true,
+                      decoration: InputDecoration(
+                        focusedBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                              width: 3,
+                              color: Color.fromRGBO(250, 155, 70, 100)),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderSide: const BorderSide(
+                              width: 3,
+                              color: Color.fromRGBO(250, 155, 70, 100)),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        filled: true,
+                        fillColor: const Color.fromRGBO(218, 218, 218, 100),
+                        hintText: 'Mot de passe',
+                      ),
+                      validator: (value) {
+                        if (value == null || value.isEmpty) {
+                          return "Veuillez saisir votre mot de passe.";
+                        }
+                        return null;
                       },
-                      style: BASE_BUTTON_STYLE,
-                      child: const Text('Inscription'),
+                      onSaved: (value) {
+                        password = value!;
+                      },
                     ),
-                  ]),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      if (_formKey.currentState!.validate()) {
+                        _formKey.currentState?.save();
+                        connectUser(emailAddress, password, context);
+                      }
+                    },
+                    style: BASE_BUTTON_STYLE,
+                    child: const Text('Connexion'),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => InscriptionPage()),
+                      );
+                    },
+                    style: BASE_BUTTON_STYLE,
+                    child: const Text('Inscription'),
+                  ),
+                ]),
+          );
+        } else if (state.status.isEtablished) {
+          /* Si un utilisateur est déjà connecté, il est redirigé directement
+          * vers son fil d'actualité*/
+          if (state.connectedStudent != null) {
+            Future.microtask(
+              () => Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => FilActualite(
+                        title: "Actualité",
+                        connectedStudent: state.connectedStudent!)),
+                (Route<dynamic> route) => false,
+              ),
             );
-          } else if (state.status.isEtablished) {
-            print(
-                "Utilisateur ${state.connectedStudent?.username} connecté avec succès !");
-            return const Text("Vous allez être rediriger !");
           } else {
-            return const Text(
-                "Une erreur est survenu. Essayez de redémarrer l'application");
+            context.read<AuthenticationCubit>().errorFound("");
           }
-        },
-      ),
+          // Affichage d'un message d'attente en attendant la redirection vers le fil d'actualité
+          return const Text("Vous allez être rediriger !");
+        } else if (state.status.isLoading) {
+          return loading("Pick-Asso");
+        } else {
+          return const Text(
+              "Une erreur est survenu. Essayez de redémarrer l'application");
+        }
+      },
+    );
+  }
+
+  Icon getErrorIcon(String errorMsg) {
+    IconData iconDatas;
+
+    switch (errorMsg) {
+      case (NO_INTERNET_CO_ACCESS_MSG):
+        {
+          iconDatas = Icons.signal_wifi_bad;
+        }
+        break;
+      case (NO_USER_MATCH_CREDENTIALS_MSG):
+        {
+          iconDatas = Icons.no_accounts;
+        }
+        break;
+      case (NEED_EMAIL_CONFIRMATION_MSG):
+        {
+          iconDatas = Icons.mark_email_unread;
+        }
+        break;
+      default:
+        {
+          iconDatas = Icons.error;
+        }
+    }
+
+    return Icon(
+      iconDatas,
+      color: Colors.red,
+      size: 24.0,
     );
   }
 
@@ -202,7 +257,15 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
 
   void connectUser(
       String emailAddress, String password, BuildContext context) async {
-    print("emailAddress : ${emailAddress}, password : ${password}");
+    // Vérification de l'accès à internet avant de tenter une connexion utilisateur
+    InternetConnectionChecker internetCoChecker = InternetConnectionChecker();
+    bool hasAccessToInternetConnection =
+        await internetCoChecker.hasAccessToInternetConnection();
+    if (!hasAccessToInternetConnection) {
+      context.read<AuthenticationCubit>().errorFound(NO_INTERNET_CO_ACCESS_MSG);
+      return;
+    }
+
     try {
       showLoadingAnimation(context);
 
@@ -210,12 +273,12 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
       final resultAuth = await supabase.auth
           .signInWithPassword(email: emailAddress, password: password);
 
-      if (resultAuth.user == null) {
-        context.read<AuthenticationCubit>().errorFound(
-            "Aucun utilisateur ne correspond aux identifiants donnés.");
+      if (resultAuth.user == null || resultAuth.user?.id == null) {
+        context
+            .read<AuthenticationCubit>()
+            .errorFound(NO_USER_MATCH_CREDENTIALS_MSG);
         removeLoadingAnimation(context);
       } else {
-        print("SUCESS user found");
         removeLoadingAnimation(context);
       }
 
@@ -225,34 +288,25 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
           .select()
           .eq("userId", resultAuth.user?.id)
           .single();
-      print("username correspondant : ${resultStudent}");
 
       Student studentFound = Student.fromJson(resultStudent);
 
-      print("SUCESS Auth username : ${studentFound.username}");
-
       context.read<AuthenticationCubit>().connexionSucceed(studentFound);
-
-      Navigator.push(
-        context,
-        MaterialPageRoute(
-            builder: (context) => FilActualite(
-                title: "Actualité", connectedStudent: studentFound)),
-      );
     } on AuthException catch (ex) {
       switch (ex.message) {
         case "Invalid login credentials":
           {
             context
                 .read<AuthenticationCubit>()
-                .errorFound("Identifiants incorrects");
+                .errorFound(NO_USER_MATCH_CREDENTIALS_MSG);
             removeLoadingAnimation(context);
           }
           break;
         case "Email not confirmed":
           {
-            context.read<AuthenticationCubit>().errorFound(
-                "Veuillez confirmer votre adresse email avant de vous connecter.");
+            context
+                .read<AuthenticationCubit>()
+                .errorFound(NEED_EMAIL_CONFIRMATION_MSG);
             removeLoadingAnimation(context);
           }
           break;
@@ -264,7 +318,8 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
           break;
       }
     } on Exception catch (ex) {
-      print("ERROR : ${ex.toString()}");
+      context.read<AuthenticationCubit>().errorFound("${ex.toString()}");
+      removeLoadingAnimation(context);
     }
   }
 }
@@ -279,20 +334,8 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  SupabaseClient supabase = Supabase.instance.client;
-  TextEditingController usernameController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-
-  void getUser() async {
-    /* print(
-        "username : ${usernameController.text}, password : ${passwordController.text}");*/
-    final result = await supabase.from("student").select("*");
-    List<Student> users =
-        (result as List).map((user) => Student.fromJson(user)).toList();
-    for (var element in users) {
-      print(element.username);
-    }
-  }
+  Student? connectedStudent;
+  final SupabaseClient supabase = Supabase.instance.client;
 
   @override
   Widget build(BuildContext context) {

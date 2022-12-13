@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Entity/theme.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:pickasso/editionAsso.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -8,16 +10,6 @@ import 'package:pickasso/Entity/association.dart';
 import 'package:pickasso/Entity/associationInfo.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/asso_DescriptionAssoWidget.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
-
-
-const supabaseUrl = databaseUtils.SUPABASE_URL;
-const supabaseKey = databaseUtils.SUPABASE_KEY;
-SupabaseClient supabase = Supabase.instance.client;
-
-void main() async {
-  await Supabase.initialize(url: supabaseUrl, anonKey: supabaseKey);
-  runApp(const MyApp());
-}
 
 List<Widget> getAssoInfoWidget(Association asso) {
   List<StatelessWidget> widgets = [];
@@ -35,19 +27,28 @@ List<Widget> convertAssoInfoInWidget(List<AssociationInfo> assoInfos) {
   return widgets;
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return CustomMaterialApp(const assoDescriptionAssoPage(title: "Pick-Asso"));
+List<Widget> convertThemeInAssoInfoWidget(List<Themes> themes) {
+  String stringifyTheme = "";
+  List<StatelessWidget> widgets = [];
+  for (Themes t in themes) {
+    stringifyTheme = stringifyTheme + t.theme+ ', ';
   }
+  if (stringifyTheme != "") {
+    stringifyTheme = stringifyTheme.substring(0, stringifyTheme.length-2);
+  }
+  if (themes.isNotEmpty) {
+    widgets.add(DisplayInfoBlock("Theme", stringifyTheme));
+  }
+
+  return widgets;
 }
 
 class assoDescriptionAssoPage extends StatefulWidget {
-  const assoDescriptionAssoPage({super.key, required this.title});
+  const assoDescriptionAssoPage({super.key, required this.title, required this.assoId, required this.connectedStudent});
 
   final String title;
+  final int assoId;
+  final Student connectedStudent;
 
   @override
   State<assoDescriptionAssoPage> createState() => _assoDescriptionAssoState();
@@ -58,16 +59,17 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
     Navigator.push(
       context,
       MaterialPageRoute(
-          builder: (context) => const AssoEditionPage(title: "Pick-Asso")),
+          builder: (context) => AssoEditionPage(title: "Pick-Asso",connectedStudent: widget.connectedStudent,)),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+
     return BlocBuilder<DescriptionAssoCubit, DescriptionAssoState>(
       builder: (context, state) {
         if (state is DescriptionAssoInitial) {
-          context.read<DescriptionAssoCubit>().getAssoInfo(2,8);
+          context.read<DescriptionAssoCubit>().getAssoInfo(widget.assoId,widget.connectedStudent.id);
           return loading("Chargement");
         } else if (state is DescriptionAssoLoading) {
           return loading("Chargement ");
@@ -78,36 +80,37 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
           List<Widget> infoWidgets = [];
           infoWidgets.addAll(getAssoInfoWidget(monAsso));
           infoWidgets.addAll(convertAssoInfoInWidget(myAssoInfos));
+          infoWidgets.addAll(convertThemeInAssoInfoWidget(state.currentTheme));
 
-          return Scaffold(
-            appBar: AppBar(
-              centerTitle: true,
-              title: Text(widget.title),
-              //backgroundColor: Color.fromARGB(255, 146, 99, 135),
-            ),
-            body: Column(
-              children: [
-               AssoHeader(monAsso.name.toString(), () {
-                  goToEdition();
-                },
-                monAsso.avatarId.toString()),
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-                      child: Column(
-                        children: infoWidgets,
-                      ),
+        return Scaffold(
+          appBar: AppBar(
+            centerTitle: true,
+            title: Text(widget.title),
+            //backgroundColor: Color.fromARGB(255, 146, 99, 135),
+          ),
+          body: Column(
+            children: [
+             AssoHeader(monAsso.name.toString(), () {
+                goToEdition();
+              },
+              monAsso.avatarId.toString()),
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                    child: Column(
+                      children: infoWidgets,
                     ),
                   ),
                 ),
-              ],
-            ),
-          );
-        } else {
-          return Text("Error");
-        }
-      },
+              ),
+            ],
+          ),
+        );
+      } else {
+        return Text("Error");
+      }
+    },
     );
   }
 }

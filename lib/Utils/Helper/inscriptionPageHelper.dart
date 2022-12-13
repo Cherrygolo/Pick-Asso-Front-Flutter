@@ -41,9 +41,11 @@ class InscriptionPageHelper {
             email: mailController.text,
             password: passwordController.text,
           );
+
+
           final studentData = await supabase
               .from("student")
-              .insert({'mail' : mailController.text, 'username' : userNameController.text});
+              .insert({'mail' : mailController.text, 'username' : userNameController.text, 'userId' : res.user!.id});
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => const MyApp()),

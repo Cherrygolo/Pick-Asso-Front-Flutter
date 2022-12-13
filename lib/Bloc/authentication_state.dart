@@ -1,9 +1,11 @@
 part of 'authentication_cubit.dart';
 
-enum AuthenticationStatus { notEtablished, etablished, error }
+enum AuthenticationStatus { notEtablished, loading, etablished, error }
 
 extension AuthenticationStatusExtension on AuthenticationStatus {
   bool get isNotEtablished => this == AuthenticationStatus.notEtablished;
+
+  bool get isLoading => this == AuthenticationStatus.loading;
 
   bool get isEtablished => this == AuthenticationStatus.etablished;
 }

@@ -12,6 +12,11 @@ class DescriptionAssoLoaded extends DescriptionAssoState {
   List<AssociationInfo> assoInfos;
   List<int> indexToHide;
   List<String> adressSuggetion;
+  final List<Themes> listThemes;
+  List<Themes> currentTheme;
 
-  DescriptionAssoLoaded(this.asso, this.assoInfos, this.indexToHide, this.adressSuggetion);
+  DescriptionAssoLoaded(@required this.asso,
+      @required this.assoInfos, @required this.indexToHide, @required this.adressSuggetion,
+      @required this.listThemes, @required this.currentTheme);
+
 }
