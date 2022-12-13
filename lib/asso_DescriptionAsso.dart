@@ -6,9 +6,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'Bloc/description_asso_cubit.dart';
 import 'Entity/association.dart';
 import 'Entity/associationInfo.dart';
+import 'Entity/theme.dart';
 import 'Utils/CustomWidget/PageWidget/asso_DescriptionAssoWidget.dart';
 import 'Utils/CustomWidget/commonWidget.dart';
-
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
@@ -32,6 +32,22 @@ List<Widget> convertAssoInfoInWidget(List<AssociationInfo> assoInfos) {
     widgets.add(DisplayInfoBlock(
         assoInfo.infoName.toString(), assoInfo.infoValue.toString()));
   }
+  return widgets;
+}
+
+List<Widget> convertThemeInAssoInfoWidget(List<Themes> themes) {
+  String stringifyTheme = "";
+  List<StatelessWidget> widgets = [];
+  for (Themes t in themes) {
+    stringifyTheme = stringifyTheme + t.theme+ ', ';
+  }
+  if (stringifyTheme != "") {
+    stringifyTheme = stringifyTheme.substring(0, stringifyTheme.length-2);
+  }
+  if (themes.isNotEmpty) {
+    widgets.add(DisplayInfoBlock("Theme", stringifyTheme));
+  }
+
   return widgets;
 }
 
@@ -80,6 +96,8 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
             List<Widget> infoWidgets = [];
             infoWidgets.addAll(getAssoInfoWidget(monAsso));
             infoWidgets.addAll(convertAssoInfoInWidget(myAssoInfos));
+            infoWidgets.addAll(convertThemeInAssoInfoWidget(state.currentTheme));
+
 
             return Scaffold(
               appBar: AppBar(

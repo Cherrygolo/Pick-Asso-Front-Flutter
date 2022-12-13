@@ -12,6 +12,7 @@ import 'Bloc/description_asso_cubit.dart';
 import 'Entity/adresseGouv.dart';
 import 'Entity/association.dart';
 import 'Entity/associationInfo.dart';
+import 'Entity/theme.dart';
 import 'Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
 import 'Utils/CustomWidget/commonWidget.dart';
 
@@ -166,7 +167,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
 
 
 
-  void updateInfoField(List<InfoInputFieldWrapper> wrappers) {
+  void updateInfoField(List<InfoInputFieldWrapper> wrappers, int assoId, List<Themes> currentThemes) {
 
     for (InfoInputFieldWrapper wrapper in wrappers) {
       if (wrapper.haveChange()) {
@@ -177,13 +178,17 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     for (NewInfoFieldInputWrapper info in newInfoAsso) {
       info.insertInfoField();
     }
+    deleteAssoThemeJunction(assoId);
+    insertNewThemeJunction(assoId, currentThemes);
     deleteAssoInfo();
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
           this.currentState as DescriptionAssoLoaded?;
       currentState!.indexToHide = [];
+      currentState.currentTheme = currentThemes;
     }
     updateAsso();
+
     Navigator.push(
       context,
       MaterialPageRoute(
@@ -242,6 +247,21 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     }
   }
 
+  void insertNewThemeJunction(int assoId, List<Themes> themes) async {
+    for (Themes t in themes) {
+      final data = await supabase
+          .from('themeAssociation')
+          .insert({'idAsso': assoId, 'idTheme': t.id});
+    }
+  }
+
+  void deleteAssoThemeJunction(int assoId) async {
+    final data = await supabase
+        .from('themeAssociation')
+        .delete()
+        .eq('idAsso',assoId);
+  }
+
   void createNewInfoField() {
     TextEditingController labelController = TextEditingController();
     TextEditingController valueController = TextEditingController();
@@ -296,6 +316,8 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           Association monAsso = state.asso;
           List<InfoInputFieldWrapper> wrappers = [];
           buildWidgetFromDatabase(state, wrappers);
+          List<Themes> currentThemes = [];
+          currentThemes.addAll(state.currentTheme);
 
           return Scaffold(
                     appBar: AppBar(
@@ -307,7 +329,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
                       children: [
                         AssoHeader(monAsso,
                           () {
-                            updateInfoField(wrappers);
+                            updateInfoField(wrappers, monAsso.id, currentThemes);
                           },
                           () {
                             abortUpdateInfoField();
@@ -329,6 +351,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
                                 AddInfoButton(() {
                                   createNewInfoField();
                                 }),
+                                ThemeEditor(state.listThemes, currentThemes),
                               ],
                             ),
                           ),
