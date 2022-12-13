@@ -1,16 +1,12 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:multi_select_flutter/dialog/multi_select_dialog_field.dart';
 import 'package:multi_select_flutter/util/multi_select_item.dart';
-import 'package:pickasso/Bloc/adresse_suggestion_cubit.dart';
-import 'package:pickasso/Bloc/asso_theme_cubit.dart';
-import 'package:pickasso/Entity/association.dart';
-import 'package:pickasso/Entity/theme.dart';
-import '../../colors.dart';
-import '../commonWidget.dart';
+import 'package:pickasso/Bloc/AdressSuggestion/adresse_suggestion_cubit.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
+import 'package:pickasso/Utils/colors.dart';
+import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 
 class AssoHeader extends StatelessWidget {
 

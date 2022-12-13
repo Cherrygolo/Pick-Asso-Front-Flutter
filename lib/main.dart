@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:pickasso/Entity/student.dart';
-import 'package:pickasso/Bloc/authentication_cubit.dart';
+import 'package:pickasso/Entity/Student/student.dart';
+import 'package:pickasso/Bloc/Authentification/authentication_cubit.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
-import 'package:pickasso/Navigation/filActualitePage.dart';
-import 'package:pickasso/Navigation/inscriptionPage.dart';
+import 'package:pickasso/Navigation/FilActualite/filActualitePage.dart';
+import 'package:pickasso/Navigation/Inscription/inscriptionPage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';

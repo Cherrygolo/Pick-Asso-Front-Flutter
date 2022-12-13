@@ -1,18 +1,16 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:multi_select_flutter/dialog/multi_select_dialog_field.dart';
-import 'package:pickasso/Bloc/description_asso_cubit.dart';
-import 'package:pickasso/Navigation/etuDescriptionAssoPage.dart';
+import 'package:pickasso/Bloc/DescriptionAsso/description_asso_cubit.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/etuDescriptionAssoPage.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/rechercheAssociationPageWidget.dart';
 import 'package:multi_select_flutter/util/multi_select_item.dart';
-import 'package:pickasso/Bloc/recherche_association_cubit.dart';
-import 'package:pickasso/Entity/theme.dart';
+import 'package:pickasso/Bloc/RechercheAssociation/recherche_association_cubit.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
 import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
-import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Entity/Student/student.dart';
 
 class RechercheAssociation extends StatefulWidget {
   const RechercheAssociation(

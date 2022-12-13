@@ -1,14 +1,14 @@
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:meta/meta.dart';
-import 'package:pickasso/Entity/abonnemment.dart';
-import 'package:pickasso/Entity/association.dart';
-import 'package:pickasso/Entity/associationInfo.dart';
+import 'package:pickasso/Entity/Abonnemment/abonnemment.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/AssociationInfo/associationInfo.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../Entity/adresseGouv.dart';
-import '../Entity/theme.dart';
-import '../Entity/themeAssociation.dart';
+import 'package:pickasso/Entity/AdressGouv/adresseGouv.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
+import 'package:pickasso/Entity/ThemeAssociation/themeAssociation.dart';
 
 part 'description_asso_state.dart';
 

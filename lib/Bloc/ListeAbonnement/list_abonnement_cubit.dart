@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
-import 'package:pickasso/Entity/abonnemment.dart';
-import 'package:pickasso/Entity/association.dart';
-import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Entity/Abonnemment/abonnemment.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/Student/student.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'list_abonnement_state.dart';

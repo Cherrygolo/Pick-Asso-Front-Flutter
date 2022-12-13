@@ -1,9 +1,9 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
-import 'package:pickasso/Entity/abonnemment.dart';
-import 'package:pickasso/Entity/association.dart';
+import 'package:pickasso/Entity/Abonnemment/abonnemment.dart';
+import 'package:pickasso/Entity/Association/association.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:pickasso/Entity/event.dart';
+import 'package:pickasso/Entity/Event/event.dart';
 
 part 'fil_actualite_state.dart';
 

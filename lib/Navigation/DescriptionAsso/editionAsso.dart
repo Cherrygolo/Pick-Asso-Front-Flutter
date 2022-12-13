@@ -1,21 +1,20 @@
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Entity/Student/student.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
-import 'package:pickasso/asso_DescriptionAsso.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/asso_DescriptionAsso.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:pickasso/Bloc/adresse_suggestion_cubit.dart';
-import 'package:pickasso/Bloc/description_asso_cubit.dart';
-import 'package:pickasso/Entity/adresseGouv.dart';
-import 'package:pickasso/Entity/association.dart';
-import 'package:pickasso/Entity/associationInfo.dart';
+import 'package:pickasso/Bloc/AdressSuggestion/adresse_suggestion_cubit.dart';
+import 'package:pickasso/Bloc/DescriptionAsso/description_asso_cubit.dart';
+import 'package:pickasso/Entity/AdressGouv/adresseGouv.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/AssociationInfo/associationInfo.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
-import 'package:pickasso/Entity/theme.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;

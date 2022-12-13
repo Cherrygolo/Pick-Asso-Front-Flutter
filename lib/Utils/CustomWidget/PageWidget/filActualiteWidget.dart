@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
+import 'package:pickasso/Bloc/FilActualite/fil_actualite_cubit.dart';
 import 'package:pickasso/Utils/colors.dart';
 
 Widget rowAsso(FilActualiteLoaded state, int i){

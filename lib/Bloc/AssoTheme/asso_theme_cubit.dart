@@ -2,8 +2,8 @@ import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../Entity/theme.dart';
-import '../Entity/themeAssociation.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
+import 'package:pickasso/Entity/ThemeAssociation/themeAssociation.dart';
 
 part 'asso_theme_state.dart';
 

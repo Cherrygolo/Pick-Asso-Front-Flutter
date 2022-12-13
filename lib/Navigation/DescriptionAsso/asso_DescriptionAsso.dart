@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pickasso/Entity/student.dart';
-import 'package:pickasso/Entity/theme.dart';
-import 'package:pickasso/Utils/databaseUtils.dart';
-import 'package:pickasso/editionAsso.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:pickasso/Bloc/description_asso_cubit.dart';
-import 'package:pickasso/Entity/association.dart';
-import 'package:pickasso/Entity/associationInfo.dart';
+import 'package:pickasso/Entity/Student/student.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/editionAsso.dart';
+import 'package:pickasso/Bloc/DescriptionAsso/description_asso_cubit.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/AssociationInfo/associationInfo.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/asso_DescriptionAssoWidget.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 

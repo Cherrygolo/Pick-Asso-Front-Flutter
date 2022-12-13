@@ -1,18 +1,14 @@
-// Copyright 2019 The Flutter team. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
-
 import 'package:flutter/material.dart';
-import 'package:pickasso/Bloc/fil_actualite_cubit.dart';
-import 'package:pickasso/Bloc/list_abonnement_cubit.dart';
-import 'package:pickasso/Navigation/ListAbonnemmentPage.dart';
-import 'package:pickasso/Navigation/filActualitePage.dart';
-import 'package:pickasso/Navigation/rechercheAssociationPage.dart';
+import 'package:pickasso/Bloc/FilActualite/fil_actualite_cubit.dart';
+import 'package:pickasso/Bloc/ListeAbonnement/list_abonnement_cubit.dart';
+import 'package:pickasso/Navigation/ListeAbonnement/ListAbonnemmentPage.dart';
+import 'package:pickasso/Navigation/FilActualite/filActualitePage.dart';
+import 'package:pickasso/Navigation/RechercheAssociation/rechercheAssociationPage.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pickasso/Bloc/authentication_cubit.dart';
+import 'package:pickasso/Bloc/Authentification/authentication_cubit.dart';
 import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Entity/Student/student.dart';
 
 /**
  * Retourne l'avatar a utiliser pour un étudiant connecté :
@@ -95,13 +91,6 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
                           connectedStudent: connectedStudent)),
                 );
               },
-            ),
-            ListTile(
-              title: const Text(
-                "CARTE",
-              ),
-              leading: const Icon(Icons.map),
-              onTap: () {},
             ),
             ListTile(
               title: const Text(

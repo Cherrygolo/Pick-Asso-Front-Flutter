@@ -1,10 +1,9 @@
-import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pickasso/Bloc/description_asso_cubit.dart';
-import 'package:pickasso/Bloc/list_abonnement_cubit.dart';
-import 'package:pickasso/Entity/student.dart';
-import 'package:pickasso/Navigation/etuDescriptionAssoPage.dart';
+import 'package:pickasso/Bloc/DescriptionAsso/description_asso_cubit.dart';
+import 'package:pickasso/Bloc/ListeAbonnement/list_abonnement_cubit.dart';
+import 'package:pickasso/Entity/Student/student.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/etuDescriptionAssoPage.dart';
 import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 import 'package:pickasso/Utils/colors.dart';
