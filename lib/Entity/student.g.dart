@@ -12,7 +12,7 @@ Student _$StudentFromJson(Map<String, dynamic> json) => Student(
       json['userId'] as String?,
       json['avatarId'] as String?,
       json['mail'] as String,
-      json['role'] as int?,
+      json['isAsso'] as bool,
     );
 
 Map<String, dynamic> _$StudentToJson(Student instance) => <String, dynamic>{
@@ -20,6 +20,6 @@ Map<String, dynamic> _$StudentToJson(Student instance) => <String, dynamic>{
       'username': instance.username,
       'mail': instance.mail,
       'userId': instance.userId,
-      'role': instance.role,
+      'isAsso': instance.isAsso,
       'avatarId': instance.avatarId,
     };
