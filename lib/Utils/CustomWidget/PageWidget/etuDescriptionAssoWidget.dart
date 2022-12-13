@@ -28,34 +28,37 @@ Widget AssoEtuHeader(Association myAsso, BuildContext context, Student currentSt
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
           children : [
-            Column(
-              children : [
-                Text(
-                    myAsso.name,
-                    textScaleFactor: 3.5,
-                    textAlign: TextAlign.left,
-                    style: const TextStyle(
-                      color: PICKASSO_RED_COLOR,
-                      decoration: TextDecoration.underline,
-                    )
-                ),
-                if(myAsso.isFollow != null && myAsso.isFollow!)
-                  ElevatedButton(
-                    style: DANGER_BUTTON_STYLE,
-                    onPressed: () {
-                      context.read<DescriptionAssoCubit>().unfollow(myAsso.id, currentStudent.id);
-                    },
-                    child: const Text('Se désabonner'),
+            Expanded(
+              child: Column(
+                children : [
+                  Text(
+                      myAsso.name,
+                      textScaleFactor: 3.5,
+                      overflow: TextOverflow.clip,
+                      textAlign: TextAlign.left,
+                      style: const TextStyle(
+                        color: PICKASSO_RED_COLOR,
+                        decoration: TextDecoration.underline,
+                      )
                   ),
-                if(myAsso.isFollow == null || !myAsso.isFollow!)
-                  ElevatedButton(
-                    style: BASE_BUTTON_STYLE,
-                    onPressed: () {
-                      context.read<DescriptionAssoCubit>().follow(myAsso.id, currentStudent.id);
-                    },
-                    child: const Text('S\'abonner'),
-                  ),
-              ] ,
+                  if(myAsso.isFollow != null && myAsso.isFollow!)
+                    ElevatedButton(
+                      style: DANGER_BUTTON_STYLE,
+                      onPressed: () {
+                        context.read<DescriptionAssoCubit>().unfollow(myAsso.id, currentStudent.id);
+                      },
+                      child: const Text('Se désabonner'),
+                    ),
+                  if(myAsso.isFollow == null || !myAsso.isFollow!)
+                    ElevatedButton(
+                      style: BASE_BUTTON_STYLE,
+                      onPressed: () {
+                        context.read<DescriptionAssoCubit>().follow(myAsso.id, currentStudent.id);
+                      },
+                      child: const Text('S\'abonner'),
+                    ),
+                ] ,
+              ),
             ),
             const Padding (padding: EdgeInsets.fromLTRB(20,0, 0,0)),
             ClickableImage(100, 100, myAsso.avatarId),

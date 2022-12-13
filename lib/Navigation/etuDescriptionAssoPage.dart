@@ -6,24 +6,8 @@ import 'package:pickasso/Bloc/description_asso_cubit.dart';
 import 'package:pickasso/Entity/association.dart';
 import 'package:pickasso/Entity/associationInfo.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/etuDescriptionAssoWidget.dart';
-import 'package:pickasso/Utils/CustomWidget/PageWidget/asso_DescriptionAssoWidget.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
-
-List<Widget> getAssoInfoWidget(Association asso) {
-  List<StatelessWidget> widgets = [];
-  widgets.add(DisplayInfoBlock("Description", asso.description.toString()));
-  widgets.add(DisplayInfoBlock("Adresse", asso.address.toString()));
-  return widgets;
-}
-
-List<Widget> convertAssoInfoInWidget(List<AssociationInfo> assoInfos) {
-  List<StatelessWidget> widgets = [];
-  for (AssociationInfo assoInfo in assoInfos) {
-    widgets.add(DisplayInfoBlock(
-        assoInfo.infoName.toString(), assoInfo.infoValue.toString()));
-  }
-  return widgets;
-}
+import 'package:pickasso/asso_DescriptionAsso.dart';
 
 class AssoEtuDescriptionAssoPage extends StatefulWidget {
   const AssoEtuDescriptionAssoPage({super.key, required this.title, required this.assoId, required this.connectedStudent});
@@ -48,6 +32,7 @@ class _AssoDescriptionAssoState extends State<AssoEtuDescriptionAssoPage> {
           List<Widget> infoWidgets = [];
           infoWidgets.addAll(getAssoInfoWidget(state.asso));
           infoWidgets.addAll(convertAssoInfoInWidget(state.assoInfos));
+          infoWidgets.addAll(convertThemeInAssoInfoWidget(state.currentTheme));
 
           return Scaffold(
             appBar: AppBar(
