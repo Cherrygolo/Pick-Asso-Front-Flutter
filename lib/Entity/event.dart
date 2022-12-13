@@ -16,6 +16,7 @@ class Event {
   String datetime;
   int assoId;
 
+  DateTime? dateTimeParse;
   String? assoName;
   String? assoAvatarId;
 

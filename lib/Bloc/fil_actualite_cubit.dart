@@ -15,16 +15,8 @@ class FilActualiteCubit extends Cubit<FilActualiteState> {
   Future<void> getEvents(int studentId) async {
     emit(FilActualiteLoading());
 
-    // Récuperation de toute les associations
-    var result = await supabase.from("association").select("*");
-    List<Association> listAllAssociation = (result as List)
-        .map((association) => Association.fromJson(association))
-        .toList();
-
-    List<Association> listAssociation = List.empty(growable: true);
-
     // Recuperation de toutes les idAsso suivie
-    result = await supabase.from("abonnement").select("*").eq("studentId", studentId);
+    var result = await supabase.from("abonnement").select("*").eq("studentId", studentId);
     List<Abonnemment> listAbonnemment = (result as List)
         .map((abonnemment) => Abonnemment.fromJson(abonnemment))
         .toList();
@@ -35,35 +27,47 @@ class FilActualiteCubit extends Cubit<FilActualiteState> {
       assoIds.add(abonnemment.assoId);
     }
 
-    // On filtre la liste de toute les asso
-    for (Association association in listAllAssociation) {
-      if (assoIds.contains(association.id)) {
-        association.isFollow = true;
-        listAssociation.add(association);
-      }
-    }
+    // Récuperation de toute les associations
+    result = await supabase.from("association").select("*").in_("id", assoIds);
+    List<Association> listAllAssociation = (result as List)
+        .map((association) => Association.fromJson(association))
+        .toList();
 
     // On recupere les event des asso suivie
     result = await supabase.from("event").select("*").in_("assoId", assoIds);
     List<Event> events =
         (result as List).map((event) => Event.fromJson(event)).toList();
 
+    List<Event> goodEvent = [];
     // On ajoute les informations necessaire a chaque event
     for (Event e in events) {
-      for (Association a in listAssociation) {
+      String parsableDatetime = transformToParsableDatetime(e.datetime);
+      e.dateTimeParse = DateTime.parse(parsableDatetime);
+      for (Association a in listAllAssociation) {
         if (e.assoId == a.id) {
           e.assoAvatarId = a.avatarId;
           e.assoName = a.name;
         }
       }
+      if(e.dateTimeParse!.isAfter(DateTime.now())){
+        goodEvent.add(e);
+      }
     }
 
-    emit(FilActualiteLoaded(events, studentId));
+    goodEvent.sort((e1,e2) => e1.dateTimeParse!.compareTo(e2.dateTimeParse!));
+
+    emit(FilActualiteLoaded(goodEvent, studentId));
   }
 
   Future<void> refresh() async {
     if (state is FilActualiteLoaded) {
       getEvents((state as FilActualiteLoaded).studentId);
     }
+  }
+
+  String transformToParsableDatetime(String datetime){
+    // datetime = DD/MM/yyyy HH:mm
+    // datetime parsable = yyyy-MM-DD HH:mm:ss
+    return "${datetime.substring(6,10)}-${datetime.substring(3,5)}-${datetime.substring(0,2)} ${datetime.substring(11)}:00";
   }
 }

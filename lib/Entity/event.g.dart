@@ -16,6 +16,9 @@ Event _$EventFromJson(Map<String, dynamic> json) => Event(
       json['datetime'] as String,
       json['assoId'] as int,
     )
+      ..dateTimeParse = json['dateTimeParse'] == null
+          ? null
+          : DateTime.parse(json['dateTimeParse'] as String)
       ..assoName = json['assoName'] as String?
       ..assoAvatarId = json['assoAvatarId'] as String?;
 
@@ -28,6 +31,7 @@ Map<String, dynamic> _$EventToJson(Event instance) => <String, dynamic>{
       'illustrationid': instance.illustrationid,
       'datetime': instance.datetime,
       'assoId': instance.assoId,
+      'dateTimeParse': instance.dateTimeParse?.toIso8601String(),
       'assoName': instance.assoName,
       'assoAvatarId': instance.assoAvatarId,
     };
