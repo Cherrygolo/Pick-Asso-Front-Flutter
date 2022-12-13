@@ -11,7 +11,7 @@ Student _$StudentFromJson(Map<String, dynamic> json) => Student(
       json['username'] as String,
       json['mail'] as String,
       json['userId'] as String?,
-      json['assoId'] as String?,
+      json['assoId'] as int?,
       json['isAsso'] as bool,
       json['avatarId'] as String?,
     );

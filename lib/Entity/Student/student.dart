@@ -18,7 +18,7 @@ class Student {
   String username;
   String mail;
   String? userId;
-  String? assoId;
+  int? assoId;
   bool isAsso;
   String? avatarId;
 
