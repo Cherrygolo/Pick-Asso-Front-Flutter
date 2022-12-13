@@ -10,7 +10,8 @@ class FilActualiteLoading extends FilActualiteState {
 
 class FilActualiteLoaded extends FilActualiteState {
   final List<Event> listEvent;
+  final int studentId;
 
-  FilActualiteLoaded(this.listEvent);
+  FilActualiteLoaded(this.listEvent,this.studentId);
 }
 

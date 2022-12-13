@@ -1,12 +1,12 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pickasso/Bloc/adresse_suggestion_cubit.dart';
-import 'package:pickasso/Entity/association.dart';
-import '../../colors.dart';
-import '../commonWidget.dart';
+import 'package:multi_select_flutter/dialog/multi_select_dialog_field.dart';
+import 'package:multi_select_flutter/util/multi_select_item.dart';
+import 'package:pickasso/Bloc/AdressSuggestion/adresse_suggestion_cubit.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
+import 'package:pickasso/Utils/colors.dart';
+import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 
 class AssoHeader extends StatelessWidget {
 
@@ -397,6 +397,77 @@ class RemoveInfoButton extends StatelessWidget {
     );
   }
 
+}
+
+class ThemeEditor extends StatelessWidget {
+
+  List<Themes> allThemes;
+  List<Themes> currentThemes;
+
+  ThemeEditor(@required this.allThemes, this.currentThemes);
+
+  @override
+  Widget build(BuildContext context) {
+    final items  = allThemes.map((theme) => MultiSelectItem<Themes>(theme, theme.theme)).toList();
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 15, 0, 0),
+            ),
+            const Divider(
+              color: Colors.black,
+              height: 10.0,
+              thickness: 2.0,
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(0, 15, 0, 15),
+            ),
+            Text("Thème de l'association",
+                textScaleFactor: 2,
+                textAlign: TextAlign.left,
+                style: TextStyle(
+                  color: PICKASSO_RED_COLOR,
+                  decoration: TextDecoration.underline,
+                )),
+            Padding(padding: const EdgeInsets.fromLTRB(0, 15, 0, 10)),
+            SizedBox(
+              width: 350,
+              child: MultiSelectDialogField(
+                initialValue: currentThemes,
+                items: items,
+                title: const Text("Thèmes"),
+                selectedColor: PICKASSO_MATERIAL_COLOR_ORANGE,
+                decoration: BoxDecoration(
+                  color: const Color.fromRGBO(218, 218, 218, 100),
+                  borderRadius: const BorderRadius.all(Radius.circular(40)),
+                  border: Border.all(
+                    color: PICKASSO_MATERIAL_COLOR_ORANGE,
+                    width: 2,
+                  ),
+                ),
+                buttonIcon: const Icon(
+                  Icons.add,
+                  color: Colors.black,
+                ),
+                buttonText: const Text(
+                  "Thèmes",
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 16,
+                  ),
+                ),
+                onConfirm: (results) {
+                  currentThemes.removeRange(0, currentThemes.length);
+                  for (Themes t in results) {
+                    currentThemes.add(t);
+                  }
+                },
+              ),
+            ),
+            Padding(padding: const EdgeInsets.fromLTRB(0, 15, 0, 25)),
+          ],
+        );
+  }
 }
 
 

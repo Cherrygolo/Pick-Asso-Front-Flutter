@@ -4,7 +4,7 @@ import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../Entity/student.dart';
+import '../../Entity/Student/student.dart';
 
 class InscriptionPageHelper {
 

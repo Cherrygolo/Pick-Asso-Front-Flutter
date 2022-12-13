@@ -11,6 +11,7 @@ class Association {
   String description;
   String address;
   String avatarId;
+  bool? isFollow;
 
   factory Association.fromJson(Map<String, dynamic> json) => _$AssociationFromJson(json);
 

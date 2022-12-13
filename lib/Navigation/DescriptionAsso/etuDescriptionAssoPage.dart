@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Entity/Student/student.dart';
+import 'package:pickasso/Navigation/menuNavigation.dart';
+import 'package:pickasso/Bloc/DescriptionAsso/description_asso_cubit.dart';
+import 'package:pickasso/Utils/CustomWidget/PageWidget/etuDescriptionAssoWidget.dart';
+import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/asso_DescriptionAsso.dart';
+
+class AssoEtuDescriptionAssoPage extends StatefulWidget {
+  const AssoEtuDescriptionAssoPage({super.key, required this.title, required this.assoId, required this.connectedStudent});
+
+  final String title;
+  final int assoId;
+  final Student connectedStudent;
+
+  @override
+  State<AssoEtuDescriptionAssoPage> createState() => _AssoDescriptionAssoState();
+}
+
+class _AssoDescriptionAssoState extends State<AssoEtuDescriptionAssoPage> {
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<DescriptionAssoCubit, DescriptionAssoState>(
+      builder: (context, state) {
+        if (state is DescriptionAssoLoading) {
+          return loading("Chargement ");
+        } else if (state is DescriptionAssoLoaded) {
+          List<Widget> infoWidgets = [];
+          infoWidgets.addAll(getAssoInfoWidget(state.asso));
+          infoWidgets.addAll(convertAssoInfoInWidget(state.assoInfos));
+          infoWidgets.addAll(convertThemeInAssoInfoWidget(state.currentTheme));
+
+          return Scaffold(
+            appBar: AppBar(
+              centerTitle: true,
+              title: Text(widget.title),
+              //backgroundColor: Color.fromARGB(255, 146, 99, 135),
+            ),
+            drawer: Drawer(
+              child: listViewMenu(context, widget.connectedStudent),
+            ),
+            body: Column(
+              children: [
+                AssoEtuHeader(state.asso,context,widget.connectedStudent),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                      child: Column(
+                        children: infoWidgets,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        } else {
+          return const Text("Error");
+        }
+      },
+    );
+  }
+}

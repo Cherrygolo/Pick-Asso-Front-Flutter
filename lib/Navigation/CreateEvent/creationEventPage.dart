@@ -3,12 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-import 'package:pickasso/Bloc/create_event_cubit.dart';
+import 'package:pickasso/Bloc/CreateEvent/create_event_cubit.dart';
 import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Utils/CustomWidget/PageWidget/creationEventPageWidget.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
-import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Entity/Student/student.dart';
 
 class CreationEvent extends StatefulWidget {
   const CreationEvent(
