@@ -1,13 +1,14 @@
 import 'package:bloc/bloc.dart';
 import 'package:dio/dio.dart';
 import 'package:meta/meta.dart';
-import 'package:pickasso/Entity/association.dart';
-import 'package:pickasso/Entity/associationInfo.dart';
+import 'package:pickasso/Entity/Abonnemment/abonnemment.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/AssociationInfo/associationInfo.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../Entity/adresseGouv.dart';
-import '../Entity/theme.dart';
-import '../Entity/themeAssociation.dart';
+import 'package:pickasso/Entity/AdressGouv/adresseGouv.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
+import 'package:pickasso/Entity/ThemeAssociation/themeAssociation.dart';
 
 part 'description_asso_state.dart';
 
@@ -17,21 +18,23 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
 
   DescriptionAssoCubit() : super(DescriptionAssoInitial());
 
-  void getAssoInfo() async {
+  void getAssoInfo(int assoId, int userId) async {
     emit(DescriptionAssoLoading());
-    final resultAsso = await supabase.from("association").select("*").filter("name", "eq", "Asso Test");
+    final resultAsso = await supabase.from("association").select("*").eq("id", assoId);
     List<Association> assos = (resultAsso as List).map((asso) => Association.fromJson(asso)).toList();
     Association myAsso = assos.first;
     final resultAssoInfo = await supabase.from("associationInformation").select("*").filter("assoId", "eq", myAsso.id.toString());
     List<AssociationInfo> assoInfos = (resultAssoInfo as List).map((assoInfo) => AssociationInfo.fromJson(assoInfo)).toList();
     List<int> idToHide = [];
     List<String> suggestion = [];
+    final resultAbo = await supabase.from("abonnement").select("*").eq("assoId", assoId).eq("studentId", userId);
+    List<Abonnemment> abo = (resultAbo as List).map((abonnement) => Abonnemment.fromJson(abonnement)).toList();
+    myAsso.isFollow = abo.isNotEmpty;
     final resultTheme = await supabase.from("theme").select("*");
     List<Themes> themes = (resultTheme as List).map((theme) => Themes.fromJson(theme)).toList();
     final resultThemeAsso = await supabase.from("themeAssociation").select("*").filter("idAsso", "eq", myAsso.id);
     List<ThemeAssociation> themeAsso = (resultThemeAsso as List).map((themeAsso) => ThemeAssociation.fromJson(themeAsso)).toList();
     List<Themes> currentThemes =  _getThemeFromThemeAsso(themes, themeAsso);
-
 
     emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide, suggestion,themes,currentThemes));
   }
@@ -88,6 +91,26 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     emit(DescriptionAssoLoaded(newAsso, assoInfo, newList, res, allThemes, currentTheme));
   }
 
+  void unfollow(int assoId, int userId) async {
+    Association? asso;
+    if(state is DescriptionAssoLoaded){
+      asso = (state as DescriptionAssoLoaded).asso;
+      asso.isFollow = false;
+      await supabase.from("abonnement").delete().match({"assoId" : assoId}).match({"studentId" : userId});
+      emit(DescriptionAssoLoaded(asso, (state as DescriptionAssoLoaded).assoInfos, (state as DescriptionAssoLoaded).indexToHide, (state as DescriptionAssoLoaded).adressSuggetion, (state as DescriptionAssoLoaded).listThemes, (state as DescriptionAssoLoaded).currentTheme));
+    }
+  }
+
+  void follow(int assoId, int userId) async {
+    Association? asso;
+    if(state is DescriptionAssoLoaded){
+      asso = (state as DescriptionAssoLoaded).asso;
+      asso.isFollow = true;
+      await supabase.from("abonnement").insert({"assoId" : assoId, "studentId" : userId});
+      emit(DescriptionAssoLoaded(asso, (state as DescriptionAssoLoaded).assoInfos, (state as DescriptionAssoLoaded).indexToHide, (state as DescriptionAssoLoaded).adressSuggetion,(state as DescriptionAssoLoaded).listThemes, (state as DescriptionAssoLoaded).currentTheme));
+    }
+  }
+
   List<Themes> _getThemeFromThemeAsso(List<Themes> themes , List<ThemeAssociation> themeAsso) {
     List<Themes> res = [];
     for (Themes theme in themes) {
@@ -99,6 +122,5 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     }
     return res;
   }
-
 
 }

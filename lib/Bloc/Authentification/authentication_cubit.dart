@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import "package:equatable/equatable.dart";
 import 'package:meta/meta.dart';
-import 'package:pickasso/Entity/student.dart';
+import 'package:pickasso/Entity/Student/student.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'authentication_state.dart';

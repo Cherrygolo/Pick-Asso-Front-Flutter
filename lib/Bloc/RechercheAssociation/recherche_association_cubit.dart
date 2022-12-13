@@ -1,9 +1,8 @@
 import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:meta/meta.dart';
-import 'package:pickasso/Entity/association.dart';
-import 'package:pickasso/Entity/theme.dart';
-import 'package:pickasso/Entity/themeAssociation.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
+import 'package:pickasso/Entity/ThemeAssociation/themeAssociation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 part 'recherche_association_state.dart';

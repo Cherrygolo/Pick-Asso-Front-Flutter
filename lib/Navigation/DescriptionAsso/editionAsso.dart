@@ -1,20 +1,20 @@
 import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:pickasso/Entity/Student/student.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
-import 'package:pickasso/asso_DescriptionAsso.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/asso_DescriptionAsso.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'Bloc/adresse_suggestion_cubit.dart';
-import 'Bloc/description_asso_cubit.dart';
-import 'Entity/adresseGouv.dart';
-import 'Entity/association.dart';
-import 'Entity/associationInfo.dart';
-import 'Entity/theme.dart';
-import 'Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
-import 'Utils/CustomWidget/commonWidget.dart';
+import 'package:pickasso/Bloc/AdressSuggestion/adresse_suggestion_cubit.dart';
+import 'package:pickasso/Bloc/DescriptionAsso/description_asso_cubit.dart';
+import 'package:pickasso/Entity/AdressGouv/adresseGouv.dart';
+import 'package:pickasso/Entity/Association/association.dart';
+import 'package:pickasso/Entity/AssociationInfo/associationInfo.dart';
+import 'package:pickasso/Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
+import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
+import 'package:pickasso/Entity/Theme/theme.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
@@ -68,9 +68,10 @@ class InfoInputFieldWrapper {
 
 
 class AssoEditionPage extends StatefulWidget {
-  const AssoEditionPage({super.key, required this.title});
+  const AssoEditionPage({super.key, required this.title, required this.connectedStudent});
 
   final String title;
+  final Student connectedStudent;
 
   @override
   State<AssoEditionPage> createState() => _AssoEditionPageState();
@@ -193,11 +194,11 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       context,
       MaterialPageRoute(
           builder: (context) =>
-              const assoDescriptionAssoPage(title: "Pick-Asso")),
+               assoDescriptionAssoPage(title: "Pick-Asso",assoId: assoId,connectedStudent: widget.connectedStudent,)),
     );
   }
 
-  void abortUpdateInfoField() {
+  void abortUpdateInfoField(int assoId) {
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
           this.currentState as DescriptionAssoLoaded?;
@@ -207,7 +208,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
         context,
         MaterialPageRoute(
             builder: (context) =>
-                const assoDescriptionAssoPage(title: "Pick-Asso")));
+                 assoDescriptionAssoPage(title: "Pick-Asso",assoId: assoId,connectedStudent: widget.connectedStudent,)));
   }
 
   void addAssoInfosToDelete(AssociationInfo asso) {
@@ -302,7 +303,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       builder: (context, state) {
         if (state is DescriptionAssoInitial) {
           myAssoInfosToDelete = [];
-          context.read<DescriptionAssoCubit>().getAssoInfo();
+          context.read<DescriptionAssoCubit>().getAssoInfo(2,8);
           currentState = state;
           currentBloc = context;
           return loading("Chargement");
@@ -332,7 +333,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
                             updateInfoField(wrappers, monAsso.id, currentThemes);
                           },
                           () {
-                            abortUpdateInfoField();
+                            abortUpdateInfoField(monAsso.id);
                           },
                           () {
                             getImage();
