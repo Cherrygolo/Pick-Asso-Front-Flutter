@@ -1,23 +1,23 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pickasso/Bloc/FilActualite/fil_actualite_cubit.dart';
+import 'package:pickasso/Entity/Event/event.dart';
 import 'package:pickasso/Utils/colors.dart';
 
-Widget rowAsso(FilActualiteLoaded state, int i){
+Widget rowAsso(List<Event> listEvent, int i){
   return Row(
     children: [
-      if (state.listEvent[i].assoAvatarId != null && state.listEvent[i].assoAvatarId!
+      if (listEvent[i].assoAvatarId != null && listEvent[i].assoAvatarId!
           .isNotEmpty)
         SizedBox(
             width: 100,
             height: 100,
-            child: Image.network(state
-                .listEvent[i].assoAvatarId!)),
+            child: Image.network(listEvent[i].assoAvatarId!)),
       const Padding(padding: EdgeInsets.all(20.0)),
       Flexible(
         child: Text(
-          state.listEvent[i].assoName != null ?
-          state.listEvent[i].assoName! : "",
+          listEvent[i].assoName != null ?
+          listEvent[i].assoName! : "",
           style: const TextStyle(
             fontSize: 25,
           ),
@@ -29,14 +29,14 @@ Widget rowAsso(FilActualiteLoaded state, int i){
   );
 }
 
-Widget rowTitle(FilActualiteLoaded state, int i) {
+Widget rowTitle(List<Event> listEvent, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       const Padding(padding: EdgeInsets.all(10.0)),
       Flexible(
         child: Text(
-          state.listEvent[i].name,
+          listEvent[i].name,
           style: const TextStyle(
             fontSize: 35,
             color: PICKASSO_RED_COLOR,
@@ -50,12 +50,12 @@ Widget rowTitle(FilActualiteLoaded state, int i) {
   );
 }
 
-Widget rowDateTime(FilActualiteLoaded state, int i) {
+Widget rowDateTime(List<Event> listEvent, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       Text(
-        state.listEvent[i].datetime,
+        listEvent[i].datetime,
         textAlign: TextAlign.center,
         style: const TextStyle(
           fontSize: 20,
@@ -65,11 +65,11 @@ Widget rowDateTime(FilActualiteLoaded state, int i) {
   );
 }
 
-Widget rowImage(FilActualiteLoaded state, int i, BuildContext context) {
+Widget rowImage(List<Event> listEvent, int i, BuildContext context) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      if (state.listEvent[i].illustrationid.isNotEmpty)
+      if (listEvent[i].illustrationid.isNotEmpty)
         SizedBox(
           height: 200,
           width: 350,
@@ -86,7 +86,7 @@ Widget rowImage(FilActualiteLoaded state, int i, BuildContext context) {
                           children: [
                             Expanded(
                               child: Image.network(
-                                state.listEvent[i].illustrationid,
+                                listEvent[i].illustrationid,
                               ),
                             ),
                           ],
@@ -95,7 +95,7 @@ Widget rowImage(FilActualiteLoaded state, int i, BuildContext context) {
                     ),
                 context: context),
             child: Image.network(
-              state.listEvent[i].illustrationid,
+              listEvent[i].illustrationid,
             ),
           ),
         )
@@ -103,14 +103,14 @@ Widget rowImage(FilActualiteLoaded state, int i, BuildContext context) {
   );
 }
 
-Widget rowDescription(FilActualiteLoaded state, int i) {
+Widget rowDescription(List<Event> listEvent, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       const Padding(padding: EdgeInsets.all(2.0)),
       Flexible(
         child: Text(
-          state.listEvent[i].description,
+          listEvent[i].description,
           overflow: TextOverflow.clip,
           textAlign: TextAlign.center,
           style: const TextStyle(
@@ -123,21 +123,21 @@ Widget rowDescription(FilActualiteLoaded state, int i) {
   );
 }
 
-Widget rowFooter(FilActualiteLoaded state, int i) {
+Widget rowFooter(List<Event> listEvent, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
-      if (state.listEvent[i].prix > 0.0)
+      if (listEvent[i].prix > 0.0)
         Text(
-          "${state.listEvent[i].prix} € ",
+          "${listEvent[i].prix} € ",
           style: const TextStyle(
             fontSize: 20,
           ),
         ),
       const Padding(padding: EdgeInsets.all(2.0)),
-      if (state.listEvent[i].nbplace > 0)
+      if (listEvent[i].nbplace > 0)
         Text(
-          "${state.listEvent[i].nbplace} place au total",
+          "${listEvent[i].nbplace} place au total",
           style: const TextStyle(
             fontSize: 20,
           ),
@@ -147,19 +147,19 @@ Widget rowFooter(FilActualiteLoaded state, int i) {
 }
 
 Widget columnFilActualite(
-    FilActualiteLoaded state, int i, BuildContext context) {
+    List<Event> listEvent, int i, BuildContext context) {
   return Column(
     children: [
-      rowAsso(state, i),
-      rowTitle(state, i),
+      rowAsso(listEvent, i),
+      rowTitle(listEvent, i),
       const Padding(padding: EdgeInsets.all(5.0)),
-      rowDateTime(state, i),
+      rowDateTime(listEvent, i),
       const Padding(padding: EdgeInsets.all(5.0)),
-      rowImage(state, i, context),
+      rowImage(listEvent, i, context),
       const Padding(padding: EdgeInsets.all(5.0)),
-      rowDescription(state, i),
+      rowDescription(listEvent, i),
       const Padding(padding: EdgeInsets.all(20.0)),
-      rowFooter(state, i),
+      rowFooter(listEvent, i),
       const Padding(padding: EdgeInsets.all(20.0)),
     ],
   );
