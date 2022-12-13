@@ -35,26 +35,30 @@ class AssoHeader extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children : [
-              Column(
-                children : [
-                  Text(
-                      this.assoName,
-                      textScaleFactor: 3.5,
-                      textAlign: TextAlign.left,
-                      style: TextStyle(
-                        color: PICKASSO_RED_COLOR,
-                        decoration: TextDecoration.underline,
-                      )
-                  ),
-                  ElevatedButton(
-                    style: BASE_BUTTON_STYLE,
-                    onPressed: editMethod,
-                    child: const Text('Editer'),
-                  ),
-                ] ,
+              Expanded(
+                child: Column(
+                  children : [
+                    Text(
+                        overflow: TextOverflow.clip,
+                        this.assoName,
+                        textScaleFactor: 3.5,
+                        textAlign: TextAlign.left,
+                        style: TextStyle(
+                          color: PICKASSO_RED_COLOR,
+                          decoration: TextDecoration.underline,
+                        )
+                    ),
+                    ElevatedButton(
+                      style: BASE_BUTTON_STYLE,
+                      onPressed: editMethod,
+                      child: const Text('Editer'),
+                    ),
+                  ] ,
+                ),
               ),
               Padding (padding: const EdgeInsets.fromLTRB(20,0, 0,0)),
               ClickableImage(100, 100, assoImageId),
+              Padding (padding: const EdgeInsets.fromLTRB(20,0, 0,0)),
             ],
           ),
         ),
