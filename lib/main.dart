@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/student.dart';
 import 'package:pickasso/Bloc/authentication_cubit.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
+import 'package:pickasso/Navigation/filActualitePage.dart';
+import 'package:pickasso/Navigation/inscriptionPage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'Navigation/filActualitePage.dart';
 import 'Utils/CustomWidget/commonWidget.dart';
 import 'Utils/InternetConnectionChecker.dart';
-import 'inscription.dart';
 
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;

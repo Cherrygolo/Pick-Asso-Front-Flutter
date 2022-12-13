@@ -3,13 +3,14 @@
 // found in the LICENSE file.
 
 import 'package:flutter/material.dart';
+import 'package:pickasso/Navigation/ListAbonnemmentPage.dart';
 import 'package:pickasso/Navigation/filActualitePage.dart';
+import 'package:pickasso/Navigation/rechercheAssociationPage.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Bloc/authentication_cubit.dart';
 import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-
-import '../Entity/student.dart';
+import 'package:pickasso/Entity/student.dart';
 
 /**
  * Retourne l'avatar a utiliser pour un étudiant connecté :
@@ -17,10 +18,10 @@ import '../Entity/student.dart';
  * l'avatar par défaut sinon
  */
 ImageProvider getStudentAvatar(Student student) {
-  if (student.avatarId == null || student.avatarId.isEmpty) {
+  if (student.avatarId == null || student.avatarId!.isEmpty) {
     return Image.asset('assets/defaultAvatar.png').image;
   }
-  return NetworkImage(student.avatarId);
+  return NetworkImage(student.avatarId!);
 }
 
 /**
@@ -80,7 +81,15 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
                 "RECHERCHE",
               ),
               leading: const Icon(Icons.search),
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => RechercheAssociation(
+                          title: "Recherche d'association",
+                          connectedStudent: connectedStudent)),
+                );
+              },
             ),
             ListTile(
               title: const Text(
@@ -94,7 +103,15 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
                 "ABONNEMENTS",
               ),
               leading: const Icon(Icons.favorite),
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => ListAbonnemment(
+                          title: "Liste d'abonnement",
+                          connectedStudent: connectedStudent)),
+                );
+              },
             ),
           ],
         ),

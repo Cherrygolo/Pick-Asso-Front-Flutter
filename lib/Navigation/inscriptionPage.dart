@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'Utils/CustomWidget/commonWidget.dart';
-import 'Utils/CustomWidget/PageWidget/inscriptionPageWidget.dart';
-import 'Utils/Helper/inscriptionPageHelper.dart';
+import '../Utils/CustomWidget/commonWidget.dart';
+import '../Utils/CustomWidget/PageWidget/inscriptionPageWidget.dart';
+import '../Utils/Helper/inscriptionPageHelper.dart';
 
 class InscriptionPage extends StatelessWidget {
   const InscriptionPage({super.key});
@@ -38,6 +38,7 @@ class _MyHomePageState extends State<MyHomePage> {
               InputField("Nom d'utilisateur", helper.userNameController, false),
               InputField("Adresse Mail", helper.mailController, false),
               InputField("Mot de passe", helper.passwordController, true),
+              InputField("Confirmation du mot de passe", helper.confirmPasswordController, true),
               RegisterButton(
                 subscribeMethod: () {
                   helper.register();
@@ -45,7 +46,7 @@ class _MyHomePageState extends State<MyHomePage> {
               )
             ],
           ),
-        ),
+        )
       ),
     );
   }

@@ -21,6 +21,12 @@ final BASE_BUTTON_STYLE = ElevatedButton.styleFrom(
     ),
     backgroundColor: PICKASSO_MATERIAL_COLOR_ORANGE);
 
+final DANGER_BUTTON_STYLE = ElevatedButton.styleFrom(
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(12), // <-- Radius
+    ),
+    backgroundColor: PICKASSO_RED_COLOR);
+
 class CustomMaterialColor {
   final int r;
   final int g;

@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Bloc/adresse_suggestion_cubit.dart';
+import 'package:pickasso/Bloc/description_asso_cubit.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:pickasso/Bloc/authentication_cubit.dart';
+import 'package:pickasso/Bloc/create_event_cubit.dart';
+import 'package:pickasso/Bloc/list_abonnement_cubit.dart';
+import 'package:pickasso/Bloc/recherche_association_cubit.dart';
 import 'package:pickasso/Utils/colors.dart';
 
 import '../../Bloc/fil_actualite_cubit.dart';
@@ -15,21 +20,41 @@ class CustomMaterialApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (context) => FilActualiteCubit(),
-        ),
-        BlocProvider(
-          create: (context) => AuthenticationCubit(),
-        ),
-      ],
-      child: MaterialApp(
+    providers: [
+    BlocProvider(
+      create: (context) => DescriptionAssoCubit(),
+    ),
+    BlocProvider(
+      create: (context) => AdresseSuggestionCubit(),
+    ),
+    BlocProvider(
+      create: (context) => FilActualiteCubit(),
+    ),
+    BlocProvider(
+      create: (context) => AuthenticationCubit(),
+    ),
+    BlocProvider(
+      create: (context) => CreateEventCubit(),
+    ),
+    BlocProvider(
+      create: (context) => RechercheAssociationCubit(),
+    ),
+    BlocProvider(
+      create: (context) => ListAbonnementCubit(),
+    )
+  ],
+  child: MaterialApp(
+        debugShowCheckedModeBanner: false,
+        localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
+        supportedLocales: const [
+          Locale('en'),
+        ],
         title: 'Pick-Asso',
         theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
         home: homepage,
       ),
-    );
-  }
+);
+ }
 }
 
 Widget loading(String title) {
@@ -53,8 +78,9 @@ Widget loading(String title) {
   );
 }
 
-InputDecoration decorationTextField() {
+InputDecoration decorationTextField([String? text]){
   return InputDecoration(
+    hintText: text,
     focusedBorder: OutlineInputBorder(
       borderSide:
           const BorderSide(width: 3, color: Color.fromRGBO(250, 155, 70, 100)),
@@ -68,5 +94,62 @@ InputDecoration decorationTextField() {
     filled: true,
     fillColor: const Color.fromRGBO(218, 218, 218, 100),
     contentPadding: const EdgeInsets.all(10.0),
+  );
+}
+
+class ClickableImage extends StatelessWidget {
+
+  double height;
+  double width;
+  String imgLink;
+
+  ClickableImage(@required this.height , @required this.width, @required this.imgLink);
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: this.height,
+      width: this.width,
+      child: InkWell(
+        onTap: () => showDialog(
+            builder: (BuildContext context) => AlertDialog(
+              backgroundColor: Colors.transparent,
+              insetPadding: const EdgeInsets.all(2),
+              title: Container(
+                decoration: const BoxDecoration(),
+                width: MediaQuery.of(context).size.width,
+                child: Flex(
+                  direction: Axis.horizontal,
+                  children: [ Expanded(
+                    child: Image.network(imgLink),
+                  ),
+                  ],
+                ),
+              ),
+            ),
+            context: context),
+        child: Image.network(imgLink),
+      ),
+    );
+  }
+}
+
+Widget textField(String hintText, double heigth, double width,
+    TextEditingController controller, bool isDate, int nbLine) {
+  return Row(
+    children: [
+      const Padding(padding: EdgeInsets.all(10.0)),
+      Flexible(
+        child: SizedBox(
+          width: width,
+          height: heigth,
+          child: TextField(
+            maxLines: nbLine,
+            decoration: decorationTextField(),
+            controller: controller,
+          ),
+        ),
+      ),
+    ],
   );
 }

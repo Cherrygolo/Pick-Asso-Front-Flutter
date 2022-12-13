@@ -50,18 +50,23 @@ Widget rowImage(FilActualiteLoaded state, int i, BuildContext context) {
           child: InkWell(
             onTap: () => showDialog(
                 builder: (BuildContext context) => AlertDialog(
-                  backgroundColor: Colors.transparent,
-                  insetPadding: const EdgeInsets.all(2),
-                  title: Container(
-                    decoration: const BoxDecoration(),
-                    width: MediaQuery.of(context).size.width,
-                    child: Expanded(
-                      child: Image.network(
-                        state.listEvent[i].illustrationid,
+                      backgroundColor: Colors.transparent,
+                      insetPadding: const EdgeInsets.all(2),
+                      title: Container(
+                        decoration: const BoxDecoration(),
+                        width: MediaQuery.of(context).size.width,
+                        child: Flex(
+                          direction: Axis.horizontal,
+                          children: [
+                            Expanded(
+                              child: Image.network(
+                                state.listEvent[i].illustrationid,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                ),
                 context: context),
             child: Image.network(
               state.listEvent[i].illustrationid,
@@ -115,7 +120,8 @@ Widget rowFooter(FilActualiteLoaded state, int i) {
   );
 }
 
-Widget columnFilActualite(FilActualiteLoaded state, int i, BuildContext context) {
+Widget columnFilActualite(
+    FilActualiteLoaded state, int i, BuildContext context) {
   return Column(
     children: [
       const Padding(padding: EdgeInsets.all(20.0)),

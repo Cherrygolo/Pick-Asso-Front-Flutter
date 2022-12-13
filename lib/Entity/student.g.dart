@@ -9,10 +9,10 @@ part of 'student.dart';
 Student _$StudentFromJson(Map<String, dynamic> json) => Student(
       json['id'] as int,
       json['username'] as String,
-      json['userId'] as String,
-      json['avatarId'] as String,
+      json['userId'] as String?,
+      json['avatarId'] as String?,
       json['mail'] as String,
-      json['role'] as int,
+      json['role'] as int?,
     );
 
 Map<String, dynamic> _$StudentToJson(Student instance) => <String, dynamic>{

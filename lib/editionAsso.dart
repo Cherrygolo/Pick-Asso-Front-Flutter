@@ -1,0 +1,345 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:pickasso/Utils/databaseUtils.dart';
+import 'package:pickasso/asso_DescriptionAsso.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'Bloc/adresse_suggestion_cubit.dart';
+import 'Bloc/description_asso_cubit.dart';
+import 'Entity/adresseGouv.dart';
+import 'Entity/association.dart';
+import 'Entity/associationInfo.dart';
+import 'Utils/CustomWidget/PageWidget/editionAssoWidget.dart';
+import 'Utils/CustomWidget/commonWidget.dart';
+
+const supabaseUrl = databaseUtils.SUPABASE_URL;
+const supabaseKey = databaseUtils.SUPABASE_KEY;
+SupabaseClient supabase = Supabase.instance.client;
+
+List<AssociationInfo> myAssoInfosToDelete = [];
+
+class NewInfoFieldInputWrapper {
+  TextEditingController labelController;
+  TextEditingController valueController;
+
+  NewInfoFieldInputWrapper(
+      @required this.labelController, @required this.valueController);
+
+  bool _isInsertable() {
+    return labelController.text != "" && valueController.text != "";
+  }
+
+  void insertInfoField() async {
+    if (_isInsertable()) {
+      final res = await supabase.from('associationInformation').upsert({
+        'assoId': '2',
+        'infoName': labelController.text,
+        'infoValue': valueController.text
+      }).select();
+    }
+  }
+}
+
+class InfoInputFieldWrapper {
+  TextEditingController inputController;
+  AssociationInfo pojo;
+
+  InfoInputFieldWrapper(@required this.inputController, @required this.pojo);
+
+  bool haveChange() {
+    return pojo.infoValue != inputController.text && inputController.text != "";
+  }
+
+  void updatePojoValue() {
+    pojo.infoValue = inputController.text;
+  }
+
+  void upsertData() async {
+    final res = await supabase
+        .from('associationInformation')
+        .upsert({'id': pojo.id, 'infoValue': pojo.infoValue}).select();
+  }
+}
+
+
+
+class AssoEditionPage extends StatefulWidget {
+  const AssoEditionPage({super.key, required this.title});
+
+  final String title;
+
+  @override
+  State<AssoEditionPage> createState() => _AssoEditionPageState();
+}
+
+class _AssoEditionPageState extends State<AssoEditionPage> {
+  List<Widget> infoWidgets = [];
+  List<NewInfoFieldInputWrapper> newInfoAsso = [];
+  DescriptionAssoState? currentState;
+  BuildContext? currentBloc;
+  TextEditingController imageController = TextEditingController() ;
+  TextEditingController adresseController = TextEditingController() ;
+  TextEditingController descriptionController = TextEditingController() ;
+  ImagePicker picker = ImagePicker();
+  List<String> adressSuggestion = [];
+
+  Future<void> getImage() async {
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if(pickedFile != null){
+      imageController.text = pickedFile.path;
+    }
+  }
+
+  void updateAdressSugesstion(String fieldContent) async {
+    List<String> res = [];
+    try {
+      var response = await Dio().get('https://api-adresse.data.gouv.fr/search/?q='+fieldContent.replaceAll(" ", "+"));
+      List<AddresseGouv> addresses =
+      (response.data['features'] as List).map((address) {
+        Map<String, dynamic> res = address['properties'];
+        res['x'] = address['geometry']['coordinates'][0];
+        res['y'] = address['geometry']['coordinates'][1];
+        return AddresseGouv.fromJson(res);
+      }).toList();
+      for (AddresseGouv info in addresses) {
+        res.add(info.label);
+      }
+    } catch (e) {
+      print(e);
+    }
+    adressSuggestion = res;
+    context.read<AdresseSuggestionCubit>().updateList(adressSuggestion);
+    
+  }
+
+  List<Widget> getAssoInfoWidget(Association asso) {
+    List<StatelessWidget> widgets = [];
+    widgets.add(DisplayInfoBlock("Description", asso.description.toString(), descriptionController, () {}, false));
+    widgets.add(DisplayInfoBlockWithSuggestion("Adresse", asso.address.toString(),
+        adresseController, () {}, false, adressSuggestion, (v) {updateAdressSugesstion(v);} ));
+    return widgets;
+  }
+
+
+  Future<void> updateAsso() async {
+    Association? asso;
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+      this.currentState as DescriptionAssoLoaded?;
+      asso = currentState!.asso;
+    }
+    await supabase.from("association").upsert(
+        {
+          'id': asso!.id ,
+          'name':asso!.name ,
+          'description': descriptionController.text,
+          'address': adresseController.text,
+        }).select();
+    if (imageController.text.isNotEmpty) {
+      updateImage();
+    }
+    currentBloc!.read<DescriptionAssoCubit>().updateAssoInfo();
+  }
+
+  Future<void> updateImage() async {
+    Association? asso;
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+      this.currentState as DescriptionAssoLoaded?;
+      asso = currentState!.asso;
+    }
+    String imageSupabase = "";
+    String image = imageController.text;
+    if(image.isNotEmpty){
+      await supabase.storage.from("imageevent").upload(image, File(image));
+      imageSupabase = supabase.storage.from("imageevent").getPublicUrl(image.substring(1));
+    }
+    await supabase.from("association").upsert(
+        {
+          'id': asso!.id ,
+          'avatarId': imageSupabase,
+        }).select();
+  }
+
+
+
+  void updateInfoField(List<InfoInputFieldWrapper> wrappers) {
+
+    for (InfoInputFieldWrapper wrapper in wrappers) {
+      if (wrapper.haveChange()) {
+        wrapper.updatePojoValue();
+        wrapper.upsertData();
+      }
+    }
+    for (NewInfoFieldInputWrapper info in newInfoAsso) {
+      info.insertInfoField();
+    }
+    deleteAssoInfo();
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+          this.currentState as DescriptionAssoLoaded?;
+      currentState!.indexToHide = [];
+    }
+    updateAsso();
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+          builder: (context) =>
+              const assoDescriptionAssoPage(title: "Pick-Asso")),
+    );
+  }
+
+  void abortUpdateInfoField() {
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+          this.currentState as DescriptionAssoLoaded?;
+      currentState!.indexToHide = [];
+    }
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (context) =>
+                const assoDescriptionAssoPage(title: "Pick-Asso")));
+  }
+
+  void addAssoInfosToDelete(AssociationInfo asso) {
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+          this.currentState as DescriptionAssoLoaded?;
+      myAssoInfosToDelete.add(asso);
+      currentBloc!.read<DescriptionAssoCubit>().addIdToRemove(asso.id);
+      List<InfoInputFieldWrapper> wrappers = [];
+      buildWidgetFromDatabase(currentState, wrappers);
+      setState(() {});
+    }
+  }
+
+  void buildWidgetFromDatabase(DescriptionAssoLoaded? currentState,
+      List<InfoInputFieldWrapper> wrappers) {
+    Association monAsso = currentState!.asso;
+    List<AssociationInfo> myAssoInfos = currentState!.assoInfos;
+    List<DisplayInfoBlock> maList =
+        convertAssoInfoInWidget(myAssoInfos, wrappers);
+    if (infoWidgets.isEmpty) {
+      infoWidgets = [];
+    }
+    if (infoWidgets.isEmpty) {
+      infoWidgets.addAll(getAssoInfoWidget(monAsso));
+      infoWidgets.addAll(maList);
+    }
+
+  }
+
+  void deleteAssoInfo() async {
+    for (AssociationInfo info in myAssoInfosToDelete) {
+      final data = await supabase
+          .from('associationInformation')
+          .delete()
+          .match({'id': info.id});
+    }
+  }
+
+  void createNewInfoField() {
+    TextEditingController labelController = TextEditingController();
+    TextEditingController valueController = TextEditingController();
+    newInfoAsso.add(NewInfoFieldInputWrapper(labelController, valueController));
+    infoWidgets.add(NewInfoBloc(labelController, valueController));
+    setState(() {});
+  }
+
+  List<DisplayInfoBlock> convertAssoInfoInWidget(
+      List<AssociationInfo> assoInfos, List<InfoInputFieldWrapper> wrappers) {
+    List<DisplayInfoBlock> widgets = [];
+    if (currentState is DescriptionAssoLoaded) {
+      DescriptionAssoLoaded? currentState =
+          this.currentState as DescriptionAssoLoaded?;
+      for (AssociationInfo assoInfo in assoInfos) {
+        if (!currentState!.indexToHide.contains(assoInfo.id)) {
+          TextEditingController controller = TextEditingController();
+          DisplayInfoBlock newWidget = DisplayInfoBlock(
+              assoInfo.infoName.toString(),
+              assoInfo.infoValue.toString(),
+              controller, () {
+            addAssoInfosToDelete(assoInfo);
+          }, true);
+          newWidget.indentifyId = assoInfo.id;
+          ;
+          widgets.add(newWidget);
+
+          wrappers.add(InfoInputFieldWrapper(controller, assoInfo));
+        }
+      }
+    }
+    return widgets;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<DescriptionAssoCubit, DescriptionAssoState>(
+      builder: (context, state) {
+        if (state is DescriptionAssoInitial) {
+          myAssoInfosToDelete = [];
+          context.read<DescriptionAssoCubit>().getAssoInfo();
+          currentState = state;
+          currentBloc = context;
+          return loading("Chargement");
+        } else if (state is DescriptionAssoLoading) {
+          currentState = state;
+          currentBloc = context;
+          return loading("Chargement ");
+        } else if (state is DescriptionAssoLoaded) {
+          currentState = state;
+          currentBloc = context;
+          Association monAsso = state.asso;
+          List<InfoInputFieldWrapper> wrappers = [];
+          buildWidgetFromDatabase(state, wrappers);
+
+          return Scaffold(
+                    appBar: AppBar(
+                      centerTitle: true,
+                      title: Text(widget.title),
+                      //backgroundColor: Color.fromARGB(255, 146, 99, 135),
+                    ),
+                    body: Column(
+                      children: [
+                        AssoHeader(monAsso,
+                          () {
+                            updateInfoField(wrappers);
+                          },
+                          () {
+                            abortUpdateInfoField();
+                          },
+                          () {
+                            getImage();
+                          },
+                        ),
+                        Flexible(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                                  child: Column(
+                                    children: infoWidgets,
+                                  ),
+                                ),
+                                AddInfoButton(() {
+                                  createNewInfoField();
+                                }),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+        } else {
+          return Text("Error");
+        }
+      },
+    );
+  }
+}
