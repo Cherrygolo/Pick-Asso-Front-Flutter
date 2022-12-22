@@ -10,17 +10,10 @@ import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Entity/Student/student.dart';
 
-/**
- * Retourne l'avatar a utiliser pour un étudiant connecté :
- * Son avatar personnalisé, s'il en a renseigné un,
- * l'avatar par défaut sinon
- */
-ImageProvider getStudentAvatar(Student student) {
-  if (student.avatarId == null || student.avatarId!.isEmpty) {
-    return Image.asset('assets/defaultAvatar.png').image;
-  }
-  return NetworkImage(student.avatarId!);
-}
+import '../Utils/Utils.dart';
+import 'Profil/profilPage.dart';
+
+
 
 /**
  * Construit le header dédié à l'affichage des informations
@@ -75,7 +68,15 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
                 "PROFIL",
               ),
               leading: const Icon(Icons.person),
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Profil(
+                          title: "Profil",
+                          connectedStudent: connectedStudent)),
+                );
+              },
             ),
             ListTile(
               title: const Text(
