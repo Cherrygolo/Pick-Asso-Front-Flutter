@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pickasso/Entity/Student/student.dart';
 import 'package:pickasso/Entity/Theme/theme.dart';
+import 'package:pickasso/Navigation/menuNavigation.dart';
 import 'package:pickasso/Navigation/DescriptionAsso/editionAsso.dart';
 import 'package:pickasso/Bloc/DescriptionAsso/description_asso_cubit.dart';
 import 'package:pickasso/Entity/Association/association.dart';
@@ -80,35 +81,38 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
           infoWidgets.addAll(convertAssoInfoInWidget(myAssoInfos));
           infoWidgets.addAll(convertThemeInAssoInfoWidget(state.currentTheme));
 
-        return Scaffold(
-          appBar: AppBar(
-            centerTitle: true,
-            title: Text(widget.title),
-            //backgroundColor: Color.fromARGB(255, 146, 99, 135),
-          ),
-          body: Column(
-            children: [
-             AssoHeader(monAsso.name.toString(), () {
-                goToEdition();
-              },
-              monAsso.avatarId.toString()),
-              Flexible(
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-                    child: Column(
-                      children: infoWidgets,
+          return Scaffold(
+            drawer: Drawer(
+              child: listViewMenu(context, widget.connectedStudent),
+            ),
+            appBar: AppBar(
+              centerTitle: true,
+              title: Text(widget.title),
+              //backgroundColor: Color.fromARGB(255, 146, 99, 135),
+            ),
+            body: Column(
+              children: [
+                AssoHeader(monAsso.name.toString(), () {
+                  goToEdition();
+                },
+                    monAsso.avatarId.toString()),
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                      child: Column(
+                        children: infoWidgets,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      } else {
-        return Text("Error");
-      }
-    },
+              ],
+            ),
+          );
+        } else {
+          return Text("Error");
+        }
+      },
     );
   }
 }
