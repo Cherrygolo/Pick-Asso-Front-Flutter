@@ -53,7 +53,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
       final resultStudent =
           await supabase.from("student").select().eq("userId", userId).single();
 
-      Student connectedStudent = Student.fromJson(resultStudent)!;
+      Student connectedStudent = Student.fromJson(resultStudent);
       emit(state.copyWith(
           status: AuthenticationStatus.etablished,
           connectedStudent: connectedStudent,

@@ -9,7 +9,8 @@ import 'package:pickasso/Bloc/Authentification/authentication_cubit.dart';
 import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Entity/Student/student.dart';
-
+import '../Utils/Utils.dart';
+import 'Profil/profilPage.dart';
 import 'CreateEvent/creationEventPage.dart';
 import 'DescriptionAsso/asso_DescriptionAsso.dart';
 
@@ -136,6 +137,13 @@ Widget listViewMenuForStudent(BuildContext context, Student connectedStudent) {
               ),
               leading: const Icon(Icons.person),
               onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => Profil(
+                          title: "Profil",
+                          connectedStudent: connectedStudent)),
+                );
               },
             ),
             ListTile(

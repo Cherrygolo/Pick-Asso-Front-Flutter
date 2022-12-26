@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:pickasso/Bloc/Authentification/authentication_cubit.dart';
 import 'package:pickasso/Bloc/CreateEvent/create_event_cubit.dart';
 import 'package:pickasso/Bloc/ListeAbonnement/list_abonnement_cubit.dart';
+import 'package:pickasso/Bloc/ListeEvenement/list_evenement_cubit.dart';
 import 'package:pickasso/Bloc/RechercheAssociation/recherche_association_cubit.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Bloc/FilActualite/fil_actualite_cubit.dart';
@@ -18,31 +19,33 @@ class CustomMaterialApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-    providers: [
-    BlocProvider(
-      create: (context) => DescriptionAssoCubit(),
-    ),
-    BlocProvider(
-      create: (context) => AdresseSuggestionCubit(),
-    ),
-    BlocProvider(
-      create: (context) => FilActualiteCubit(),
-    ),
-    BlocProvider(
-      create: (context) => AuthenticationCubit(),
-    ),
-    BlocProvider(
-      create: (context) => CreateEventCubit(),
-    ),
-    BlocProvider(
-      create: (context) => RechercheAssociationCubit(),
-    ),
-    BlocProvider(
-      create: (context) => ListAbonnementCubit(),
-    ),
-
-  ],
-  child: MaterialApp(
+      providers: [
+        BlocProvider(
+          create: (context) => DescriptionAssoCubit(),
+        ),
+        BlocProvider(
+          create: (context) => AdresseSuggestionCubit(),
+        ),
+        BlocProvider(
+          create: (context) => FilActualiteCubit(),
+        ),
+        BlocProvider(
+          create: (context) => AuthenticationCubit(),
+        ),
+        BlocProvider(
+          create: (context) => CreateEventCubit(),
+        ),
+        BlocProvider(
+          create: (context) => RechercheAssociationCubit(),
+        ),
+        BlocProvider(
+          create: (context) => ListAbonnementCubit(),
+        ),
+        BlocProvider(
+          create: (context) => ListEvenementCubit(),
+        ),
+      ],
+      child: MaterialApp(
         debugShowCheckedModeBanner: false,
         localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
         supportedLocales: const [
@@ -52,8 +55,8 @@ class CustomMaterialApp extends StatelessWidget {
         theme: ThemeData(primarySwatch: PICKASSO_PURPLE_MATERIAL_COLOR),
         home: homepage,
       ),
-);
- }
+    );
+  }
 }
 
 Widget loading(String title) {
@@ -77,7 +80,7 @@ Widget loading(String title) {
   );
 }
 
-InputDecoration decorationTextField([String? text]){
+InputDecoration decorationTextField([String? text]) {
   return InputDecoration(
     hintText: text,
     focusedBorder: OutlineInputBorder(
@@ -97,12 +100,12 @@ InputDecoration decorationTextField([String? text]){
 }
 
 class ClickableImage extends StatelessWidget {
-
   double height;
   double width;
   String imgLink;
 
-  ClickableImage(@required this.height , @required this.width, @required this.imgLink);
+  ClickableImage(
+      @required this.height, @required this.width, @required this.imgLink);
 
   @override
   Widget build(BuildContext context) {
@@ -112,20 +115,21 @@ class ClickableImage extends StatelessWidget {
       child: InkWell(
         onTap: () => showDialog(
             builder: (BuildContext context) => AlertDialog(
-              backgroundColor: Colors.transparent,
-              insetPadding: const EdgeInsets.all(2),
-              title: Container(
-                decoration: const BoxDecoration(),
-                width: MediaQuery.of(context).size.width,
-                child: Flex(
-                  direction: Axis.horizontal,
-                  children: [ Expanded(
-                    child: Image.network(imgLink),
+                  backgroundColor: Colors.transparent,
+                  insetPadding: const EdgeInsets.all(2),
+                  title: Container(
+                    decoration: const BoxDecoration(),
+                    width: MediaQuery.of(context).size.width,
+                    child: Flex(
+                      direction: Axis.horizontal,
+                      children: [
+                        Expanded(
+                          child: Image.network(imgLink),
+                        ),
+                      ],
+                    ),
                   ),
-                  ],
                 ),
-              ),
-            ),
             context: context),
         child: Image.network(imgLink),
       ),
