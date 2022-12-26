@@ -15,18 +15,6 @@ import 'CreateEvent/creationEventPage.dart';
 import 'DescriptionAsso/asso_DescriptionAsso.dart';
 
 /**
- * Retourne l'avatar a utiliser pour un étudiant connecté :
- * Son avatar personnalisé, s'il en a renseigné un,
- * l'avatar par défaut sinon
- */
-ImageProvider getStudentAvatar(Student student) {
-  if (student.avatarId == null || student.avatarId!.isEmpty) {
-    return Image.asset('assets/defaultAvatar.png').image;
-  }
-  return NetworkImage(student.avatarId!);
-}
-
-/**
  * Construit le header dédié à l'affichage des informations
  * de l'étudiant connecté, dans menu de navigation
  */
