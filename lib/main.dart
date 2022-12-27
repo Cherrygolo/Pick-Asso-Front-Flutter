@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Entity/Student/student.dart';
 import 'package:pickasso/Bloc/Authentification/authentication_cubit.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/asso_DescriptionAsso.dart';
 import 'package:pickasso/Utils/databaseUtils.dart';
 import 'package:pickasso/Navigation/FilActualite/filActualitePage.dart';
 import 'package:pickasso/Navigation/Inscription/inscriptionPage.dart';
@@ -19,6 +20,8 @@ const NO_USER_MATCH_CREDENTIALS_MSG =
     "Aucun utilisateur ne correspond aux identifiants donnés.";
 const NEED_EMAIL_CONFIRMATION_MSG =
     "Veuillez confirmer votre adresse email avant de vous connecter.";
+const NO_ASSOCIATION_FOUND_FOR_USER =
+    "Aucune association n'est liée à votre utilisateur. Veuillez contacter un administrateur.";
 
 void main() async {
   // Initialisation de la connexion à Supabase pour utiliser la bdd
@@ -183,16 +186,37 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
           /* Si un utilisateur est déjà connecté, il est redirigé directement
           * vers son fil d'actualité*/
           if (state.connectedStudent != null) {
-            Future.microtask(
-              () => Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => FilActualite(
-                        title: "Actualité",
-                        connectedStudent: state.connectedStudent!)),
-                (Route<dynamic> route) => false,
-              ),
-            );
+            if (state.connectedStudent!.isAsso == true) {
+              if (state.connectedStudent!.assoId == null) {
+                context
+                    .read<AuthenticationCubit>()
+                    .errorFound(NO_ASSOCIATION_FOUND_FOR_USER);
+              } else {
+                Future.microtask(
+                  () => Navigator.pushAndRemoveUntil(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => assoDescriptionAssoPage(
+                              title: "Actualité",
+                              connectedStudent: state.connectedStudent!,
+                              assoId: state.connectedStudent!.assoId!,
+                            )),
+                    (Route<dynamic> route) => false,
+                  ),
+                );
+              }
+            } else {
+              Future.microtask(
+                () => Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => FilActualite(
+                          title: "Actualité",
+                          connectedStudent: state.connectedStudent!)),
+                  (Route<dynamic> route) => false,
+                ),
+              );
+            }
           } else {
             context.read<AuthenticationCubit>().errorFound("");
           }
