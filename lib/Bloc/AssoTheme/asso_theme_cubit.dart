@@ -13,6 +13,8 @@ class AssoThemeCubit extends Cubit<AssoThemeState> {
 
   AssoThemeCubit() : super(AssoThemeInitial());
 
+  /// Récupére la liste des themes depuis la base de données ainsi que les theme lié a
+  /// une association
   void getAssoTheme (int assoId) async {
     emit(AssoThemeLoading());
     final resultTheme = await supabase.from("theme").select("*");
@@ -21,7 +23,6 @@ class AssoThemeCubit extends Cubit<AssoThemeState> {
     List<ThemeAssociation> themeAsso = (resultThemeAsso as List).map((themeAsso) => ThemeAssociation.fromJson(themeAsso)).toList();
     List<Themes> currentThemes =  _getThemeFromThemeAsso(themes, themeAsso);
     emit(AssoThemeLoaded(themes, currentThemes));
-
   }
 
   List<Themes> _getThemeFromThemeAsso(List<Themes> themes , List<ThemeAssociation> themeAsso) {

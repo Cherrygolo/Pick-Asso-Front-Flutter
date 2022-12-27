@@ -53,6 +53,8 @@ class assoDescriptionAssoPage extends StatefulWidget {
 }
 
 class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
+
+  /// Renvoie vers la page d'édition d'asso
   void goToEdition() {
     Navigator.push(
       context,

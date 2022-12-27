@@ -108,7 +108,6 @@ class DisplayInfoBlock extends StatelessWidget {
   VoidCallback deleteMethod;
   bool deletableField = false;
   int? indentifyId;
-
   double textScaleFactor = 1.2;
 
   @override

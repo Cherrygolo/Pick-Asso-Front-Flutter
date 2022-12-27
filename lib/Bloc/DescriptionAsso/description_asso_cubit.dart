@@ -18,6 +18,11 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
 
   DescriptionAssoCubit() : super(DescriptionAssoInitial());
 
+  /// Récupere en base l'association, ses themes, les informations qui lui sont relatives et vérifie si l'étudiant dont l'id est
+  /// passer en paramètre est abonné à l'assocition
+  ///
+  /// * L'id de l'association
+  /// * L'id de l'utilisateur connecter à l'application
   void getAssoInfo(int assoId, int userId) async {
     emit(DescriptionAssoLoading());
     final resultAsso = await supabase.from("association").select("*").eq("id", assoId);
@@ -39,6 +44,7 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide, suggestion,themes,currentThemes));
   }
 
+  /// Met à jour la liste des informations de l'association à supprimer
   void addIdToRemove(int id) {
     Association newAsso = (this.state as DescriptionAssoLoaded).asso;
     List<AssociationInfo> assoInfo = (this.state as DescriptionAssoLoaded).assoInfos;
@@ -64,6 +70,7 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     emit(DescriptionAssoLoaded(myAsso, assoInfos, idToHide, suggestion, allThemes, currentTheme));
   }
 
+  /// Va sonder une API du gouvernement afin de récuperer des suggestion d'adresse
   Future<void> getAdressSuggestion() async {
     List<String> res = [];
     Association newAsso = (this.state as DescriptionAssoLoaded).asso;
@@ -91,6 +98,12 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     emit(DescriptionAssoLoaded(newAsso, assoInfo, newList, res, allThemes, currentTheme));
   }
 
+  //#region CRUD Abonnement
+
+  /// Supprime en base les lignes ligne désignant l'abonnement d'un étudiant à une association *
+  ///
+  /// * assoId l'id de l'association à laquelle l'étudiant souhaite se desabonner
+  /// * userId l'id de l'étudiant souhaitant se desabonner
   void unfollow(int assoId, int userId) async {
     Association? asso;
     if(state is DescriptionAssoLoaded){
@@ -101,6 +114,10 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     }
   }
 
+  /// Ajoute en base une ligne désignant l'abonnement d'un étudiant à une association *
+  ///
+  /// * assoId l'id de l'association à laquelle l'étudiant souhaite s'abonner
+  /// * userId l'id de l'étudiant souhaitant s'abonner
   void follow(int assoId, int userId) async {
     Association? asso;
     if(state is DescriptionAssoLoaded){
@@ -110,6 +127,11 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
       emit(DescriptionAssoLoaded(asso, (state as DescriptionAssoLoaded).assoInfos, (state as DescriptionAssoLoaded).indexToHide, (state as DescriptionAssoLoaded).adressSuggetion,(state as DescriptionAssoLoaded).listThemes, (state as DescriptionAssoLoaded).currentTheme));
     }
   }
+
+
+  //#endregion
+
+  //#region Private Method
 
   List<Themes> _getThemeFromThemeAsso(List<Themes> themes , List<ThemeAssociation> themeAsso) {
     List<Themes> res = [];
@@ -122,5 +144,7 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
     }
     return res;
   }
+
+  //#endregion
 
 }
