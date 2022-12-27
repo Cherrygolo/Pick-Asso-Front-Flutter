@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Bloc/FilActualite/fil_actualite_cubit.dart';
 import 'package:pickasso/Bloc/ListeAbonnement/list_abonnement_cubit.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/listeEventAssoPage.dart';
 import 'package:pickasso/Navigation/ListeAbonnement/listAbonnemmentPage.dart';
 import 'package:pickasso/Navigation/FilActualite/filActualitePage.dart';
 import 'package:pickasso/Navigation/RechercheAssociation/rechercheAssociationPage.dart';
@@ -66,6 +67,16 @@ Widget listViewMenuForAsso(BuildContext context, Student connectedStudent) {
             ),
             leading: const Icon(Icons.newspaper),
             onTap: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) =>
+                      ListeEvenement(
+                          title: "Mes évènements",
+                          connectedStudent: connectedStudent,
+                          assoId: connectedStudent.assoId!
+                      )
+                  )
+              );
             },
           ),
           ListTile(
