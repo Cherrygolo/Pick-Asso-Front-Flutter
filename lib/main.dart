@@ -15,6 +15,8 @@ import 'Utils/InternetConnectionChecker.dart';
 const supabaseUrl = databaseUtils.SUPABASE_URL;
 const supabaseKey = databaseUtils.SUPABASE_KEY;
 
+//#region constantes pour gérer les messages d'erreur
+
 const NO_INTERNET_CO_ACCESS_MSG = "Pas d'accès internet";
 const NO_USER_MATCH_CREDENTIALS_MSG =
     "Aucun utilisateur ne correspond aux identifiants donnés.";
@@ -22,6 +24,8 @@ const NEED_EMAIL_CONFIRMATION_MSG =
     "Veuillez confirmer votre adresse email avant de vous connecter.";
 const NO_ASSOCIATION_FOUND_FOR_USER =
     "Aucune association n'est liée à votre utilisateur. Veuillez contacter un administrateur.";
+
+//#endregion
 
 void main() async {
   // Initialisation de la connexion à Supabase pour utiliser la bdd
@@ -38,6 +42,10 @@ class MyApp extends StatelessWidget {
     return CustomMaterialApp(const MyHomePage(title: "Pick-Asso"));
   }
 }
+
+/**
+ * Formulaire d'authentification
+ */
 
 class AuthentificationForm extends StatefulWidget {
   const AuthentificationForm({Key? key}) : super(key: key);
@@ -58,7 +66,6 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
   Widget build(BuildContext context) {
     /* Rafraichissement de la page de connexion en temps réel
     au fur et à mesure des tentative de connexion*/
-
     return BlocBuilder<AuthenticationCubit, AuthenticationState>(
       builder: (context, state) {
         if (state.status.isNotEtablished) {
@@ -94,7 +101,6 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                       vertical: 10,
                     ),
                     child: TextFormField(
-                      // The validator receives the text that the user has entered.
                       decoration: InputDecoration(
                         focusedBorder: OutlineInputBorder(
                           borderSide: const BorderSide(
@@ -129,7 +135,6 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                       vertical: 10,
                     ),
                     child: TextFormField(
-                      // The validator receives the text that the user has entered.
                       obscureText: true,
                       decoration: InputDecoration(
                         focusedBorder: OutlineInputBorder(
@@ -193,27 +198,27 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                     .errorFound(NO_ASSOCIATION_FOUND_FOR_USER);
               } else {
                 Future.microtask(
-                  () => Navigator.pushAndRemoveUntil(
+                      () => Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
                         builder: (context) => assoDescriptionAssoPage(
-                              title: "Actualité",
-                              connectedStudent: state.connectedStudent!,
-                              assoId: state.connectedStudent!.assoId!,
-                            )),
-                    (Route<dynamic> route) => false,
+                          title: "Actualité",
+                          connectedStudent: state.connectedStudent!,
+                          assoId: state.connectedStudent!.assoId!,
+                        )),
+                        (Route<dynamic> route) => false,
                   ),
                 );
               }
             } else {
               Future.microtask(
-                () => Navigator.pushAndRemoveUntil(
+                    () => Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(
                       builder: (context) => FilActualite(
                           title: "Actualité",
                           connectedStudent: state.connectedStudent!)),
-                  (Route<dynamic> route) => false,
+                      (Route<dynamic> route) => false,
                 ),
               );
             }
@@ -232,6 +237,9 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
     );
   }
 
+  /**
+   * Retourne l'icône adaptée à un message d'erreur
+   */
   Icon getErrorIcon(String errorMsg) {
     IconData iconDatas;
 
@@ -264,6 +272,9 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
     );
   }
 
+  /**
+   * Affiche une animation de chargement au premier plan
+   */
   showLoadingAnimation(BuildContext context) {
     return showDialog(
         context: context,
@@ -275,16 +286,23 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
         });
   }
 
+  /**
+   * Retire l'animation de chargement
+   */
   removeLoadingAnimation(BuildContext context) {
     Navigator.of(context).pop();
   }
 
+  /**
+   * Tentative de connexion d'un utilisateur à partir d'une adresse email
+   * et d'un mot de passe
+   */
   void connectUser(
       String emailAddress, String password, BuildContext context) async {
     // Vérification de l'accès à internet avant de tenter une connexion utilisateur
     InternetConnectionChecker internetCoChecker = InternetConnectionChecker();
     bool hasAccessToInternetConnection =
-        await internetCoChecker.hasAccessToInternetConnection();
+    await internetCoChecker.hasAccessToInternetConnection();
     if (!hasAccessToInternetConnection) {
       context.read<AuthenticationCubit>().errorFound(NO_INTERNET_CO_ACCESS_MSG);
       return;
@@ -367,7 +385,6 @@ class _MyHomePageState extends State<MyHomePage> {
       appBar: AppBar(
         centerTitle: true,
         title: Text(widget.title),
-        //backgroundColor: Color.fromARGB(255, 146, 99, 135),
       ),
       body: Center(
         child: SingleChildScrollView(
