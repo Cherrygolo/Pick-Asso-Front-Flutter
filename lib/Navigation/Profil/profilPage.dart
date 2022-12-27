@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:pickasso/Navigation/Profil/editProfilPage.dart';
 
-import '../../Entity/Student/student.dart';
-import '../../Utils/CustomWidget/PageWidget/profilWidget.dart';
-import '../../Utils/CustomWidget/commonWidget.dart';
-import '../../Utils/Utils.dart';
-import '../../Utils/colors.dart';
-import '../menuNavigation.dart';
+import 'package:pickasso/Entity/Student/student.dart';
+import 'package:pickasso/Utils/CustomWidget/PageWidget/profilWidget.dart';
+import 'package:pickasso/Utils/Utils.dart';
+import 'package:pickasso/Utils/colors.dart';
+import 'package:pickasso/Navigation/menuNavigation.dart';
 
 class Profil extends StatefulWidget {
   const Profil(

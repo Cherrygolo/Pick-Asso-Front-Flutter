@@ -10,10 +10,10 @@ import 'package:pickasso/Bloc/Authentification/authentication_cubit.dart';
 import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Entity/Student/student.dart';
-import '../Utils/Utils.dart';
-import 'Profil/profilPage.dart';
-import 'CreateEvent/creationEventPage.dart';
-import 'DescriptionAsso/asso_DescriptionAsso.dart';
+import 'package:pickasso/Utils/Utils.dart';
+import 'package:pickasso/Navigation/Profil/profilPage.dart';
+import 'package:pickasso/Navigation/CreateEvent/creationEventPage.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/asso_DescriptionAsso.dart';
 
 /**
  * Construit le header dédié à l'affichage des informations
