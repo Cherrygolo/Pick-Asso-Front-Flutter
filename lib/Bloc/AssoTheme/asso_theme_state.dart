@@ -9,7 +9,7 @@ class AssoThemeLoading extends AssoThemeState {}
 
 class AssoThemeLoaded extends AssoThemeState {
   final List<Themes> listThemes;
-  List<Themes> currentTheme;
+  final List<Themes> currentTheme;
 
   AssoThemeLoaded(this.listThemes, this.currentTheme);
 

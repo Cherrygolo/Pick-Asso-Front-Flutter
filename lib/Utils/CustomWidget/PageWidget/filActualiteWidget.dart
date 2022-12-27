@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:pickasso/Bloc/FilActualite/fil_actualite_cubit.dart';
 import 'package:pickasso/Entity/Event/event.dart';
 import 'package:pickasso/Utils/colors.dart';
 
+/// Affichage de la ligne d'information de l'association
 Widget rowAsso(List<Event> listEvent, int i){
   return Row(
     children: [
@@ -29,6 +29,7 @@ Widget rowAsso(List<Event> listEvent, int i){
   );
 }
 
+/// Affichage de la ligne du titre de l'évènements
 Widget rowTitle(List<Event> listEvent, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
@@ -50,6 +51,7 @@ Widget rowTitle(List<Event> listEvent, int i) {
   );
 }
 
+/// Affichage de la ligne de la date et de l'heure de l'évènement
 Widget rowDateTime(List<Event> listEvent, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
@@ -65,6 +67,7 @@ Widget rowDateTime(List<Event> listEvent, int i) {
   );
 }
 
+/// Affichage de l'image de l'èvènement
 Widget rowImage(List<Event> listEvent, int i, BuildContext context) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
@@ -74,6 +77,7 @@ Widget rowImage(List<Event> listEvent, int i, BuildContext context) {
           height: 200,
           width: 350,
           child: InkWell(
+            // Permet d'avoir l'image qui s'aggrandie quand on clique dessus
             onTap: () => showDialog(
                 builder: (BuildContext context) => AlertDialog(
                       backgroundColor: Colors.transparent,
@@ -103,6 +107,7 @@ Widget rowImage(List<Event> listEvent, int i, BuildContext context) {
   );
 }
 
+/// Affichage de la ligne de la description de l'évènement
 Widget rowDescription(List<Event> listEvent, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
@@ -123,6 +128,7 @@ Widget rowDescription(List<Event> listEvent, int i) {
   );
 }
 
+/// Affichage de la ligne de fin avec le nombre de place et le prix de l'évènement
 Widget rowFooter(List<Event> listEvent, int i) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.center,
@@ -146,6 +152,7 @@ Widget rowFooter(List<Event> listEvent, int i) {
   );
 }
 
+/// Combinaison de toute les partie de la card d'un évnènement
 Widget columnFilActualite(
     List<Event> listEvent, int i, BuildContext context) {
   return Column(

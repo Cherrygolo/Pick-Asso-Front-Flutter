@@ -67,6 +67,7 @@ class _CreationEventState extends State<CreationEvent> {
                     Row(
                       children: [
                         const Padding(padding: EdgeInsets.all(10.0)),
+                        // Partie pour la selection de la date
                         Flexible(
                           child: SizedBox(
                             width: 220,
@@ -74,7 +75,6 @@ class _CreationEventState extends State<CreationEvent> {
                             child: TextField(
                               decoration: decorationTextField(),
                               readOnly: true,
-                              //set it true, so that user will not able to edit text
                               onTap: () async {
                                 DateTime? pickedDate = await showDatePicker(
                                     context: context,
@@ -84,12 +84,13 @@ class _CreationEventState extends State<CreationEvent> {
                                     lastDate: DateTime(3000));
 
                                 if (pickedDate != null) {
+                                  // Formatage de la date
                                   String formattedDate =
                                       DateFormat('dd/MM/yyyy')
                                           .format(pickedDate);
                                   setState(() {
                                     datePickController.text =
-                                        formattedDate; //set output date to TextField value.
+                                        formattedDate;
                                   });
                                 }
                               },
@@ -105,6 +106,7 @@ class _CreationEventState extends State<CreationEvent> {
                     Row(
                       children: [
                         const Padding(padding: EdgeInsets.all(10.0)),
+                        // Partie de la selection de l'heure
                         Flexible(
                           child: SizedBox(
                             width: 220,
@@ -112,13 +114,12 @@ class _CreationEventState extends State<CreationEvent> {
                             child: TextField(
                               decoration: decorationTextField(),
                               readOnly: true,
-                              //set it true, so that user will not able to edit text
                               onTap: () async {
                                 TimeOfDay? pickedTime = await showTimePicker(
                                   context: context,
                                   initialTime: TimeOfDay.now(),
                                 );
-
+                                // Construction d'une chaine de caractère grace au valeur
                                 if (pickedTime != null) {
                                   String hour = "${pickedTime.hour}";
                                   String min = "${pickedTime.minute}";
@@ -131,7 +132,7 @@ class _CreationEventState extends State<CreationEvent> {
                                   String formattedTime = "$hour:$min";
                                   setState(() {
                                     hourPickController.text =
-                                        formattedTime; //set output date to TextField value.
+                                        formattedTime;
                                   });
                                 }
                               },
@@ -144,6 +145,7 @@ class _CreationEventState extends State<CreationEvent> {
                     const Padding(padding: EdgeInsets.all(10.0)),
                     texte("Image : ", false),
                     const Padding(padding: EdgeInsets.all(10.0)),
+                    // Récupération de l'image dans la galerie
                     ElevatedButton(
                       onPressed: () async {
                         final XFile? pickedFile = await picker.pickImage(

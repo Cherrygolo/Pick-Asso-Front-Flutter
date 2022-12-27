@@ -1,14 +1,15 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 
-Widget texte(String text, bool obligatoire) {
+/// Cette méthode va générer une ligne qui possède en texte passé en paramètre, avec une étoile rouge
+/// d'obligation ou non selon la valeur du booleen passé en paramètre
+Widget texte(String text, bool obligatory) {
   return Row(
     children: [
       const Padding(padding: EdgeInsets.all(10.0)),
       Text(text, style: const TextStyle(decoration: TextDecoration.underline)),
       const Padding(padding: EdgeInsets.all(5.0)),
-      if (obligatoire)
+      if (obligatory)
         const Text(
           "*",
           style: TextStyle(color: Colors.red),
@@ -17,6 +18,7 @@ Widget texte(String text, bool obligatoire) {
   );
 }
 
+/// Cette mèthode permet de générer un texte centrée de couleur passé en paramètre
 Widget texteColored(String text, Color? colors){
   return Center(
     child: Text(text,
@@ -27,10 +29,10 @@ Widget texteColored(String text, Color? colors){
   );
 }
 
+/// Cette méthode permet d'externalisée toute la partie d'affichage du nombre de place et prix
 Widget nbPlaceEtPrixText (TextEditingController nbPlaceController, TextEditingController prixController){
 
   return Row(
-
     children: [
       const Padding(padding: EdgeInsets.all(10.0)),
       Flexible(

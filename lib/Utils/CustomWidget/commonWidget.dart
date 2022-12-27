@@ -11,6 +11,7 @@ import 'package:pickasso/Bloc/RechercheAssociation/recherche_association_cubit.d
 import 'package:pickasso/Utils/colors.dart';
 import 'package:pickasso/Bloc/FilActualite/fil_actualite_cubit.dart';
 
+/// Externalisation du customMaterialApp de l'application
 class CustomMaterialApp extends StatelessWidget {
   CustomMaterialApp(this.homepage, {super.key});
 
@@ -18,6 +19,7 @@ class CustomMaterialApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Liste des BlocProvider pour éviter de les rappeler partout dans le code
     return MultiBlocProvider(
       providers: [
         BlocProvider(
@@ -45,6 +47,7 @@ class CustomMaterialApp extends StatelessWidget {
           create: (context) => ListEvenementCubit(),
         ),
       ],
+      // Design général de l'application
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         localizationsDelegates: const [GlobalMaterialLocalizations.delegate],
@@ -59,6 +62,7 @@ class CustomMaterialApp extends StatelessWidget {
   }
 }
 
+/// Méthode qui permet d'afficher une animation de chargement
 Widget loading(String title) {
   return Scaffold(
     appBar: AppBar(
@@ -80,6 +84,8 @@ Widget loading(String title) {
   );
 }
 
+/// Méthode qui permet de récupérer le design des textfield pour une
+/// linéarité des design dans l'application
 InputDecoration decorationTextField([String? text]) {
   return InputDecoration(
     hintText: text,
@@ -137,6 +143,7 @@ class ClickableImage extends StatelessWidget {
   }
 }
 
+/// Methode de génération de textfield personnalisée 
 Widget textField(String hintText, double heigth, double width,
     TextEditingController controller, bool isDate, int nbLine) {
   return Row(

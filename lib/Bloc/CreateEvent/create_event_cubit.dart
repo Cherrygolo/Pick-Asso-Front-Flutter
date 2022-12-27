@@ -15,6 +15,10 @@ class CreateEventCubit extends Cubit<CreateEventState> {
     emit(CreateEventRefresh(errorMessage,"",pathImage));
   }
 
+  /// Cette méthode va vérifier toute les informations saisie par l'utilisateur
+  /// Il va donc vérifier que les champs obligatoire ont été saisie
+  /// Il va vérifier que les prix et nombre de place sont au bon format
+  /// Et va publier l'image sur un bucket pour récuperer son url pour le stocké dans la table de l'event
   Future<void> checkData(String nomEvent, String datePick, String timePick, String nbPlace, String prix, String description,String image) async {
     if(nomEvent.isEmpty){
       emit(CreateEventRefresh("Erreur : Vous n'avez pas saisie le nom de l'évènement", "",""));

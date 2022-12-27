@@ -1,4 +1,4 @@
-import 'package:bloc/bloc.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import "package:equatable/equatable.dart";
 import 'package:meta/meta.dart';
 import 'package:pickasso/Entity/Student/student.dart';
@@ -33,9 +33,7 @@ class AuthenticationCubit extends Cubit<AuthenticationState> {
         globalErrorMsg: ""));
   }
 
-  /**
-   * Initialise l'état en fonction de si un utilisateur est déjà connecté ou non
-   */
+  /// Initialise l'état en fonction de si un utilisateur est déjà connecté ou non
   void checkIfConnected() async {
     emit(state.copyWith(
         status: AuthenticationStatus.loading, globalErrorMsg: ""));

@@ -22,16 +22,13 @@ ImageProvider getStudentAvatar(Student student) {
   return NetworkImage(student.avatarId!);
 }
 
-/**
- * Construit le header dédié à l'affichage des informations
- * de l'étudiant connecté, dans menu de navigation
- */
+/// Construit le header dédié à l'affichage des informations
+/// de l'étudiant connecté, dans menu de navigation
 Widget constructConnectedUserAccountsDrawerHeader(
     BuildContext context, Student connectedStudent) {
-  print(context.read<AuthenticationCubit>().state);
 
   return UserAccountsDrawerHeader(
-    accountName: Text(connectedStudent!.username),
+    accountName: Text(connectedStudent.username),
     accountEmail: Text(connectedStudent.mail),
     currentAccountPicture: CircleAvatar(
       backgroundImage: getStudentAvatar(connectedStudent),
@@ -39,9 +36,7 @@ Widget constructConnectedUserAccountsDrawerHeader(
   );
 }
 
-/**
- * Widget correspondant au menu de navigation
- */
+/// Widget correspondant au menu de navigation
 Widget listViewMenu(BuildContext context, Student connectedStudent) {
   return CustomScrollView(
     physics: const NeverScrollableScrollPhysics(),
