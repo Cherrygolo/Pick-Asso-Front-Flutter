@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pickasso/Bloc/FilActualite/fil_actualite_cubit.dart';
 import 'package:pickasso/Bloc/ListeAbonnement/list_abonnement_cubit.dart';
-import 'package:pickasso/Navigation/ListeAbonnement/ListAbonnemmentPage.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/listeEventAssoPage.dart';
+import 'package:pickasso/Navigation/ListeAbonnement/listAbonnemmentPage.dart';
 import 'package:pickasso/Navigation/FilActualite/filActualitePage.dart';
 import 'package:pickasso/Navigation/RechercheAssociation/rechercheAssociationPage.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -9,11 +10,10 @@ import 'package:pickasso/Bloc/Authentification/authentication_cubit.dart';
 import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Entity/Student/student.dart';
-
 import '../Utils/Utils.dart';
 import 'Profil/profilPage.dart';
-
-
+import 'CreateEvent/creationEventPage.dart';
+import 'DescriptionAsso/asso_DescriptionAsso.dart';
 
 /**
  * Construit le header dédié à l'affichage des informations
@@ -33,18 +33,85 @@ Widget constructConnectedUserAccountsDrawerHeader(
 }
 
 /**
- * Widget correspondant au menu de navigation
+ * Retourne le contenu du menu de navigation adapté pour une association étudiante
  */
-Widget listViewMenu(BuildContext context, Student connectedStudent) {
-  return CustomScrollView(
-    physics: const NeverScrollableScrollPhysics(),
-    slivers: [
-      SliverToBoxAdapter(
-        child: Column(
+Widget listViewMenuForAsso(BuildContext context, Student connectedStudent) {
+  return SliverToBoxAdapter(
+    child:
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          constructConnectedUserAccountsDrawerHeader(
+              context, connectedStudent),
+          ListTile(
+            title: const Text(
+              "PROFIL",
+            ),
+            leading: const Icon(Icons.person),
+            onTap: () {
+              Navigator.push(
+                  context,
+                MaterialPageRoute(
+                    builder: (context) => assoDescriptionAssoPage(
+                      title: "Actualité",
+                      connectedStudent: connectedStudent!,
+                      assoId: connectedStudent.assoId!,
+                    ),
+                ),
+              );
+            },
+          ),
+          ListTile(
+            title: const Text(
+              "MES EVENEMENTS",
+            ),
+            leading: const Icon(Icons.newspaper),
+            onTap: () {
+              Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) =>
+                      ListeEvenement(
+                          title: "Mes évènements",
+                          connectedStudent: connectedStudent,
+                          assoId: connectedStudent.assoId!
+                      )
+                  )
+              );
+            },
+          ),
+          ListTile(
+            title: const Text(
+              "CREATION D'EVENEMENT",
+            ),
+            leading: const Icon(Icons.add),
+            onTap: () {
+              Navigator.push(
+                  context,
+                MaterialPageRoute(
+                  builder: (context) => CreationEvent(
+                    title: "Création d'évènement",
+                    connectedStudent: connectedStudent!,
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
+  );
+}
+
+/**
+ * Retourne le contenu du menu de navigation adapté pour un étudiant
+ */
+Widget listViewMenuForStudent(BuildContext context, Student connectedStudent) {
+  return SliverToBoxAdapter(
+      child:
+        Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            constructConnectedUserAccountsDrawerHeader(
-                context, connectedStudent),
+          constructConnectedUserAccountsDrawerHeader(
+          context, connectedStudent),
             ListTile(
               title: const Text(
                 "ACTUALITE",
@@ -94,26 +161,37 @@ Widget listViewMenu(BuildContext context, Student connectedStudent) {
               },
             ),
             ListTile(
-              title: const Text(
-                "ABONNEMENTS",
+                title: const Text(
+                  "ABONNEMENTS",
+                ),
+                leading: const Icon(Icons.favorite),
+                onTap: () {
+                  context
+                      .read<ListAbonnementCubit>()
+                      .getAsso(connectedStudent.id);
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => ListAbonnemment(
+                            title: "Liste d'abonnement",
+                            connectedStudent: connectedStudent)),
+                  );
+                },
               ),
-              leading: const Icon(Icons.favorite),
-              onTap: () {
-                context
-                    .read<ListAbonnementCubit>()
-                    .getAsso(connectedStudent.id);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => ListAbonnemment(
-                          title: "Liste d'abonnement",
-                          connectedStudent: connectedStudent)),
-                );
-              },
-            ),
           ],
         ),
-      ),
+  );
+}
+
+/**
+ * Widget correspondant au menu de navigation
+ */
+Widget listViewMenu(BuildContext context, Student connectedStudent) {
+  return CustomScrollView(
+    physics: const NeverScrollableScrollPhysics(),
+    slivers: [
+      if(connectedStudent.isAsso == true) listViewMenuForAsso(context, connectedStudent),
+      if(connectedStudent.isAsso == false) listViewMenuForStudent(context, connectedStudent),
       SliverFillRemaining(
         hasScrollBody: false,
         child: Align(
