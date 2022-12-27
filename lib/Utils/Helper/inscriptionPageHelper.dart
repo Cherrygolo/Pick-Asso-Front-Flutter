@@ -28,6 +28,12 @@ class InscriptionPageHelper {
 
   InscriptionPageHelper(@required this.context);
 
+
+  /// Creer un utilisateur en base
+  ///
+  /// * Affiche un message d'erreur dans le cos ou des champs ne sont pas remplis
+  /// * Affiche un message d'erreur dans le cas ou l'adresse mail saisie par un utilisateur est déjà associée à un compte
+  /// * Affiche un message d'erreur dans le cas ou les deux mots de passe saisie par l'utilisateur ne sont pas égaux
   void register() async {
     if (_pageFieldsAreEmpty()) {
       _diplaySnackBar('Veuillez remplir les champs du formulaire.');
@@ -40,8 +46,6 @@ class InscriptionPageHelper {
             email: mailController.text,
             password: passwordController.text,
           );
-
-
           final studentData = await supabase
               .from("student")
               .insert({'mail' : mailController.text, 'username' : userNameController.text, 'userId' : res.user!.id});

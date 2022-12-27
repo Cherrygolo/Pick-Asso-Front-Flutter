@@ -33,10 +33,10 @@ class NewInfoFieldInputWrapper {
     return labelController.text != "" && valueController.text != "";
   }
 
-  void insertInfoField() async {
+  void insertInfoField(int assoId) async {
     if (_isInsertable()) {
-      final res = await supabase.from('associationInformation').upsert({
-        'assoId': '2',
+      final res = await supabase.from('associationInforlomation').upsert({
+        'assoId': assoId,
         'infoName': labelController.text,
         'infoValue': valueController.text
       }).select();
@@ -66,11 +66,11 @@ class InfoInputFieldWrapper {
 }
 
 
-
 class AssoEditionPage extends StatefulWidget {
-  const AssoEditionPage({super.key, required this.title, required this.connectedStudent});
+  const AssoEditionPage({super.key, required this.title, required this.connectedStudent, required this.assoId});
 
   final String title;
+  final int assoId;
   final Student connectedStudent;
 
   @override
@@ -161,7 +161,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     }
     await supabase.from("association").upsert(
         {
-          'id': asso!.id ,
+            'id': asso!.id ,
           'avatarId': imageSupabase,
         }).select();
   }
@@ -177,7 +177,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       }
     }
     for (NewInfoFieldInputWrapper info in newInfoAsso) {
-      info.insertInfoField();
+      info.insertInfoField(widget.assoId);
     }
     deleteAssoThemeJunction(assoId);
     insertNewThemeJunction(assoId, currentThemes);
@@ -303,7 +303,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       builder: (context, state) {
         if (state is DescriptionAssoInitial) {
           myAssoInfosToDelete = [];
-          context.read<DescriptionAssoCubit>().getAssoInfo(2,8);
+          context.read<DescriptionAssoCubit>().getAssoInfo(widget.assoId, widget.connectedStudent.id);
           currentState = state;
           currentBloc = context;
           return loading("Chargement");

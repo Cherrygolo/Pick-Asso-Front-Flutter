@@ -59,7 +59,7 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
     Navigator.push(
       context,
       MaterialPageRoute(
-          builder: (context) => AssoEditionPage(title: "Pick-Asso",connectedStudent: widget.connectedStudent,)),
+          builder: (context) => AssoEditionPage(title: "Pick-Asso",connectedStudent: widget.connectedStudent, assoId: widget.assoId)),
     );
   }
 
