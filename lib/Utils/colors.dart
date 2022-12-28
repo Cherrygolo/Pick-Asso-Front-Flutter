@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+/// Class qui permet de regrouper toute les couleurs de l'application
+/// Pour avoir une linéarité de l'application
+
+
 const PICKASSO_PURPLE_COLOR = Color.fromARGB(100, 146, 99, 135);
 const PICKASSO_ORANGE_COLOR = Color.fromARGB(100, 250, 155, 70);
 const PICKASSO_RED_COLOR = Color.fromARGB(1000, 166, 74, 77);

@@ -10,21 +10,18 @@ import 'package:pickasso/Bloc/Authentification/authentication_cubit.dart';
 import 'package:pickasso/main.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Entity/Student/student.dart';
-import '../Utils/Utils.dart';
-import 'Profil/profilPage.dart';
-import 'CreateEvent/creationEventPage.dart';
-import 'DescriptionAsso/asso_DescriptionAsso.dart';
+import 'package:pickasso/Utils/Utils.dart';
+import 'package:pickasso/Navigation/Profil/profilPage.dart';
+import 'package:pickasso/Navigation/CreateEvent/creationEventPage.dart';
+import 'package:pickasso/Navigation/DescriptionAsso/asso_DescriptionAsso.dart';
 
-/**
- * Construit le header dédié à l'affichage des informations
- * de l'étudiant connecté, dans menu de navigation
- */
+/// Construit le header dédié à l'affichage des informations
+/// de l'étudiant connecté, dans menu de navigation
 Widget constructConnectedUserAccountsDrawerHeader(
     BuildContext context, Student connectedStudent) {
-  print(context.read<AuthenticationCubit>().state);
 
   return UserAccountsDrawerHeader(
-    accountName: Text(connectedStudent!.username),
+    accountName: Text(connectedStudent.username),
     accountEmail: Text(connectedStudent.mail),
     currentAccountPicture: CircleAvatar(
       backgroundImage: getStudentAvatar(connectedStudent),
@@ -32,9 +29,8 @@ Widget constructConnectedUserAccountsDrawerHeader(
   );
 }
 
-/**
- * Retourne le contenu du menu de navigation adapté pour une association étudiante
- */
+
+///Retourne le contenu du menu de navigation adapté pour une association étudiante
 Widget listViewMenuForAsso(BuildContext context, Student connectedStudent) {
   return SliverToBoxAdapter(
     child:
@@ -101,9 +97,8 @@ Widget listViewMenuForAsso(BuildContext context, Student connectedStudent) {
   );
 }
 
-/**
- * Retourne le contenu du menu de navigation adapté pour un étudiant
- */
+
+///Retourne le contenu du menu de navigation adapté pour un étudiant
 Widget listViewMenuForStudent(BuildContext context, Student connectedStudent) {
   return SliverToBoxAdapter(
       child:
@@ -183,9 +178,8 @@ Widget listViewMenuForStudent(BuildContext context, Student connectedStudent) {
   );
 }
 
-/**
- * Widget correspondant au menu de navigation
- */
+
+/// Widget correspondant au menu de navigation
 Widget listViewMenu(BuildContext context, Student connectedStudent) {
   return CustomScrollView(
     physics: const NeverScrollableScrollPhysics(),

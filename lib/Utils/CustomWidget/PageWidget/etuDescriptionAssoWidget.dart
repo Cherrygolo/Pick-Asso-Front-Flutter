@@ -5,10 +5,10 @@ import 'package:pickasso/Bloc/ListeEvenement/list_evenement_cubit.dart';
 import 'package:pickasso/Entity/Association/association.dart';
 import 'package:pickasso/Entity/Student/student.dart';
 import 'package:pickasso/Navigation/DescriptionAsso/listeEventAssoPage.dart';
-import 'package:pickasso/Navigation/FilActualite/filActualitePage.dart';
 import 'package:pickasso/Utils/CustomWidget/commonWidget.dart';
 import 'package:pickasso/Utils/colors.dart';
 
+/// Toute la partie haute de la page d'information d'association vue étudiante
 Widget AssoEtuHeader(
     Association myAsso, BuildContext context, Student currentStudent) {
   return Center(
@@ -33,6 +33,7 @@ Widget AssoEtuHeader(
             Expanded(
               child: Column(
                 children: [
+                  // Nom de l'association
                   Text(myAsso.name,
                       textScaleFactor: 3.5,
                       overflow: TextOverflow.clip,
@@ -41,6 +42,7 @@ Widget AssoEtuHeader(
                         color: PICKASSO_RED_COLOR,
                         decoration: TextDecoration.underline,
                       )),
+                  // Partie du bouton d'abonnement et de désabonnement
                   Row(
                     children: [
                       if (myAsso.isFollow != null && myAsso.isFollow!)
@@ -64,6 +66,7 @@ Widget AssoEtuHeader(
                           child: const Text('S\'abonner'),
                         ),
                       const Padding(padding: EdgeInsets.all(2.0)),
+                      // Bouton qui permet d'afficher la liste des évènements de l'association
                       ElevatedButton(
                         style: BASE_BUTTON_STYLE,
                         onPressed: () {

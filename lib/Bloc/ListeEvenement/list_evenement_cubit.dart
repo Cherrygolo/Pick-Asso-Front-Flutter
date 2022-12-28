@@ -11,6 +11,7 @@ class ListEvenementCubit extends Cubit<ListEvenementState> {
 
   SupabaseClient supabase = Supabase.instance.client;
 
+  /// Cette méthode va récupérer tout les evenements des associations suivie par l'étudiant connectée
   Future<void> getEvents(int assoId) async {
     emit(ListEvenementLoading());
 
@@ -46,6 +47,7 @@ class ListEvenementCubit extends Cubit<ListEvenementState> {
     emit(ListEvenementLoaded(goodEvent));
   }
 
+  /// Cette méthode permet de transformer une string non parsable en string parsable par Datetime
   String transformToParsableDatetime(String datetime){
     // datetime = DD/MM/yyyy HH:mm
     // datetime parsable = yyyy-MM-DD HH:mm:ss

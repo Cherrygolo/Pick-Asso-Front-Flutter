@@ -44,10 +44,12 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
             body: SafeArea(
               child: RefreshIndicator(
                 onRefresh: context.read<ListAbonnementCubit>().refresh,
+                // Liste des associations suivie
                 child: ListView.builder(
                     itemCount: state.listAssociation.length,
                     itemBuilder: (context, i) {
                       return Container(
+                        // Gestion de l'ouverture de la page d'information au clic sur la carte
                         child: GestureDetector(
                           onTap: () {
                             context.read<DescriptionAssoCubit>().getAssoInfo(
@@ -75,6 +77,7 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
                                 children: [
                                   Row(
                                     children: [
+                                      // Affichage de l'image si elle est disponible
                                       if (state.listAssociation[i].avatarId
                                           .isNotEmpty)
                                         SizedBox(
@@ -82,6 +85,7 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
                                             height: 100,
                                             child: Image.network(state
                                                 .listAssociation[i].avatarId)),
+                                      // Affichage du nom de l'association
                                       Flexible(
                                         child: RichText(
                                           overflow: TextOverflow.clip,
@@ -97,6 +101,7 @@ class _ListAbonnemmentState extends State<ListAbonnemment> {
                                           ),
                                         ),
                                       ),
+                                      // Affichage du bouton du bon bouton d'abonnement
                                       const Padding(
                                           padding: EdgeInsets.all(5.0)),
                                       if (state.listAssociation[i].isFollow !=
