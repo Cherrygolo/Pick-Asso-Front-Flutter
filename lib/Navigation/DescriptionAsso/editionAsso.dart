@@ -35,7 +35,7 @@ class NewInfoFieldInputWrapper {
 
   void insertInfoField(int assoId) async {
     if (_isInsertable()) {
-      final res = await supabase.from('associationInforlomation').upsert({
+      final res = await supabase.from('associationInformation').upsert({
         'assoId': assoId,
         'infoName': labelController.text,
         'infoValue': valueController.text
@@ -82,16 +82,15 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
   List<NewInfoFieldInputWrapper> newInfoAsso = [];
   DescriptionAssoState? currentState;
   BuildContext? currentBloc;
-  TextEditingController imageController = TextEditingController();
-  TextEditingController adresseController = TextEditingController();
-  TextEditingController descriptionController = TextEditingController();
+  TextEditingController imageController = TextEditingController() ;
+  TextEditingController adresseController = TextEditingController() ;
+  TextEditingController descriptionController = TextEditingController() ;
   ImagePicker picker = ImagePicker();
   List<String> adressSuggestion = [];
 
   Future<void> getImage() async {
-    final XFile? pickedFile =
-        await picker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
+    final XFile? pickedFile = await picker.pickImage(source: ImageSource.gallery);
+    if(pickedFile != null){
       imageController.text = pickedFile.path;
     }
   }
@@ -99,11 +98,9 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
   void updateAdressSugesstion(String fieldContent) async {
     List<String> res = [];
     try {
-      var response = await Dio().get(
-          'https://api-adresse.data.gouv.fr/search/?q=' +
-              fieldContent.replaceAll(" ", "+"));
+      var response = await Dio().get('https://api-adresse.data.gouv.fr/search/?q='+fieldContent.replaceAll(" ", "+"));
       List<AddresseGouv> addresses =
-          (response.data['features'] as List).map((address) {
+      (response.data['features'] as List).map((address) {
         Map<String, dynamic> res = address['properties'];
         res['x'] = address['geometry']['coordinates'][0];
         res['y'] = address['geometry']['coordinates'][1];
@@ -117,56 +114,49 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     }
     adressSuggestion = res;
     context.read<AdresseSuggestionCubit>().updateList(adressSuggestion);
+    
   }
 
   List<Widget> getAssoInfoWidget(Association asso) {
     List<StatelessWidget> widgets = [];
-    widgets.add(DisplayInfoBlock("Description", asso.description.toString(),
-        descriptionController, () {}, false));
-    widgets.add(DisplayInfoBlockWithSuggestion(
-        "Adresse",
-        asso.address.toString(),
-        adresseController,
-        () {},
-        false,
-        adressSuggestion, (v) {
-      updateAdressSugesstion(v);
-    }));
+    widgets.add(DisplayInfoBlock("Description", asso.description.toString(), descriptionController, () {}, false));
+    widgets.add(DisplayInfoBlockWithSuggestion("Adresse", asso.address.toString(),
+        adresseController, () {}, false, adressSuggestion, (v) {updateAdressSugesstion(v);} ));
     return widgets;
   }
+
 
   Future<void> updateAsso() async {
     Association? asso;
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
-          this.currentState as DescriptionAssoLoaded?;
+      this.currentState as DescriptionAssoLoaded?;
       asso = currentState!.asso;
     }
-    await supabase.from("association").upsert({
-      'id': asso!.id,
-      'name': asso!.name,
-      'description': descriptionController.text,
-      'address': adresseController.text,
-    }).select();
+    await supabase.from("association").upsert(
+        {
+          'id': asso!.id ,
+          'name':asso!.name ,
+          'description': descriptionController.text,
+          'address': adresseController.text,
+        }).select();
     if (imageController.text.isNotEmpty) {
       updateImage();
     }
-    currentBloc!.read<DescriptionAssoCubit>().updateAssoInfo();
   }
 
   Future<void> updateImage() async {
     Association? asso;
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
-          this.currentState as DescriptionAssoLoaded?;
+      this.currentState as DescriptionAssoLoaded?;
       asso = currentState!.asso;
     }
     String imageSupabase = "";
     String image = imageController.text;
-    if (image.isNotEmpty) {
+    if(image.isNotEmpty){
       await supabase.storage.from("imageevent").upload(image, File(image));
-      imageSupabase =
-          supabase.storage.from("imageevent").getPublicUrl(image.substring(1));
+      imageSupabase = supabase.storage.from("imageevent").getPublicUrl(image.substring(1));
     }
     await supabase.from("association").upsert(
         {
@@ -175,8 +165,10 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
         }).select();
   }
 
-  void updateInfoField(List<InfoInputFieldWrapper> wrappers, int assoId,
-      List<Themes> currentThemes) {
+
+
+  void updateInfoField(List<InfoInputFieldWrapper> wrappers,  List<Themes> currentThemes) {
+
     for (InfoInputFieldWrapper wrapper in wrappers) {
       if (wrapper.haveChange()) {
         wrapper.updatePojoValue();
@@ -186,8 +178,8 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     for (NewInfoFieldInputWrapper info in newInfoAsso) {
       info.insertInfoField(widget.assoId);
     }
-    deleteAssoThemeJunction(assoId);
-    insertNewThemeJunction(assoId, currentThemes);
+    deleteAssoThemeJunction(currentThemes);
+    insertNewThemeJunction(currentThemes);
     deleteAssoInfo();
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
@@ -197,18 +189,16 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     }
     updateAsso();
 
+    context.read<DescriptionAssoCubit>().getAssoInfo(widget.assoId, widget.connectedStudent.id);
     Navigator.push(
       context,
       MaterialPageRoute(
-          builder: (context) => assoDescriptionAssoPage(
-                title: "Pick-Asso",
-                assoId: assoId,
-                connectedStudent: widget.connectedStudent,
-              )),
+          builder: (context) =>
+               assoDescriptionAssoPage(title: "Pick-Asso",assoId: widget.assoId,connectedStudent: widget.connectedStudent,)),
     );
   }
 
-  void abortUpdateInfoField(int assoId) {
+  void abortUpdateInfoField() {
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
           this.currentState as DescriptionAssoLoaded?;
@@ -217,19 +207,16 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (context) => assoDescriptionAssoPage(
-                  title: "Pick-Asso",
-                  assoId: assoId,
-                  connectedStudent: widget.connectedStudent,
-                )));
+            builder: (context) =>
+                 assoDescriptionAssoPage(title: "Pick-Asso",assoId: widget.assoId,connectedStudent: widget.connectedStudent,)));
   }
 
-  void addAssoInfosToDelete(AssociationInfo asso) {
+  void addAssoInfosToDelete(AssociationInfo assoInfo) {
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
           this.currentState as DescriptionAssoLoaded?;
-      myAssoInfosToDelete.add(asso);
-      currentBloc!.read<DescriptionAssoCubit>().addIdToRemove(asso.id);
+      myAssoInfosToDelete.add(assoInfo);
+      currentBloc!.read<DescriptionAssoCubit>().addIdToRemove(assoInfo.id);
       List<InfoInputFieldWrapper> wrappers = [];
       buildWidgetFromDatabase(currentState, wrappers);
       setState(() {});
@@ -249,6 +236,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
       infoWidgets.addAll(getAssoInfoWidget(monAsso));
       infoWidgets.addAll(maList);
     }
+
   }
 
   void deleteAssoInfo() async {
@@ -260,17 +248,33 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     }
   }
 
-  void insertNewThemeJunction(int assoId, List<Themes> themes) async {
+  void insertNewThemeJunction(List<Themes> themes) async {
+    print("Inserted theme size : "+ themes.length.toString());
     for (Themes t in themes) {
       final data = await supabase
           .from('themeAssociation')
-          .insert({'idAsso': assoId, 'idTheme': t.id});
+          .upsert({'idAsso': widget.assoId, 'idTheme': t.id})
+          .select();
     }
   }
 
-  void deleteAssoThemeJunction(int assoId) async {
-    final data =
-        await supabase.from('themeAssociation').delete().eq('idAsso', assoId);
+  void deleteAssoThemeJunction(List<Themes> currentThemes) async {
+    // String notInThemeId = "(";
+    List<int> idTheme = [];
+    for (Themes t in currentThemes) {
+      idTheme.add(t.id);
+      // notInThemeId+t.id.toString();
+      // notInThemeId+',';
+    }
+
+    // notInThemeId = notInThemeId.substring(0, notInThemeId.length-1);
+    // notInThemeId += ")";
+
+    final data = await supabase
+        .from('themeAssociation')
+        .delete()
+        .not('idTheme', 'in', idTheme)
+        .eq('idAsso',widget.assoId);
   }
 
   void createNewInfoField() {
@@ -331,46 +335,45 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           currentThemes.addAll(state.currentTheme);
 
           return Scaffold(
-            appBar: AppBar(
-              centerTitle: true,
-              title: Text(widget.title),
-              //backgroundColor: Color.fromARGB(255, 146, 99, 135),
-            ),
-            body: Column(
-              children: [
-                AssoHeader(
-                  monAsso,
-                  () {
-                    updateInfoField(wrappers, monAsso.id, currentThemes);
-                  },
-                  () {
-                    abortUpdateInfoField(monAsso.id);
-                  },
-                  () {
-                    getImage();
-                  },
-                ),
-                Flexible(
-                  child: SingleChildScrollView(
-                    child: Column(
+                    appBar: AppBar(
+                      centerTitle: true,
+                      title: Text(widget.title),
+                      //backgroundColor: Color.fromARGB(255, 146, 99, 135),
+                    ),
+                    body: Column(
                       children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
-                          child: Column(
-                            children: infoWidgets,
+                        AssoHeader(monAsso,
+                          () {
+                            updateInfoField(wrappers, currentThemes);
+                          },
+                          () {
+                            abortUpdateInfoField();
+                          },
+                          () {
+                            getImage();
+                          },
+                        ),
+                        Flexible(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.fromLTRB(15, 0, 15, 0),
+                                  child: Column(
+                                    children: infoWidgets,
+                                  ),
+                                ),
+                                AddInfoButton(() {
+                                  createNewInfoField();
+                                }),
+                                ThemeEditor(state.listThemes, currentThemes),
+                              ],
+                            ),
                           ),
                         ),
-                        AddInfoButton(() {
-                          createNewInfoField();
-                        }),
-                        ThemeEditor(state.listThemes, currentThemes),
                       ],
                     ),
-                  ),
-                ),
-              ],
-            ),
-          );
+                  );
         } else {
           return Text("Error");
         }

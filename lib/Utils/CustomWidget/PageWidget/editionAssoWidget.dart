@@ -254,11 +254,11 @@ class NewInfoBloc extends StatelessWidget {
               Row (
                 children: [
                   Expanded(
-                      child: InputField(labelController, "", (){})
+                      child: InputField(labelController, "", (v){})
                   ),
                   Text(":"),
                   Expanded(
-                      child: InputField(valueController, "" , (){})
+                      child: InputField(valueController, "" , (v){})
                   ),
                 ],
               ),
@@ -461,10 +461,13 @@ class ThemeEditor extends StatelessWidget {
                   ),
                 ),
                 onConfirm: (results) {
-                  currentThemes.removeRange(0, currentThemes.length);
+                  currentThemes.removeWhere((element) => true);
+                  print("Theme size : "+currentThemes.length.toString());
                   for (Themes t in results) {
+                    print("Mes themes : "+t.theme);
                     currentThemes.add(t);
                   }
+                  print("Theme size : "+currentThemes.length.toString());
                 },
               ),
             ),
