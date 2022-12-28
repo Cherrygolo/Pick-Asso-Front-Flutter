@@ -25,7 +25,6 @@ class DescriptionAssoCubit extends Cubit<DescriptionAssoState> {
   /// * L'id de l'utilisateur connecter à l'application
   void getAssoInfo(int assoId, int userId) async {
     emit(DescriptionAssoLoading());
-    print('Mon asso id : '+assoId.toString());
     final resultAsso = await supabase.from("association").select("*").eq("id", assoId);
     List<Association> assos = (resultAsso as List).map((asso) => Association.fromJson(asso)).toList();
     Association myAsso = assos.first;

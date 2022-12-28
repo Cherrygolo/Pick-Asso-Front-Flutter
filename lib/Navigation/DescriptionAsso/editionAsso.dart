@@ -79,6 +79,8 @@ class AssoEditionPage extends StatefulWidget {
 
 class _AssoEditionPageState extends State<AssoEditionPage> {
   List<Widget> infoWidgets = [];
+  List<Widget> newInfoWidgets = [];
+  List<Themes> currentThemes = [];
   List<NewInfoFieldInputWrapper> newInfoAsso = [];
   DescriptionAssoState? currentState;
   BuildContext? currentBloc;
@@ -204,6 +206,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           this.currentState as DescriptionAssoLoaded?;
       currentState!.indexToHide = [];
     }
+    context.read<DescriptionAssoCubit>().getAssoInfo(widget.assoId, widget.connectedStudent.id);
     Navigator.push(
         context,
         MaterialPageRoute(
@@ -215,6 +218,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     if (currentState is DescriptionAssoLoaded) {
       DescriptionAssoLoaded? currentState =
           this.currentState as DescriptionAssoLoaded?;
+      currentState!.currentTheme = currentThemes;
       myAssoInfosToDelete.add(assoInfo);
       currentBloc!.read<DescriptionAssoCubit>().addIdToRemove(assoInfo.id);
       List<InfoInputFieldWrapper> wrappers = [];
@@ -229,13 +233,12 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     List<AssociationInfo> myAssoInfos = currentState!.assoInfos;
     List<DisplayInfoBlock> maList =
         convertAssoInfoInWidget(myAssoInfos, wrappers);
-    if (infoWidgets.isEmpty) {
+    if (!infoWidgets.isEmpty) {
       infoWidgets = [];
     }
-    if (infoWidgets.isEmpty) {
-      infoWidgets.addAll(getAssoInfoWidget(monAsso));
-      infoWidgets.addAll(maList);
-    }
+    infoWidgets.addAll(getAssoInfoWidget(monAsso));
+    infoWidgets.addAll(maList);
+    infoWidgets.addAll(newInfoWidgets);
 
   }
 
@@ -246,6 +249,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           .delete()
           .match({'id': info.id});
     }
+    myAssoInfosToDelete = [];
   }
 
   void insertNewThemeJunction(List<Themes> themes) async {
@@ -259,17 +263,10 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
   }
 
   void deleteAssoThemeJunction(List<Themes> currentThemes) async {
-    // String notInThemeId = "(";
     List<int> idTheme = [];
     for (Themes t in currentThemes) {
       idTheme.add(t.id);
-      // notInThemeId+t.id.toString();
-      // notInThemeId+',';
     }
-
-    // notInThemeId = notInThemeId.substring(0, notInThemeId.length-1);
-    // notInThemeId += ")";
-
     final data = await supabase
         .from('themeAssociation')
         .delete()
@@ -281,7 +278,9 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     TextEditingController labelController = TextEditingController();
     TextEditingController valueController = TextEditingController();
     newInfoAsso.add(NewInfoFieldInputWrapper(labelController, valueController));
-    infoWidgets.add(NewInfoBloc(labelController, valueController));
+    Widget newWidget = NewInfoBloc(labelController, valueController);
+    infoWidgets.add(newWidget);
+    newInfoWidgets.add(newWidget);
     setState(() {});
   }
 
@@ -316,10 +315,10 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     return BlocBuilder<DescriptionAssoCubit, DescriptionAssoState>(
       builder: (context, state) {
         if (state is DescriptionAssoInitial) {
-          myAssoInfosToDelete = [];
           context.read<DescriptionAssoCubit>().getAssoInfo(widget.assoId, widget.connectedStudent.id);
           currentState = state;
           currentBloc = context;
+          myAssoInfosToDelete = [];
           return loading("Chargement");
         } else if (state is DescriptionAssoLoading) {
           currentState = state;
@@ -331,7 +330,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
           Association monAsso = state.asso;
           List<InfoInputFieldWrapper> wrappers = [];
           buildWidgetFromDatabase(state, wrappers);
-          List<Themes> currentThemes = [];
+          currentThemes = [];
           currentThemes.addAll(state.currentTheme);
 
           return Scaffold(
@@ -353,7 +352,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
                             getImage();
                           },
                         ),
-                        Flexible(
+                        Expanded(
                           child: SingleChildScrollView(
                             child: Column(
                               children: [
@@ -364,6 +363,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
                                   ),
                                 ),
                                 AddInfoButton(() {
+                                  state.currentTheme = currentThemes;
                                   createNewInfoField();
                                 }),
                                 ThemeEditor(state.listThemes, currentThemes),

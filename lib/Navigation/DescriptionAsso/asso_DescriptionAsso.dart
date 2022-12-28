@@ -76,7 +76,6 @@ class _assoDescriptionAssoState extends State<assoDescriptionAssoPage> {
           return loading("Chargement ");
         } else if (state is DescriptionAssoLoaded) {
           Association monAsso = state.asso;
-          print(state.asso.avatarId);
           List<AssociationInfo> myAssoInfos = state.assoInfos;
           List<Widget> infoWidgets = [];
           infoWidgets.addAll(getAssoInfoWidget(monAsso));
