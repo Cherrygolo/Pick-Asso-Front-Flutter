@@ -185,6 +185,7 @@ class _CreationEventState extends State<CreationEvent> {
                     ElevatedButton(
                       onPressed: () {
                         context.read<CreateEventCubit>().checkData(
+                            widget.connectedStudent.assoId!,
                             nomEvenementController.text,
                             datePickController.text,
                             hourPickController.text,
