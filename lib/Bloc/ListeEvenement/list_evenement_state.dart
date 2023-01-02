@@ -9,6 +9,7 @@ class ListEvenementLoading extends ListEvenementState {}
 
 class ListEvenementLoaded extends ListEvenementState {
   final List<Event> listEvent;
+  final int assoId;
 
-  ListEvenementLoaded(this.listEvent);
+  ListEvenementLoaded(this.listEvent,this.assoId);
 }

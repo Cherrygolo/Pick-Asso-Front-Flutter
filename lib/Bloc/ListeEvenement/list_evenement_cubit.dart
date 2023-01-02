@@ -44,7 +44,13 @@ class ListEvenementCubit extends Cubit<ListEvenementState> {
 
     goodEvent.sort((e1,e2) => e1.dateTimeParse!.compareTo(e2.dateTimeParse!));
 
-    emit(ListEvenementLoaded(goodEvent));
+    emit(ListEvenementLoaded(goodEvent,assoId));
+  }
+
+  Future<void> refresh () async {
+    if (state is ListEvenementLoaded) {
+      getEvents((state as ListEvenementLoaded).assoId);
+    }
   }
 
   /// Cette méthode permet de transformer une string non parsable en string parsable par Datetime
@@ -53,5 +59,6 @@ class ListEvenementCubit extends Cubit<ListEvenementState> {
     // datetime parsable = yyyy-MM-DD HH:mm:ss
     return "${datetime.substring(6,10)}-${datetime.substring(3,5)}-${datetime.substring(0,2)} ${datetime.substring(11)}:00";
   }
+
 
 }

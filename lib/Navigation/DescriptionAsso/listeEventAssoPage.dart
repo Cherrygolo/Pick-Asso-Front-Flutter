@@ -46,27 +46,12 @@ class _ListeEvenementState extends State<ListeEvenement> {
             ),
             body: SafeArea(
               child: RefreshIndicator(
-                onRefresh: context.read<FilActualiteCubit>().refresh,
+                onRefresh: context.read<ListEvenementCubit>().refresh,
                 child: ListView.builder(
                     itemCount: state.listEvent.length,
                     itemBuilder: (context, i) {
                       return Container(
                         child: GestureDetector(
-                          onTap: () {
-                            context.read<DescriptionAssoCubit>().getAssoInfo(
-                                state.listEvent[i].assoId,
-                                widget.connectedStudent.id);
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      AssoEtuDescriptionAssoPage(
-                                          title: "Information association",
-                                          assoId: state.listEvent[i].assoId,
-                                          connectedStudent:
-                                          widget.connectedStudent)),
-                            );
-                          },
                           child: Card(
                             elevation: 10,
                             margin: const EdgeInsets.all(5.0),

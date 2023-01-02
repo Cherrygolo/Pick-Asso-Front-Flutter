@@ -61,7 +61,7 @@ class CreateEventCubit extends Cubit<CreateEventState> {
           'illustrationid':imageSupabase,
           'assoId':assoId,
         });
-    emit(CreateEventRefresh("", "L'évènement a bien été créer",""));
+    emit(CreateEventRefresh("", "L'évènement a bien été créé",""));
   }
 
 }

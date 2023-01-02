@@ -49,14 +49,6 @@ class _CreationEventState extends State<CreationEvent> {
               child: SafeArea(
                 child: Column(
                   children: [
-                    if (state.errorMessage.isNotEmpty)
-                      const Padding(padding: EdgeInsets.all(10.0)),
-                    if (state.errorMessage.isNotEmpty)
-                      texteColored(state.errorMessage, Colors.red),
-                    if (state.confirmMessage.isNotEmpty)
-                      const Padding(padding: EdgeInsets.all(10.0)),
-                    if (state.confirmMessage.isNotEmpty)
-                      texteColored(state.confirmMessage, Colors.green),
                     const Padding(padding: EdgeInsets.all(10.0)),
                     texte("Nom de l'évènement : ", true),
                     const Padding(padding: EdgeInsets.all(10.0)),
@@ -182,6 +174,10 @@ class _CreationEventState extends State<CreationEvent> {
                     const Padding(padding: EdgeInsets.all(10.0)),
                     nbPlaceEtPrixText(nbPlaceController, prixController),
                     const Padding(padding: EdgeInsets.all(10.0)),
+                    if (state.errorMessage.isNotEmpty)
+                      texteColored(state.errorMessage, Colors.red),
+                    if (state.confirmMessage.isNotEmpty)
+                      texteColored(state.confirmMessage, Colors.green),
                     ElevatedButton(
                       onPressed: () {
                         context.read<CreateEventCubit>().checkData(
