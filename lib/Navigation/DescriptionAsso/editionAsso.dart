@@ -162,7 +162,7 @@ class _AssoEditionPageState extends State<AssoEditionPage> {
     }
     await supabase.from("association").upsert(
         {
-            'id': asso!.id ,
+            'id': widget.assoId ,
           'avatarId': imageSupabase,
         }).select();
   }
