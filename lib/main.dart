@@ -8,6 +8,7 @@ import 'package:pickasso/Navigation/Inscription/inscriptionPage.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:pickasso/Utils/colors.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pickasso/Bloc/DescriptionAsso/description_asso_cubit.dart';
 
 import 'Utils/CustomWidget/commonWidget.dart';
 import 'Utils/InternetConnectionChecker.dart';
@@ -192,8 +193,9 @@ class _AuthentificationFormState extends State<AuthentificationForm> {
                     .read<AuthenticationCubit>()
                     .errorFound(NO_ASSOCIATION_FOUND_FOR_USER);
               } else {
+                context.read<DescriptionAssoCubit>().getAssoInfo(state.connectedStudent!.assoId!,state.connectedStudent!.id);
                 Future.microtask(
-                  () => Navigator.pushAndRemoveUntil(
+                    () => Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
                         builder: (context) => assoDescriptionAssoPage(
