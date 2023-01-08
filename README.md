@@ -1,16 +1,24 @@
-# pickasso
+# Pick-Asso
 
-PickAsso, L associatif entre vos main
+Pick-asso est une application mobile basée sur le framework Flutter. Son but est de faciliter la communication entre associations et étudiants. Elle reprend les fonctionnalités d'un réseau social.  Elle est composé de deux modes.
 
-## Getting Started
+Auteurs : DELBECQUE Louise, PROGNON Quentin, Ryan Rossez.
 
-This project is a starting point for a Flutter application.
+## Mode Association
 
-A few resources to get you started if this is your first Flutter project:
+Ce mode là est accessible par les comptes correspondants à des associations étudiantes.
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+Les fonctionnalités sont les suivantes : 
+- le remplissage d'une page d'information avec toutes les informations nécessaires aux étudiants pour découvrir ou contacter l'association;
+- un formulaire de création d'évènement pour communiquer toutes les informations utiles sur un évènement ;
+- une liste d'évènement reprenant tous les évènements qui ont été communiqués par l'association.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Mode Etudiant
+
+Ce mode là est accessible par les comptes étudiants;
+
+Les fonctionnalités sont les suivantes :
+- un fil d'actualité reprenant tous les prochains évènements des associations auxquelles le compte est abonné;
+- la liste des associations auxquelles le compte est abonné où quand on clique sur une association, on est redirigé vers la page de l'association;
+- le système de recherche d'associations permettant de rechercher et accéder aux pages d'information d'associations en fonction d'un nom, d'un thème ;
+- Une page de profil permettant de modifier son avatar et son nom d'utilisateur.
